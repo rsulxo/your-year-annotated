@@ -10,4 +10,4 @@ export const CREATOR = { handle: '@spine.explorer', url: 'https://www.instagram.
  * The site code from GoatCounter: the first part of the dashboard address, so 'example' for
  * example.goatcounter.com. Leave empty to switch visit counting off.
  */
-export const GOATCOUNTER_CODE: string = ''
+export const GOATCOUNTER_CODE: string = 'your-year-annotated'
