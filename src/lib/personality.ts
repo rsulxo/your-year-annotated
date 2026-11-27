@@ -1,30 +1,21 @@
 import type { Stats } from './types'
 
-/**
- * Works out which tarot card stands for a reader, from the genres they read and how they read.
- *
- * Each entry's `name` is an internal key only and is never shown. What the reader sees is the
- * tarot card it maps to in typeCards.ts (for example 'The Escapist' is drawn as The Fool),
- * together with the `line` and `meaning` written here in terms of that card.
- */
-
 export interface Trait {
-  /** Internal key. The reader sees the tarot card's own name instead. */
   name: string
-  /** One short line about the card. */
+  /** One short line, printed on the personality card. */
   line: string
-  /** What the card says about this reader. */
+  /** What the type means, shown under the card once it is revealed. */
   meaning: string
   /** The evidence from this reader's own numbers. */
   why: string
-  /** Genres that lead to this card; absent for habit cards and the Seven of Cups. */
+  /** Genres that make up this type; absent for habit types and The Omnivore. */
   genres?: string[]
 }
 
 export interface Personality {
-  /** The reader's card. */
+  /** The headline type. */
   main: Trait
-  /** A second card from reading habits, which "crosses" the first. */
+  /** A second type from reading habits, when the main one comes from genres. */
   habit?: Trait
 }
 
@@ -37,99 +28,87 @@ interface Archetype {
 
 const ARCHETYPES: Archetype[] = [
   {
-    // The Fool
     name: 'The Escapist',
-    line: 'A bag over one shoulder and no idea where the path goes. Perfect.',
+    line: "Real life is fine. It just doesn't come with a map at the front.",
     meaning:
-      "The Fool steps off the edge of the map without a second thought, and so do you. You read to be somewhere else entirely, ideally somewhere with dragons, and you never check how long the journey is before setting out.",
+      "You'd rather be somewhere else, ideally somewhere with dragons, a questionable magic system and at least two moons. Nine hundred pages doesn't bother you, as long as they take you a long way from the washing-up.",
     genres: ['Fantasy'],
   },
   {
-    // Three of Wands
     name: 'The Futurist',
-    line: "Stands on the cliff and watches for ships that haven't been built yet.",
+    line: 'Reads the future so the present feels less odd.',
     meaning:
-      "The Three of Wands looks out to sea and waits for what's coming. That's you with a book: always facing the horizon, happiest with strange futures, other planets and the question 'what if?'",
+      "Spaceships, strange technology, societies that took a different turn. You like a book that asks 'what if?' and then actually follows it through, and you've almost certainly explained a plot to someone who didn't ask.",
     genres: ['Science Fiction'],
   },
   {
-    // Two of Cups
     name: 'The Hopeless Romantic',
-    line: 'Two cups raised, and a promise that it all works out in the end.',
+    line: 'Will sit through 300 pages of pining for one decent kiss.',
     meaning:
-      "The Two of Cups is the card of two people finding each other, which is exactly what you read for. You'll sit through any amount of pining and misunderstanding, as long as they get there by the last page.",
+      "You're here for the slow burn, the misunderstanding in the rain and the bit where they finally say it. You know roughly how it ends before you start, and that's exactly the point.",
     genres: ['Romance'],
   },
   {
-    // Justice
     name: 'The Armchair Detective',
-    line: 'Weighs every alibi, and usually finds it wanting.',
+    line: 'Suspected the nice one from chapter two. Was right.',
     meaning:
-      "Justice holds the scales and misses nothing. Neither do you. You read with one eyebrow raised, you never trust the helpful neighbour, and you're quietly delighted on the rare occasion a book manages to fool you.",
+      "You read with one eyebrow raised. Nobody's alibi is safe, least of all the helpful neighbour's, and you're quietly thrilled on the rare occasion a book manages to fool you.",
     genres: ['Mystery & Crime', 'Thriller', 'True Crime'],
   },
   {
-    // The Moon
     name: 'The Night Owl',
-    line: 'Strange things come out at night. You stay up to meet them.',
+    line: 'Reads the creepy ones at night, then checks the landing.',
     meaning:
-      'The Moon rules the hours when nothing is quite what it seems. You like a book that makes the house sound different: slow dread, a bad feeling about the cellar, and the lamp left on afterwards.',
+      'You like a book that makes the house sound different. Slow dread, a bad feeling about the cellar, something not quite right about the neighbours. Sleep is for people who read other genres.',
     genres: ['Horror'],
   },
   {
-    // Wheel of Fortune
     name: 'The Time Traveller',
-    line: 'The wheel turns, and you like to see where it has been.',
+    line: "Happiest in any century that isn't this one.",
     meaning:
-      "The Wheel of Fortune turns through every age, lifting some up and dropping others. You read to watch it happen: royal courts, wartime kitchens, ships that haven't sunk yet. You've lost whole evenings checking whether a detail was true.",
+      "Give you a royal court, a wartime kitchen or a ship that hasn't sunk yet and you're gone. You like knowing how people really lived, and you've lost whole evenings checking whether a detail was true.",
     genres: ['Historical Fiction', 'History'],
   },
   {
-    // The Hermit
     name: 'The Old Soul',
-    line: 'A lamp, a quiet corner, and a sentence worth reading twice.',
+    line: 'Owns a pencil purely for underlining.',
     meaning:
-      "The Hermit carries his lamp up the mountain alone and is perfectly happy about it. You read the same way: slowly, properly, with a pencil for underlining. You don't mind if not much happens, so long as it's well put.",
+      "You go for the books people mean when they say 'proper books', and you read them properly. A good sentence gets read twice. You don't mind if not much happens, so long as it's well put.",
     genres: ['Classics', 'Literary Fiction', 'Poetry', 'Short Stories', 'General Fiction'],
   },
   {
-    // The High Priestess
     name: 'The People Watcher',
-    line: 'Sits very still and notices everything.',
+    line: 'Nosy, but in a literary way.',
     meaning:
-      "The High Priestess keeps other people's secrets, and you'd rather like to hear them. Real lives are the best stories going: what they were thinking, where it went wrong and who they fell out with.",
+      "Other people's lives are the best stories going, and you'd take a good memoir over most novels. You want to know what they were thinking, where it went wrong and who they fell out with.",
     genres: ['Biography & Memoir'],
   },
   {
-    // The Magician
     name: 'The Curious Mind',
-    line: 'Every tool on the table, and a need to know how each one works.',
+    line: 'Started with one question. Now has eleven.',
     meaning:
-      'The Magician has everything laid out in front of him and wants to understand all of it. You read to find things out, and it rarely stops at one book. Black holes this month, the history of salt the next.',
+      "You read to find things out, and it rarely stops at one book. Black holes this month, the history of salt the next. You're the one at dinner saying 'I was reading about this, actually'.",
     genres: ['Science & Nature', 'Philosophy', 'Politics & Society', 'Travel', 'Food & Cooking', 'General Nonfiction'],
   },
   {
-    // Temperance
     name: 'The Self-Improver',
-    line: 'A little of this, a little of that, until the balance is right.',
+    line: "Has a new morning routine. It's the fourth this year.",
     meaning:
-      'Temperance pours carefully from one cup to the other, always adjusting. You read like that: looking for a slightly better way of doing things, something to try on Monday. Some of it even sticks.',
+      "You like a book that gives you something to try on Monday. Habits, money, focus, work: if there's a better way of doing it, you want to hear the argument. Some of it even sticks.",
     genres: ['Self-Help & Psychology', 'Business'],
   },
   {
-    // Page of Wands
     name: 'The Young at Heart',
-    line: 'A feather in the cap and the whole road still ahead.',
+    line: 'Never accepted that the good books stop at sixteen.',
     meaning:
-      "The Page of Wands is the youngest of the court and the keenest to set off. You read for the fun of it: the adventures, the funny ones, the books you loved as a kid. You've no time for anyone who calls that less serious.",
+      "Young adult, graphic novels, the funny ones, the books you loved as a kid. You read because it's fun, and you've no time for anyone who thinks that makes it less serious.",
     genres: ['Young Adult', "Children's", 'Graphic Novels', 'Humour'],
   },
   {
-    // The Hierophant
     name: 'The Seeker',
-    line: 'Keeps the old questions, and takes his time over them.',
+    line: 'Reads slowly. Thinks about it for a week.',
     meaning:
-      "The Hierophant is the keeper of teaching and tradition. You're drawn to the big questions: faith, purpose, how to live a decent life. These aren't books you race through, and you tend to come back to the same ones.",
+      "You're drawn to the big questions: faith, purpose, how to live a decent life. These aren't books you race through, and you tend to come back to the same ones.",
     genres: ['Religion & Spirituality'],
   },
 ]
@@ -155,11 +134,10 @@ function genreTrait(stats: Stats): Trait | null {
 
   if (stats.genreCount >= 6 && bestScore / stats.genreBasis < 0.34) {
     return {
-      // Seven of Cups
       name: 'The Omnivore',
-      line: "Seven cups, each holding something different. You'll have them all.",
+      line: 'A thriller, a cookbook and some poetry walk into a tote bag.',
       meaning:
-        "The Seven of Cups shows someone faced with more choices than anyone could want, and quite unable to pick. That's your bookshelf. You don't have a genre, you have a pile, and your next book almost never resembles your last.",
+        "You don't have a genre, you have a pile. Whatever looked good at the time goes on it, and your next book almost never resembles your last. Recommending you something is impossible, in a good way.",
       why: `Your books were spread over ${stats.genreCount} genres, and no single one made up more than a third.`,
     }
   }
@@ -180,62 +158,56 @@ function habitTrait(stats: Stats): Trait | null {
 
   if (stats.bookCount >= 50) {
     return {
-      // The Chariot
       name: 'The Speed Demon',
-      line: 'Reins in hand and no intention of slowing down.',
+      line: 'Finished one on the bus. Started another at the stop.',
       meaning:
-        "The Chariot only goes forwards, and quickly. Fifty books or more in a year is about one a week. Either you read very fast or you've quietly given up television.",
+        "Fifty books or more in a year works out at roughly one a week. Either you read very fast or you've quietly given up television.",
       why: `You finished ${stats.bookCount} books this year.`,
     }
   }
   if (stats.bookCount >= 4 && months.length > 1 && months[0] >= 3 && months[0] >= 2 * months[1]) {
     return {
-      // The Tower
       name: 'The Binger',
-      line: 'Calm for weeks, and then everything at once.',
+      line: 'Nothing for weeks, then five books in a fortnight.',
       meaning:
-        "The Tower is the card of sudden upheaval, and your reading year had one. You don't read steadily, you read in bursts: one month leaves the rest standing, usually because a series got its hooks in.",
+        "You don't read steadily, you read in bursts. One month leaves the rest standing, usually because a series got its hooks in or you finally had a week off.",
       why: `${stats.busiestMonth?.name ?? 'Your busiest month'} alone had ${months[0]} books, at least twice as many as any other month.`,
     }
   }
   if (stats.chunkyCount >= 3 && stats.chunkyCount / stats.bookCount >= 0.3) {
     return {
-      // Strength
       name: 'The Chunky Book Champion',
-      line: "Gently holding a lion's jaws. Or a 900-page hardback.",
+      line: "If it can't prop a door open, why bother?",
       meaning:
-        'Strength is the card of patience and stamina, and you have both. You pick the long ones on purpose; five hundred pages is a selling point. Your wrists have opinions about this.',
+        "You pick the long ones on purpose. Five hundred pages doesn't put you off; if anything it's a selling point. Your wrists have opinions about this.",
       why: `${stats.chunkyCount} of your ${stats.bookCount} books ran past 500 pages.`,
     }
   }
   if (stats.ratedCount >= 3 && stats.avgRating >= 4.2) {
     return {
-      // The Empress
       name: 'The Generous Critic',
-      line: 'Generous to a fault, and quite happy about it.',
+      line: 'Five stars. Five stars. Oh go on then, five stars.',
       meaning:
-        "The Empress gives freely, and so do you, mostly in stars. You like most of what you read and you say so. Either you choose very well or you're simply kind, and neither is a bad thing.",
+        "You like most of what you read, and you say so. Either you're very good at choosing books or you're just kind, and neither is a bad thing.",
       why: `Your average rating was ${rating} out of 5.`,
     }
   }
   if (stats.ratedCount >= 3 && stats.avgRating < 3.2) {
     return {
-      // The Emperor
       name: 'The Tough Crowd',
-      line: 'Sits on a stone throne and is not easily impressed.',
+      line: 'Three stars from you is practically a standing ovation.',
       meaning:
-        'The Emperor has standards and keeps to them. A book has to work for its stars with you, so when you do rate something highly, people should take note.',
+        "A book has to work for its stars with you. You don't hand out fives for effort, so when you do rate something highly, people should take note.",
       why: `Your average rating was ${rating} out of 5.`,
     }
   }
   const active = months.filter((n) => n > 0).length
   if (months.length >= 6 && active / months.length >= 0.8 && months[0] <= 2 * (stats.bookCount / months.length)) {
     return {
-      // Eight of Pentacles
       name: 'The Steady Turner',
-      line: 'One coin at a time, and then another, and then another.',
+      line: 'A chapter a night, every night. No fuss.',
       meaning:
-        "The Eight of Pentacles shows a craftsman at his bench, doing a little every day. No slumps, no binges, just a book on the go all year round. It gets through more than you'd think.",
+        "No slumps, no binges, just a book on the go all year round. It's the least dramatic way to read, and it gets through more than you'd think.",
       why: `You finished at least one book in ${active} of ${plural(months.length, 'month')}.`,
     }
   }
@@ -243,11 +215,9 @@ function habitTrait(stats: Stats): Trait | null {
 }
 
 const UNCATALOGUED: Trait = {
-  // The Hanged Man
   name: 'The Uncatalogued',
-  line: 'Seeing things from an angle nobody else has tried.',
-  meaning:
-    "The Hanged Man hangs upside down and sees the world differently for it. We couldn't find enough about your books to place you more exactly, so the cards have left you somewhere in between.",
+  line: "We looked. We couldn't pin you down.",
+  meaning: "There wasn't enough genre or rating information in this file for us to work out your type. It's us, not you.",
   why: "We couldn't find genres for these books.",
 }
 

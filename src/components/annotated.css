@@ -1,0 +1,119 @@
+/* ---------- The result: a page from a novel about your year, marked up ---------- */
+
+.result-head { text-align: center; display: grid; gap: 8px; }
+.result-head h1 { font-size: 34px; line-height: 1.05; }
+.result-hint { margin: 0; }
+
+/* the desk the page lies on */
+.desk { background-color: var(--desk); background-image: var(--grain); background-size: 7px 7px, 11px 11px; border: 2px solid var(--ink); border-radius: 16px; padding: 14px 24px 18px 12px; box-shadow: var(--lift); transition: background-color 0.2s; }
+
+/* the page */
+.leaf { position: relative; background: var(--paper); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 4px; padding: 16px 20px 14px 18px; box-shadow: 0 5px 0 rgba(0, 0, 0, 0.18); }
+.leaf p { margin: 0; }
+.leaf-running { display: flex; justify-content: space-between; padding-bottom: 6px; border-bottom: 1px solid rgba(61, 58, 75, 0.3); font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+.leaf .chapter { margin-top: 18px; text-align: center; font-size: 11.5px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--red); }
+.chapter-title { margin-top: 6px; text-align: center; font-style: italic; font-size: 23px; line-height: 1.15; text-wrap: balance; }
+.rule { width: 44px; height: 2px; margin: 14px auto 16px; background: var(--ink); opacity: 0.45; }
+
+.prose { font-size: 16.5px; line-height: 1.8; text-indent: 1.3em; }
+.prose-first { text-indent: 0; }
+
+/* highlighter */
+.mark { --hl: #ffe889; padding: 0 3px; margin: 0 -1px; border-radius: 3px; background: linear-gradient(transparent 12%, var(--hl) 12% 90%, transparent 90%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.mark-pink { --hl: #f9c6d3; }
+.mark-lavender { --hl: #d9c8f5; }
+.mark-mint { --hl: #bfe8d2; }
+.mark-title { font-style: italic; }
+/* the reader type is underlined in red pencil instead */
+.mark-type { background: none; padding: 0; margin: 0; font-weight: 600; text-decoration: underline wavy var(--red); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.mark[role='button'] { cursor: pointer; }
+.mark[role='button']::after { content: '*'; display: inline-block; text-indent: 0; margin-left: 1px; font-family: var(--text); font-style: normal; font-weight: 600; color: var(--red); text-decoration: none; }
+.mark[role='button']:hover, .mark.on { box-shadow: 0 2px 0 var(--ink); }
+
+/* a note in pencil */
+.note { font-family: var(--hand); font-weight: 600; font-size: 22px; line-height: 1.1; color: var(--pencil); margin: 2px 0 8px 16px !important; rotate: -1.5deg; transform-origin: left center; animation: scribble 0.35s ease-out both; }
+.note::before { content: '* '; color: var(--red); }
+.note:nth-of-type(even) { rotate: 1deg; }
+@keyframes scribble { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 -10% 0 0); } }
+
+.folio { margin-top: 14px !important; text-align: center; font-size: 12px; color: var(--ink-soft); }
+
+/* sticky tabs down the edge */
+.edge { position: absolute; right: -13px; top: 64px; display: grid; gap: 14px; }
+.edge i { display: block; width: 22px; height: 24px; border: 1.5px solid var(--ink); border-radius: 2px 5px 5px 2px; opacity: 0.95; }
+.edge i:nth-child(even) { translate: -3px 0; }
+
+.found { margin: -4px 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 4px; text-align: center; min-height: 44px; }
+
+/* the bookplate with the reader type */
+.plate { text-align: center; box-shadow: var(--lift), inset 0 0 0 5px var(--paper), inset 0 0 0 6.5px var(--ink); padding: 26px 24px 24px; }
+.plate p { margin: 0; }
+.plate-ex { font-family: var(--hand); font-weight: 600; font-size: 24px; line-height: 1; margin-bottom: 10px !important; }
+.plate h2 { font-size: 34px; line-height: 1.02; margin: 6px 0 10px; text-wrap: balance; }
+.plate-line { font-style: italic; margin-bottom: 10px !important; }
+.plate-why { margin-top: 12px !important; padding-top: 12px; border-top: 1.5px dashed rgba(61, 58, 75, 0.4); font-size: 14.5px; }
+
+/* the tab key */
+.key h2 { font-size: 22px; line-height: 1.15; }
+.key > p { margin: 8px 0 12px; font-size: 15px; }
+.key ul { list-style: none; margin: 0; padding: 0; }
+.key > ul > li + li { border-top: 1.5px dashed rgba(61, 58, 75, 0.3); }
+.key button { width: 100%; min-height: 48px; display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 10px; padding: 6px 0; border: 0; background: none; text-align: left; font-size: 17px; }
+.key button i { width: 26px; height: 18px; border: 1.5px solid var(--ink); border-radius: 2px 5px 5px 2px; }
+.key-count { font-family: var(--text); font-weight: 400; font-size: 14px; color: var(--ink-soft); }
+.key-titles { padding: 0 0 12px 36px !important; font-size: 14.5px; font-style: italic; display: grid; gap: 4px; }
+
+/* colour, name, share */
+.keep { display: grid; gap: 12px; margin-top: 8px; }
+.keep h2 { font-size: 22px; text-align: center; }
+.swatches { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.swatches button { width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 2px solid var(--ink); box-shadow: inset 0 0 0 3px var(--cream); }
+.swatches button.on { box-shadow: inset 0 0 0 3px var(--cream), 0 0 0 3px var(--red); }
+
+/* ---------- The shareable image ---------- */
+
+.shots { position: fixed; left: -10000px; top: 0; pointer-events: none; }
+.shot { width: 360px; height: 640px; overflow: hidden; display: flex; flex-direction: column; gap: 14px; padding: 24px 30px 18px 20px; background-color: var(--desk); background-image: var(--grain); background-size: 7px 7px, 11px 11px; color: var(--desk-ink); font-family: var(--text); }
+.shot p { margin: 0; }
+.shot-top { padding-left: 10px; text-align: center; font-family: var(--heading); font-weight: 600; font-size: 18px; line-height: 1.1; letter-spacing: -0.01em; }
+.shot-top em { font-style: italic; }
+.shot-foot { padding-left: 10px; text-align: center; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; }
+
+/* a second sheet underneath, slightly askew */
+.shot-stack { position: relative; flex: 1; min-height: 0; }
+.shot-stack::before { content: ''; position: absolute; inset: 0; background: #efe3cd; border: 1.5px solid var(--ink); border-radius: 4px; rotate: 2deg; }
+.shot-leaf { height: 100%; display: flex; flex-direction: column; padding: 14px 20px 12px 18px; rotate: -0.6deg; box-shadow: none; }
+.shot-leaf .leaf-running { font-size: 8.5px; padding-bottom: 5px; }
+.shot-leaf .chapter { margin-top: 12px; font-size: 9px; }
+.shot-leaf .chapter-title { font-size: 19px; margin-top: 4px; }
+.shot-leaf .rule { margin: 10px auto 0; }
+.shot-leaf .edge { top: 54px; gap: 12px; }
+
+.shot-text { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.shot .prose { font-size: var(--fs, 12.8px); line-height: 1.66; }
+.shot .note { font-size: calc(var(--fs, 12.8px) * 1.34); margin: 0 0 0.3em 14px !important; animation: none; }
+.shot .note::before { content: none; }
+
+.shot-end { display: flex; align-items: center; gap: 14px; padding-top: 10px; border-top: 1px dashed rgba(61, 58, 75, 0.45); }
+.sticker { flex-shrink: 0; max-width: 150px; display: grid; gap: 2px; padding: 6px 10px 7px; border: 1.5px solid var(--ink); border-radius: 6px; rotate: -3deg; box-shadow: 0 2px 0 rgba(61, 58, 75, 0.35); }
+.sticker i { font-style: normal; font-size: 7.5px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+.sticker b { font-family: var(--heading); font-size: 16px; line-height: 1.05; letter-spacing: -0.01em; }
+.shot-key { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: 9.5px; line-height: 1.2; min-width: 0; }
+.shot-key i { display: inline-block; width: 11px; height: 8px; margin-right: 6px; border: 1px solid var(--ink); border-radius: 1px 2px 2px 1px; }
+
+@media (max-width: 350px) {
+  .desk { padding: 12px 20px 16px 8px; }
+  .leaf { padding: 14px 16px 12px 14px; }
+  .prose { font-size: 16px; }
+  .chapter-title { font-size: 21px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note { animation: none; }
+  .desk { transition: none; }
+}
+
+/* ---------- Development gallery (/#types) ---------- */
+.gal { display: flex; flex-wrap: wrap; gap: 20px; padding: 20px; }
+.gal figure { margin: 0; }
+.gal figcaption { font-size: 12px; margin-bottom: 4px; }

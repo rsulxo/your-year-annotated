@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type ChangeEvent, type DragEvent } from 'react'
 import { Footer } from './components/Footer'
-import { Reading } from './components/Reading'
+import { Annotated } from './components/Annotated'
 import { SITE_NAME, WRAPPED_YEAR } from './lib/brand'
 import { loadCache, lookupBooks } from './lib/openLibrary'
 import { ExportError, parseExport } from './lib/parse'
@@ -95,10 +95,10 @@ export default function App() {
     return (
       <main className="page">
         <header className="hero">
-          <div className="hero-cards" aria-hidden="true"><i /><i /><i /></div>
-          <p className="hero-tag">A reading for your {YEAR} in books</p>
+          <div className="hero-leaf" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /><b /><b /><b /></div>
+          <p className="hero-tag">Your {YEAR} in books, annotated</p>
           <h1>{SITE_NAME}</h1>
-          <p className="lede">Hand over your reading list and we’ll deal you three cards: what you read, who you are as a reader, and what comes next.</p>
+          <p className="lede">Hand over your reading list and we’ll write your year up as a page from a novel, then mark it up: highlights, notes in the margin, and the kind of reader you turned out to be.</p>
         </header>
 
         <label
@@ -118,7 +118,7 @@ export default function App() {
 
         <p className="lock">Your data never leaves your browser <span aria-hidden="true">🔒</span></p>
 
-        <section className="howto" aria-labelledby="howto-title">
+        <section className="panel howto" aria-labelledby="howto-title">
           <h2 id="howto-title">Never done this before?</h2>
           <p>It takes about two minutes. First, tell us where you keep track of your books.</p>
           <div className="tabs" role="group" aria-label="Where you track your books">
@@ -134,7 +134,7 @@ export default function App() {
           </div>
         </section>
 
-        <button className="link" onClick={() => open(sampleLibrary)}>No file yet? See a sample reading</button>
+        <button className="link" onClick={() => open(sampleLibrary)}>No file yet? See a sample page</button>
 
         <p className="small">
           Only books you finished in {YEAR} are counted. Your file is read on this device and never uploaded; to work out genres, book titles, authors and ISBNs are looked up on Open Library.
@@ -149,7 +149,7 @@ export default function App() {
     return (
       <main className="page loading" aria-live="polite">
         <div className="shuffle" aria-hidden="true"><i /><i /><i /></div>
-        <h1>Shuffling the deck…</h1>
+        <h1>Sorting your pages…</h1>
         <div className="loading-bar" role="progressbar" aria-label="Books looked up" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(share * 100)}>
           <i style={{ width: `${share * 100}%` }} />
         </div>
@@ -158,5 +158,5 @@ export default function App() {
     )
   }
 
-  return <Reading books={books} stats={stats} personality={personality} year={YEAR} onRestart={() => setLibrary(null)} />
+  return <Annotated books={books} stats={stats} personality={personality} year={YEAR} onRestart={() => setLibrary(null)} />
 }

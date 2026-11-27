@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { everyPairing, everyType } from '../dev/allTypes'
 import { classify } from './genres'
 import { parseExport } from './parse'
+import { passageFor } from './passage'
+import { sampleLibrary } from './sample'
 import { personalityFor } from './personality'
 import { computeStats, yearsIn } from './stats'
 import { styleOf, TYPE_COUNT } from './typeStyle'
@@ -100,5 +102,19 @@ describe('reader types', () => {
     const pairs = everyPairing()
     expect(pairs).toHaveLength(72)
     expect(pairs.every((p) => p.habit && styleOf(p.habit.name).number > 14)).toBe(true)
+  })
+})
+
+describe('the annotated passage', () => {
+  const stats = computeStats(sampleLibrary, 2026, {})
+  it('gives every reader type its own chapter heading and a note for every highlight', () => {
+    const passages = everyType().map((p) => passageFor(stats, p, 2026))
+    expect(new Set(passages.map((p) => p.heading)).size).toBe(TYPE_COUNT)
+    expect(passages.every((p) => p.marks.length >= 4 && p.marks.every((m) => m.text && m.note))).toBe(true)
+  })
+  it('still reads properly when the file has almost nothing in it', () => {
+    const bare = { ...stats, bookCount: 1, authorCount: 1, pages: 0, topGenre: null, busiestMonth: null, longest: null, favourite: null, finishedAnyway: null, ratedCount: 0, droughtDays: null }
+    const text = passageFor(bare, everyType()[13], 2026).paragraphs.map((para) => para.pieces.map((x) => (typeof x === 'string' ? x : x.text)).join('')).join(' ')
+    expect(text).toBe('It was a year of 1 book. You kept company with 1 author along the way. Anyone reading over your shoulder would have struggled to place you: The Uncatalogued.')
   })
 })

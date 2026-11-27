@@ -1,4 +1,4 @@
-/** Each reader type's cover colour and edition number. */
+/** Each reader type's colour and its number in the full set. */
 
 const MAIN: [string, string][] = [
   ['The Escapist', '#D9C8F5'],

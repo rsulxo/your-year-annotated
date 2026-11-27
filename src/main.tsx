@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 
-// Development-only: /#types shows every reader type's cards side by side.
+// Development-only: /#types shows the shareable image for every reader type.
 const TypeGallery = import.meta.env.DEV && location.hash === '#types' ? lazy(() => import('./dev/TypeGallery.tsx')) : null
 
 createRoot(document.getElementById('root')!).render(
