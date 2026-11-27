@@ -246,3 +246,14 @@
 .shot-words { display: flex; flex-direction: column; align-items: center; }
 .shot-words .shot-name { margin-top: 0; }
 .shot-foot { margin-top: 0 !important; padding-top: 0; }
+
+/* the image's words: a headline for the year, then the reading in a few sentences */
+.shot-name, .shot-words .shot-name { font-size: 29px; line-height: 1.12; max-width: 290px; }
+.shot-summary { margin-top: 16px !important; padding-top: 16px; font-size: 14.5px; line-height: 1.5; }
+.shot-next { font-size: 14.5px; line-height: 1.5; }
+
+/* sized so the longest reading still leaves clear space between the blocks */
+.shot { gap: 12px; padding-top: 32px; padding-bottom: 26px; }
+.shot-name, .shot-words .shot-name { font-size: 26px; }
+.shot-summary { margin-top: 12px !important; padding-top: 12px; font-size: 13.5px; line-height: 1.46; }
+.shot-next { margin-top: 8px !important; font-size: 13.5px; line-height: 1.46; }

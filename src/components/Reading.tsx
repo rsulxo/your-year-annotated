@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { HASHTAG, SITE_NAME } from '../lib/brand'
 import type { Personality } from '../lib/personality'
-import { fortunesFor, yearReading, yearSummary } from '../lib/reading'
+import { fortunesFor, spreadReading, yearReading } from '../lib/reading'
 import { canShareImages, download, renderPng, shareImage } from '../lib/share'
 import { artFor, yearArtFor } from '../lib/typeCards'
 import type { ShelfBook, Stats } from '../lib/types'
@@ -103,7 +103,7 @@ export function Reading({ books, stats, personality, year, onRestart }: Props) {
   }, [isOpen])
 
   const caption = `The cards have spoken: my ${year} reading card is ${cardName}. ${num(stats.bookCount)} books, ${num(stats.pages)} pages. ${HASHTAG}`
-  const summary = yearSummary(stats, personality)
+  const told = spreadReading(stats, personality, fortune)
 
   // One image: the whole spread on the table, with the summary beneath.
   const makeImage = async (handle: (blob: Blob, fileName: string) => void | Promise<void>) => {
@@ -178,9 +178,9 @@ export function Reading({ books, stats, personality, year, onRestart }: Props) {
 
       {allTurned && (
         <section className="summary rise" aria-labelledby="summary-title">
-          <h2 id="summary-title">Your year, in short</h2>
-          <p>{summary}</p>
-          <p className="next"><b>What comes next:</b> {fortune.title}.</p>
+          <h2 id="summary-title">{told.headline}</h2>
+          <p>{told.body}</p>
+          <p className="next"><b>What comes next:</b> {told.ahead}.</p>
         </section>
       )}
 
@@ -270,10 +270,9 @@ export function Reading({ books, stats, personality, year, onRestart }: Props) {
             ))}
           </div>
           <div className="shot-words">
-          <h2 className={`shot-name${cardName.length > 16 ? ' shot-name-long' : ''}`}>{cardName}</h2>
-          <p className="shot-line">{main.line}</p>
-          <p className="shot-summary">{summary}</p>
-          <p className="shot-next"><b>What comes next:</b> {fortune.title}.</p>
+          <h2 className="shot-name">{told.headline}</h2>
+          <p className="shot-summary">{told.body}</p>
+          <p className="shot-next"><b>What comes next:</b> {told.ahead}.</p>
           </div>
           <p className="shot-foot">{HASHTAG}</p>
         </div>
