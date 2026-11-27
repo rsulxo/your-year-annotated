@@ -91,7 +91,7 @@ describe('habit personalities', () => {
 })
 
 describe('reader types', () => {
-  it('can reach every type, and each has its own emblem and number', () => {
+  it('can reach every type, and each has its own number', () => {
     const names = everyType().map((p) => p.main.name)
     expect(new Set(names).size).toBe(TYPE_COUNT)
     expect(names.map((n) => styleOf(n).number).sort((a, b) => a - b)).toEqual(Array.from({ length: TYPE_COUNT }, (_, i) => i + 1))

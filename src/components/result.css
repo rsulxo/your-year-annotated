@@ -1,0 +1,130 @@
+/* ---------- The book cover: 360 x 640, exported at 3x ---------- */
+
+.cv {
+  position: relative;
+  width: 360px;
+  height: 640px;
+  padding: 30px 30px 26px;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  color: var(--ink);
+  font-family: var(--text);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.5) 1.4px, transparent 1.9px);
+  background-size: 16px 16px;
+}
+.cv-frame { position: absolute; inset: 12px; border: 1.5px solid var(--ink); pointer-events: none; }
+.cv-top, .cv-foot, .cv-sub { font-size: 10.5px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+.cv-top, .cv-foot { display: flex; justify-content: space-between; gap: 12px; }
+.cv-top { padding-bottom: 12px; }
+.cv-top span:last-child { font-family: var(--heading); font-style: italic; font-size: 15px; letter-spacing: 0; text-transform: none; line-height: 1; }
+
+/* the title band runs edge to edge inside the frame */
+.cv-main { flex: 1; min-height: 0; margin: 0 -18px; padding: 20px 18px; background: var(--paper); border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); display: flex; flex-direction: column; justify-content: center; }
+.cv-sub { margin: 0; }
+.cv-title { font-family: var(--heading); font-weight: 600; line-height: 0.96; letter-spacing: -0.025em; margin: 10px 0 16px; }
+.cv-rule { width: 54px; height: 3px; background: var(--ink); }
+.cv-line { margin: 14px 0 0; font-style: italic; font-size: 15.5px; line-height: 1.36; max-width: 25ch; }
+.cv-by { margin: 20px 0 0; font-family: var(--heading); font-weight: 600; font-size: 22px; line-height: 1.1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cv-by i { font-family: var(--text); font-weight: 400; font-size: 14px; }
+.cv-by-long { font-size: 17px; }
+
+.cv-blurb { margin: 14px 0 0; font-size: 12.5px; line-height: 1.45; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; }
+.cv-foot { margin-top: 12px; font-size: 9.5px; }
+
+/* The cover is laid out at full size and shrunk by this wrapper, so the exported image is never scaled. */
+.cv-scale { --s: 0.8; display: block; width: 360px; height: 640px; transform: scale(var(--s)); transform-origin: top left; }
+
+/* ---------- The page ---------- */
+
+.result { max-width: 440px; margin: 0 auto; padding: 28px 20px 72px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.result:not(.is-open) { min-height: 100dvh; justify-content: center; }
+.eyebrow { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); }
+.result-title { font-size: 34px; line-height: 1.08; margin: 8px 0 22px; max-width: 12em; }
+.result-title em { font-style: italic; background: linear-gradient(transparent 58%, var(--butter) 58% 92%, transparent 92%); }
+
+/* the wrapped book that turns over to show the cover */
+.flip { position: relative; width: 288px; height: 512px; padding: 0; border: 0; background: none; perspective: 1400px; flex: none; }
+.flip[aria-disabled='true'] { cursor: default; }
+.flip-face { position: absolute; inset: 0; overflow: hidden; border-radius: 3px 8px 8px 3px; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform 0.9s cubic-bezier(0.3, 1.15, 0.5, 1); box-shadow: 0 1px 0 rgba(61, 58, 75, 0.5), 0 18px 40px rgba(61, 58, 75, 0.22); }
+.flip-face::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(61, 58, 75, 0.16) 0, rgba(255, 255, 255, 0.28) 3%, transparent 8%); }
+.flip-cover { transform: rotateY(180deg); }
+.flipped .flip-wrap { transform: rotateY(-180deg); }
+.flipped .flip-cover { transform: rotateY(0); }
+
+.flip-wrap { background: var(--paper); border: 1.5px solid var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--ink); background-image: repeating-linear-gradient(135deg, rgba(61, 58, 75, 0.045) 0 1px, transparent 1px 9px); }
+.wrap-label { font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
+.wrap-year { font-family: var(--heading); font-weight: 600; font-size: 84px; line-height: 1; letter-spacing: -0.03em; }
+.wrap-hint { margin-top: 18px; padding: 9px 20px; border: 1.5px solid var(--ink); border-radius: 999px; font-family: var(--heading); font-weight: 600; font-size: 16px; background: var(--butter); animation: nudge 1.8s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateY(-4px); } }
+
+.rise { animation: rise 0.6s 0.55s cubic-bezier(0.2, 1, 0.3, 1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+
+/* controls */
+.controls { width: 100%; max-width: 340px; margin-top: 26px; display: grid; gap: 16px; }
+.actions { display: grid; gap: 10px; }
+.btn { min-height: 50px; padding: 12px 16px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--paper); font-size: 17px; }
+.btn:hover:not(:disabled) { background: var(--butter); }
+.btn:disabled { opacity: 0.6; cursor: default; }
+.btn-solid { background: var(--ink); color: var(--cream); }
+.btn-solid:hover:not(:disabled) { background: #2a2836; }
+.field { display: grid; gap: 5px; text-align: left; font-size: 13px; color: var(--ink-soft); }
+.field input { padding: 12px 14px; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--paper); font-size: 16px; color: var(--ink); }
+.swatches { display: flex; justify-content: center; gap: 8px; }
+.swatches button { width: 44px; height: 44px; padding: 5px; border-radius: 50%; border: 1.5px solid var(--ink); background-clip: content-box; }
+.swatches button.on { border-width: 3px; padding: 3px; }
+
+/* the back cover */
+.back { width: 100%; margin-top: 40px; padding: 26px 22px 24px; text-align: left; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 3px 10px 10px 3px; box-shadow: 0 14px 34px rgba(61, 58, 75, 0.12); animation-delay: 0.7s; }
+.back h2 { font-size: 28px; line-height: 1.1; margin: 4px 0 12px; }
+.back h3 { font-size: 20px; line-height: 1.15; }
+.back p { margin: 0 0 10px; }
+.label { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--stamp); }
+.label.section { margin-top: 26px; padding-top: 18px; border-top: 1.5px solid var(--ink); margin-bottom: 12px; }
+.lead { font-size: 17.5px; line-height: 1.5; }
+.muted { color: var(--ink-soft); }
+.aside { margin-top: 18px; padding: 14px 16px 6px; background: var(--cream); border-left: 3px solid var(--ink); }
+.aside h3 { margin: 2px 0 6px; }
+
+.figures { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+.figures div { display: grid; }
+.figures dd { margin: 0; font-family: var(--heading); font-weight: 600; font-size: 40px; line-height: 1; letter-spacing: -0.02em; }
+.figures dt { font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); margin-top: 3px; }
+
+.longest { display: grid; grid-template-columns: 96px 1fr; gap: 16px; align-items: center; }
+.longest p { margin: 0 0 4px; }
+.jacket { position: relative; width: 96px; height: 144px; border: 1.5px solid var(--ink); border-radius: 2px 6px 6px 2px; overflow: hidden; box-shadow: 4px 5px 0 rgba(61, 58, 75, 0.16); }
+.jacket img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.jacket-plain { position: absolute; inset: 0; padding: 12px 8px 8px 12px; display: flex; flex-direction: column; justify-content: space-between; }
+.jacket-plain b { font-family: var(--heading); font-weight: 600; font-size: 14px; line-height: 1.08; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; }
+.jacket-plain span { font-size: 10px; font-style: italic; }
+
+.record { margin: 0; }
+.record-row { display: grid; grid-template-columns: 8.5em 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(61, 58, 75, 0.18); }
+.record-row:last-child { border-bottom: 0; }
+.record dt { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); padding-top: 3px; }
+.record dd { margin: 0; overflow-wrap: anywhere; }
+.stars { color: var(--stamp); letter-spacing: 1px; white-space: nowrap; }
+.stars i { font-style: normal; opacity: 0.25; }
+.footnote { margin-top: 20px !important; text-align: left; }
+.result > .link { margin-top: 22px; }
+
+/* short or narrow phones: a slightly smaller book so the button to open it stays in view */
+@media (max-height: 720px), (max-width: 340px) {
+  .cv-scale { --s: 0.68; }
+  .flip { width: 245px; height: 435px; }
+  .result-title { font-size: 29px; margin-bottom: 16px; }
+  .result { padding-top: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-face { transition: none; }
+  .wrap-hint, .rise { animation: none; }
+}
+
+/* ---------- Development gallery (/#types): every type's cover at full size ---------- */
+.gal { display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; }
+.gal-item { display: grid; gap: 8px; }
+.gal-item::before { content: attr(data-name); font: 600 12px var(--text); }
+.gal-cover { width: 360px; height: 640px; overflow: hidden; }

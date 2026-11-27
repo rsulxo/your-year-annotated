@@ -8,7 +8,8 @@ let warmedUp = false
 
 /** Render a node as a PNG at 3x: 1080 wide, and 1920 tall for the story layout. */
 export async function renderPng(node: HTMLElement): Promise<Blob> {
-  const options = { pixelRatio: 3, width: node.offsetWidth, height: node.offsetHeight }
+  // The node may sit inside scaled or rotated wrappers on the page; the image must not inherit any of that.
+  const options = { pixelRatio: 3, width: node.offsetWidth, height: node.offsetHeight, style: { transform: 'none', margin: '0' } }
   if (!warmedUp) {
     // Safari drops web fonts on the first render; a throwaway pass fixes it.
     await toBlob(node, options)

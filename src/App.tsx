@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ChangeEvent, type DragEvent } from 'react'
-import { Story } from './components/Story'
+import { Result } from './components/Result'
 import { SITE_NAME, WRAPPED_YEAR } from './lib/brand'
 import { loadCache, lookupBooks } from './lib/openLibrary'
 import { ExportError, parseExport } from './lib/parse'
@@ -65,11 +65,11 @@ export default function App() {
 
   if (!library || !stats || !personality) {
     return (
-      <main className="page landing">
+      <main className="page">
         <header className="hero">
           <p className="hero-tag">Your {YEAR} in books</p>
           <h1>{SITE_NAME}</h1>
-          <p className="lede">Find out what kind of reader you were this year, <mark>one tap at a time</mark>.</p>
+          <p className="lede">Find out what kind of reader you were this year, and get <em>the book cover to prove it</em>.</p>
         </header>
 
         <label
@@ -82,7 +82,6 @@ export default function App() {
           onDrop={onDrop}
         >
           <input type="file" accept=".csv,text/csv" onChange={(e: ChangeEvent<HTMLInputElement>) => readFile(e.target.files?.[0])} />
-          <span className="drop-icon" aria-hidden="true">📚</span>
           <span className="drop-title">Drop your export here</span>
           <span className="drop-sub">or tap to choose a Goodreads or StoryGraph .csv</span>
         </label>
@@ -120,8 +119,7 @@ export default function App() {
     const share = progress.total ? progress.done / progress.total : 0
     return (
       <main className="page loading" aria-live="polite">
-        <div className="loading-books" aria-hidden="true"><i /><i /><i /><i /><i /></div>
-        <h1>Shelving your books…</h1>
+        <h1>Reading your year…</h1>
         <div className="loading-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(share * 100)}>
           <i style={{ width: `${share * 100}%` }} />
         </div>
@@ -132,5 +130,5 @@ export default function App() {
 
   const note = undated > 0 ? `${undated === 1 ? '1 read book has' : `${undated} read books have`} no finish date and ${undated === 1 ? "isn't" : "aren't"} counted.` : undefined
 
-  return <Story books={books} stats={stats} personality={personality} year={YEAR} onRestart={() => setLibrary(null)} note={note} />
+  return <Result books={books} stats={stats} personality={personality} year={YEAR} onRestart={() => setLibrary(null)} note={note} />
 }
