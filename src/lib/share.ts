@@ -16,6 +16,41 @@ export async function renderPng(node: HTMLElement): Promise<Blob> {
   return blob
 }
 
+/**
+ * Pins every line break in place and returns a function that undoes it.
+ *
+ * The image is laid out a second time when it is drawn, and letters can come out a hair wider or
+ * narrower than on the page. A line that only just fitted then wraps differently, while each block
+ * keeps the height it had, which leaves blank lines or overlapping ones. With the breaks pinned,
+ * the image cannot re-wrap. Words must be wrapped in elements with the class "w".
+ */
+export function freezeLines(root: HTMLElement): () => void {
+  const blocks = new Map<HTMLElement, HTMLElement[]>()
+  root.querySelectorAll<HTMLElement>('.w').forEach((word) => {
+    const block = word.closest<HTMLElement>('p, h2, li')
+    if (block) blocks.set(block, [...(blocks.get(block) ?? []), word])
+  })
+  // Measure everything before changing anything.
+  const starts: HTMLElement[] = []
+  for (const words of blocks.values()) {
+    let top = words[0].offsetTop
+    for (const word of words.slice(1)) {
+      if (word.offsetTop - top > 5) starts.push(word)
+      top = word.offsetTop
+    }
+  }
+  const added = starts.map((word) => {
+    const br = document.createElement('br')
+    word.before(br)
+    return br
+  })
+  for (const block of blocks.keys()) block.style.whiteSpace = 'nowrap'
+  return () => {
+    added.forEach((br) => br.remove())
+    for (const block of blocks.keys()) block.style.whiteSpace = ''
+  }
+}
+
 export function download(blob: Blob, fileName: string) {
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')

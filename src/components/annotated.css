@@ -23,7 +23,8 @@
 .prose-first { text-indent: 0; }
 
 /* highlighter */
-.mark { --hl: #ffe889; padding: 0 3px; margin: 0 -1px; border-radius: 3px; background: linear-gradient(transparent 12%, var(--hl) 12% 90%, transparent 90%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* the highlight runs a little past the words without pushing the next letter or full stop away */
+.mark { --hl: #ffe889; padding: 0 2px; margin: 0 -2px; border-radius: 3px; background: linear-gradient(transparent 12%, var(--hl) 12% 90%, transparent 90%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .mark-pink { --hl: #f9c6d3; }
 .mark-lavender { --hl: #d9c8f5; }
 .mark-mint { --hl: #bfe8d2; }
@@ -97,6 +98,8 @@
 .shot .prose { font-size: var(--fs, 12.8px); line-height: 1.66; }
 /* the image has longer lines, where a held-together phrase would leave a hole at the end of the line above */
 .shot .mark { white-space: normal; }
+/* no hyphenation in the image: its line breaks are pinned word by word before it is drawn */
+.shot .prose { -webkit-hyphens: none; hyphens: none; }
 .shot .note { font-size: calc(var(--fs, 12.8px) * 1.34); margin: 0 0 0.3em 14px !important; animation: none; }
 .shot .note::before { content: none; }
 

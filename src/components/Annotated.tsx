@@ -3,7 +3,7 @@ import { countEvent } from '../lib/analytics'
 import { HASHTAG, SITE_NAME } from '../lib/brand'
 import { passageFor, tabsFor, type GenreTab, type Mark, type Passage } from '../lib/passage'
 import type { Personality } from '../lib/personality'
-import { canShareImages, download, renderPng, shareImage } from '../lib/share'
+import { canShareImages, download, freezeLines, renderPng, shareImage } from '../lib/share'
 import { styleOf } from '../lib/typeStyle'
 import type { ShelfBook, Stats } from '../lib/types'
 import { Footer } from './Footer'
@@ -36,12 +36,17 @@ function EdgeTabs({ tabs }: { tabs: GenreTab[] }) {
   )
 }
 
-function PageHead({ passage, year }: { passage: Passage; year: number }) {
+/** Text with each word in its own element, so the image's line breaks can be pinned (see freezeLines). */
+function Words({ text }: { text: string }) {
+  return <>{text.split(/(\s+)/).map((part, i) => (part.trim() ? <span key={i} className="w">{part}</span> : part))}</>
+}
+
+function PageHead({ passage, year, pinned = false }: { passage: Passage; year: number; pinned?: boolean }) {
   return (
     <>
       <p className="leaf-running" aria-hidden="true"><span>{SITE_NAME}</span><span>{year}</span></p>
       <p className="chapter">Chapter {year}</p>
-      <h2 className="chapter-title">{passage.heading}</h2>
+      <h2 className="chapter-title">{pinned ? <Words text={passage.heading} /> : passage.heading}</h2>
       <div className="rule" aria-hidden="true" />
     </>
   )
@@ -88,7 +93,15 @@ export function Annotated({ books, stats, personality, year, onRestart }: Props)
     setNotice('')
     try {
       await document.fonts.ready
-      await handle(await renderPng(shot.current), `your-year-annotated-${year}.png`)
+      // Hold the line breaks still while the image is drawn, then let them go again.
+      const thaw = freezeLines(shot.current)
+      let blob: Blob
+      try {
+        blob = await renderPng(shot.current)
+      } finally {
+        thaw()
+      }
+      await handle(blob, `your-year-annotated-${year}.png`)
     } catch {
       setFailed(true)
     } finally {
@@ -270,11 +283,11 @@ export function Shot({ passage, tabs, personality, year, name = '', desk = DESKS
 
   return (
     <div className="shot" ref={innerRef} style={deskStyle(desk)}>
-      <p className="shot-top">{whose} {year} in books, <em>annotated</em></p>
+      <p className="shot-top"><Words text={`${whose} ${year} in books,`} /> <em className="w">annotated</em></p>
       <div className="shot-stack">
         <div className="leaf shot-leaf">
           <EdgeTabs tabs={tabs} />
-          <PageHead passage={passage} year={year} />
+          <PageHead passage={passage} year={year} pinned />
           <div className="shot-text" ref={room}>
             <div ref={words}>
             {paragraphs.map((para, p) => {
@@ -285,21 +298,21 @@ export function Shot({ passage, tabs, personality, year, name = '', desk = DESKS
                 <Fragment key={para.id}>
                   <p className={`prose${p === 0 ? ' prose-first' : ''}`}>
                     {para.pieces.map((piece, i) =>
-                      typeof piece === 'string' ? piece : <span key={i} className={`mark mark-${piece.tint}${piece.title ? ' mark-title' : ''}`}>{piece.text}</span>,
+                      typeof piece === 'string' ? <Words key={i} text={piece} /> : <span key={i} className={`mark mark-${piece.tint}${piece.title ? ' mark-title' : ''}`}><Words text={piece.text} /></span>,
                     )}
                   </p>
-                  {note && <p className={`note note-${note.tint}`}>{note.note}</p>}
+                  {note && <p className={`note note-${note.tint}`}><Words text={note.note} /></p>}
                 </Fragment>
               )
             })}
             </div>
           </div>
           <div className="shot-end">
-            <p className="sticker" style={{ backgroundColor: styleOf(main.name).colour }}><i>Reader type</i><b>{main.name}</b></p>
+            <p className="sticker" style={{ backgroundColor: styleOf(main.name).colour }}><i>Reader type</i><b><Words text={main.name} /></b></p>
             {tabs.length > 0 && (
               <ul className="shot-key">
                 {tabs.slice(0, 3).map((t, i) => (
-                  <li key={t.genre}><i style={{ backgroundColor: TAB_COLOURS[i] }} />{t.genre} <b>{t.count}</b></li>
+                  <li key={t.genre}><i style={{ backgroundColor: TAB_COLOURS[i] }} /><Words text={t.genre} /> <b className="w">{t.count}</b></li>
                 ))}
               </ul>
             )}
