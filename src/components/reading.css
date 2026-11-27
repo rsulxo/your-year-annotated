@@ -185,3 +185,18 @@
 .slot { gap: 12px; }
 .slot-label { display: flex; flex-direction: column; align-items: center; gap: 1px; font-size: 12.5px; line-height: 1.25; font-weight: 400; letter-spacing: 0; text-transform: none; white-space: nowrap; }
 .slot-label b { margin: 0; font-size: 15px; letter-spacing: 0.08em; }
+
+/* ---------- The one shareable: the spread on the table, with the year in short beneath ---------- */
+.shot { padding: 32px 26px 26px; }
+.shot-spread { --s: 0.385; margin-top: 20px; }
+.shot-name { margin-top: 22px; font-size: 34px; }
+.shot-name-long { font-size: 27px; }
+.shot-summary { margin-top: 16px !important; padding-top: 16px; border-top: 1.5px dashed rgba(255, 241, 184, 0.5); font-size: 13.5px; line-height: 1.45; color: var(--cream); }
+.shot-next { margin-top: 10px !important; font-size: 13.5px; line-height: 1.45; color: var(--cream); }
+.shot-next b, .next b { font-weight: 600; }
+
+/* the same words on the page, so people can see what the image will say */
+.summary { width: 100%; margin-top: 8px; padding: 18px 20px; border: 2px solid var(--ink); border-radius: 16px; background: var(--paper); box-shadow: 0 5px 0 rgba(61, 58, 75, 0.2); text-align: left; }
+.summary h2 { font-size: 21px; line-height: 1.15; }
+.summary p { margin: 8px 0 0; }
+.summary .next { padding-top: 8px; border-top: 1.5px dashed rgba(61, 58, 75, 0.35); }

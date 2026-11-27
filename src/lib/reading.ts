@@ -86,3 +86,20 @@ export function fortunesFor(stats: Stats, personality: Personality, books: Shelf
   })
   return out
 }
+
+const clip = (text: string, max = 40) => (text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text)
+
+/** A few plain sentences on how the year went, for the page and for the image people share. */
+export function yearSummary(stats: Stats, personality: Personality): string {
+  const parts = [`${plural(stats.bookCount, 'book')} and ${num(stats.pages)} pages, by ${plural(stats.authorCount, 'author')}.`]
+  if (stats.topGenre && stats.busiestMonth) parts.push(`${stats.topGenre.name} kept calling, and ${stats.busiestMonth.name} was the busiest month.`)
+  else if (stats.topGenre) parts.push(`${stats.topGenre.name} kept calling.`)
+  else if (stats.busiestMonth) parts.push(`${stats.busiestMonth.name} was the busiest month.`)
+  if (stats.favourite) {
+    const title = clip(stats.favourite.title)
+    // A shortened title already ends in an ellipsis, so it takes no full stop.
+    parts.push(`The favourite was ${title}${title.endsWith('…') ? '' : '.'}`)
+  }
+  if (personality.habit) parts.push(`Also answers to ${personality.habit.name}.`)
+  return parts.join(' ')
+}

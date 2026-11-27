@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { HASHTAG, SITE_NAME } from '../lib/brand'
 import type { Personality } from '../lib/personality'
-import { fortunesFor, yearCardTitle, yearReading } from '../lib/reading'
+import { fortunesFor, yearCardTitle, yearReading, yearSummary } from '../lib/reading'
 import { canShareImages, download, renderPng, shareImage } from '../lib/share'
 import type { ShelfBook, Stats } from '../lib/types'
 import { Footer } from './Footer'
@@ -30,11 +30,11 @@ export function Reading({ books, stats, personality, year, onRestart }: Props) {
   const [focus, setFocus] = useState<number | null>(null)
   const [draw, setDraw] = useState(0)
   const [name, setName] = useState('')
-  const [saving, setSaving] = useState('')
+  const [saving, setSaving] = useState(false)
   const [failed, setFailed] = useState(false)
+  const [notice, setNotice] = useState('')
   const [shareable] = useState(canShareImages)
-  const cardShot = useRef<HTMLDivElement>(null)
-  const spreadShot = useRef<HTMLDivElement>(null)
+  const shot = useRef<HTMLDivElement>(null)
   const cardButtons = useRef<(HTMLButtonElement | null)[]>([])
   const tableRef = useRef<HTMLElement>(null)
   const [cardScale, setCardScale] = useState(0.34)
@@ -88,35 +88,36 @@ export function Reading({ books, stats, personality, year, onRestart }: Props) {
   }, [isOpen])
 
   const caption = `The cards have spoken: in ${year} I was ${main.name}. ${num(stats.bookCount)} books, ${num(stats.pages)} pages. ${HASHTAG}`
-  const save = async (which: 'card' | 'spread', how: 'share' | 'download') => {
-    const node = which === 'card' ? cardShot.current : spreadShot.current
-    if (!node) return
-    setSaving(which)
+  const summary = yearSummary(stats, personality)
+
+  // One image: the whole spread on the table, with the summary beneath.
+  const makeImage = async (handle: (blob: Blob, fileName: string) => void | Promise<void>) => {
+    if (!shot.current) return
+    setSaving(true)
     setFailed(false)
+    setNotice('')
     try {
       await document.fonts.ready
-      const blob = await renderPng(node)
-      const fileName = `shelf-portrait-${which}-${year}.png`
-      if (how === 'share') await shareImage(blob, fileName, caption)
-      else download(blob, fileName)
+      await handle(await renderPng(shot.current), `shelf-portrait-${year}.png`)
     } catch {
       setFailed(true)
     } finally {
-      setSaving('')
+      setSaving(false)
     }
   }
-  const saveButtons = (which: 'card' | 'spread', label: string) => (
-    <>
-      {shareable && (
-        <button className="btn btn-solid" disabled={!!saving} onClick={() => save(which, 'share')}>
-          {saving === which ? 'Preparing…' : `Share ${label}`}
-        </button>
-      )}
-      <button className={`btn${shareable ? '' : ' btn-solid'}`} disabled={!!saving} onClick={() => save(which, 'download')}>
-        {saving === which && !shareable ? 'Preparing…' : `Save ${label}`}
-      </button>
-    </>
-  )
+  const onDownload = () => makeImage(download)
+  // Phones open their share sheet. Where there is none, the image is copied ready to paste, or saved.
+  const onShare = () =>
+    makeImage(async (blob, fileName) => {
+      if (shareable) return shareImage(blob, fileName, caption)
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
+        setNotice('Image copied. Paste it into your post.')
+      } catch {
+        download(blob, fileName)
+        setNotice('This browser cannot share directly, so the image was saved instead.')
+      }
+    })
 
   const hint = !dealt
     ? 'Three cards will be dealt: what you read, who you are, and what comes next.'
@@ -161,15 +162,24 @@ export function Reading({ books, stats, personality, year, onRestart }: Props) {
       <p className="hint" aria-live="polite">{hint}</p>
 
       {allTurned && (
+        <section className="summary rise" aria-labelledby="summary-title">
+          <h2 id="summary-title">Your year, in short</h2>
+          <p>{summary}</p>
+          <p className="next"><b>What comes next:</b> {fortune.title}.</p>
+        </section>
+      )}
+
+      {allTurned && (
         <section className="keep rise">
           <label className="field">
             <span>Your name on the image (optional)</span>
             <input value={name} maxLength={20} autoComplete="given-name" enterKeyHint="done" onChange={(e) => setName(e.target.value)} />
           </label>
-          {saveButtons('card', 'my card')}
-          <button className="btn" disabled={!!saving} onClick={() => save('spread', shareable ? 'share' : 'download')}>
-            {saving === 'spread' ? 'Preparing…' : `${shareable ? 'Share' : 'Save'} the whole spread`}
+          <button className="btn btn-solid" disabled={saving} onClick={onShare}>
+            {saving ? 'Preparing…' : 'Share my reading'}
           </button>
+          <button className="btn" disabled={saving} onClick={onDownload}>Download my reading</button>
+          {notice && <p className="small" role="status">{notice}</p>}
           {failed && <p className="small" role="alert">The image could not be created in this browser.</p>}
           <button className="link" onClick={onRestart}>Try another file</button>
         </section>
@@ -221,23 +231,18 @@ export function Reading({ books, stats, personality, year, onRestart }: Props) {
 
       {/* Laid out off screen at full size, only so they can be turned into images. */}
       <div className="shots" aria-hidden="true">
-        <div className="shot" ref={cardShot}>
-          <p className="shot-top">{whose} {year} in books</p>
-          <div className="shot-card"><TypeCard personality={personality} /></div>
-          <p className="shot-line">{main.line}</p>
-          <p className="shot-foot">{num(stats.bookCount)} books · {num(stats.pages)} pages · {HASHTAG}</p>
-        </div>
-        <div className="shot" ref={spreadShot}>
+        <div className="shot" ref={shot}>
           <p className="shot-top">{whose} {year} reading</p>
           <div className="shot-spread">
             {faces.map((face, i) => (
               <div className="shot-mini" key={i}><span className="scale">{face}</span></div>
             ))}
           </div>
-          <h2 className="shot-name">{main.name}</h2>
+          <h2 className={`shot-name${main.name.length > 16 ? ' shot-name-long' : ''}`}>{main.name}</h2>
           <p className="shot-line">{main.line}</p>
-          <p className="shot-fortune"><b>{fortune.title}.</b> {fortune.text}</p>
-          <p className="shot-foot">{num(stats.bookCount)} books · {num(stats.pages)} pages · {HASHTAG}</p>
+          <p className="shot-summary">{summary}</p>
+          <p className="shot-next"><b>What comes next:</b> {fortune.title}.</p>
+          <p className="shot-foot">{HASHTAG}</p>
         </div>
       </div>
     </main>
