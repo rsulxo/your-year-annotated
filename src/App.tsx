@@ -20,21 +20,56 @@ const out = (href: string, text: string) => (
   <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${text} (opens in a new tab)`}>{text}</a>
 )
 
-/** The same, as a full-width button that is easy to hit with a thumb. */
-const outButton = (href: string, text: string) => (
-  <a className="go" href={href} target="_blank" rel="noopener noreferrer" aria-label={`${text} (opens in a new tab)`}>{text}</a>
-)
+const GOODREADS_EXPORT = 'https://www.goodreads.com/review/import'
+
+/**
+ * Goodreads tells phones to open every goodreads.com link in its app, and the app has no export page.
+ * Two ways round that, since a website cannot simply switch it off:
+ *
+ * - iPhone: the handover to the app only happens when a link to goodreads.com is tapped directly. So the
+ *   button points at an address on this site, which Netlify redirects (see netlify.toml); a redirect
+ *   stays in the browser.
+ * - Android Chrome: the link is sent as an "intent" addressed to Chrome itself, so the app is never asked.
+ *   If that fails, Chrome falls back to the ordinary address.
+ */
+function chromeIntent(url: string): string | null {
+  const ua = navigator.userAgent
+  if (!/Android/.test(ua) || !/Chrome\/\d/.test(ua) || /SamsungBrowser|EdgA|OPR\/|Firefox|; wv\)/.test(ua)) return null
+  const { host, pathname } = new URL(url)
+  return `intent://${host}${pathname}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(url)};end`
+}
+
+function ExportButton() {
+  const text = 'Open the Goodreads export page'
+  return (
+    <a
+      className="go"
+      href={import.meta.env.PROD ? 'go/goodreads-export' : GOODREADS_EXPORT}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${text} (opens in a new tab)`}
+      onClick={(e) => {
+        const intent = chromeIntent(GOODREADS_EXPORT)
+        if (!intent) return
+        e.preventDefault()
+        window.location.href = intent
+      }}
+    >
+      {text}
+    </a>
+  )
+}
 
 const STEPS: Record<Source, { intro: string; steps: ReactNode[]; tip: string }> = {
   goodreads: {
     intro: 'Goodreads keeps a list of everything you have read. It will hand you a copy as a small file, and that file is all we need.',
     steps: [
-      <>Open {out('https://www.goodreads.com', 'goodreads.com')} in a web browser and sign in. This has to be the website; the Goodreads app has no export button.</>,
-      <>Choose My Books at the top. In the left-hand column, under Tools, choose Import and export. If you are already signed in, this takes you straight there: {outButton('https://www.goodreads.com/review/import', 'Open the Goodreads export page')}</>,
+      'Open goodreads.com in a web browser and sign in. This has to be the website; the Goodreads app has no export button.',
+      <>Choose My Books at the top. In the left-hand column, under Tools, choose Import and export. If you are already signed in, this takes you straight there: <ExportButton /></>,
       'Press Export Library and give it a minute. A dated link appears on the same page; press it to download the file.',
       'Come back here, tap the yellow box above and pick that file. It is called goodreads_library_export.csv and is usually in your Downloads folder.',
     ],
-    tip: 'On a phone? It works in your phone’s browser too. If a link opens the Goodreads app instead, press and hold the link and choose to open it in a new tab. If you cannot see My Books, ask the browser for the desktop site.',
+    tip: 'On a phone? It works in your phone’s browser too. If the button still opens the Goodreads app, press and hold it and choose to open it in a new tab. If you cannot see My Books, ask the browser for the desktop site.',
   },
   storygraph: {
     intro: 'StoryGraph will give you a copy of your reading list as a small file, and that file is all we need.',

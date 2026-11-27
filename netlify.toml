@@ -5,3 +5,11 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# The how-to's export button points here rather than straight at Goodreads. On an iPhone a direct link
+# is handed to the Goodreads app, which has no export page; a redirect stays in the browser.
+[[redirects]]
+  from = "/go/goodreads-export"
+  to = "https://www.goodreads.com/review/import"
+  status = 302
+  force = true
