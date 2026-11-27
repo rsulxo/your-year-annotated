@@ -48,7 +48,6 @@ export default function App() {
   const stats = useMemo(() => (library ? computeStats(library, YEAR, lookups) : null), [library, lookups])
   const books = useMemo(() => (library ? shelfBooks(library, YEAR, lookups) : []), [library, lookups])
   const personality = useMemo(() => (stats ? personalityFor(stats) : null), [stats])
-  const undated = library ? library.books.filter((b) => b.year === null).length : 0
 
   // Fetch genres for this year's books.
   useEffect(() => {
@@ -159,7 +158,5 @@ export default function App() {
     )
   }
 
-  const note = undated > 0 ? `${undated === 1 ? '1 read book has' : `${undated} read books have`} no finish date and ${undated === 1 ? "isn't" : "aren't"} counted.` : undefined
-
-  return <Reading books={books} stats={stats} personality={personality} year={YEAR} onRestart={() => setLibrary(null)} note={note} />
+  return <Reading books={books} stats={stats} personality={personality} year={YEAR} onRestart={() => setLibrary(null)} />
 }

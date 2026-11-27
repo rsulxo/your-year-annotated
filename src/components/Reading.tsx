@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { HASHTAG, SITE_NAME } from '../lib/brand'
 import type { Personality } from '../lib/personality'
 import { fortunesFor, yearCardTitle, yearReading } from '../lib/reading'
@@ -18,12 +18,10 @@ interface Props {
   personality: Personality
   year: number
   onRestart: () => void
-  /** e.g. how many read books had no finish date. */
-  note?: string
 }
 
 /** The reading table: deal three cards, turn each one over, read it, keep one. */
-export function Reading({ books, stats, personality, year, onRestart, note }: Props) {
+export function Reading({ books, stats, personality, year, onRestart }: Props) {
   const { main, habit } = personality
   const fortunes = useMemo(() => fortunesFor(stats, personality, books, year), [stats, personality, books, year])
 
@@ -38,6 +36,23 @@ export function Reading({ books, stats, personality, year, onRestart, note }: Pr
   const cardShot = useRef<HTMLDivElement>(null)
   const spreadShot = useRef<HTMLDivElement>(null)
   const cardButtons = useRef<(HTMLButtonElement | null)[]>([])
+  const tableRef = useRef<HTMLElement>(null)
+  const [cardScale, setCardScale] = useState(0.34)
+
+  // Size the three cards so the space at each end of the table equals the space between them.
+  useLayoutEffect(() => {
+    const table = tableRef.current
+    if (!table) return
+    const fit = () => {
+      const gap = parseFloat(getComputedStyle(table).getPropertyValue('--gap')) || 14
+      const room = table.clientWidth - 14 - gap * 4 // 14px is the gold line and its margin, both sides
+      setCardScale(Math.min(0.46, Math.max(0.24, room / 3 / 260)))
+    }
+    fit()
+    const observer = new ResizeObserver(fit)
+    observer.observe(table)
+    return () => observer.disconnect()
+  }, [])
 
   const fortune = fortunes[draw % fortunes.length]
   // "Asha’s 2026 in books" when a name is given, "My 2026 in books" when not.
@@ -118,7 +133,7 @@ export function Reading({ books, stats, personality, year, onRestart, note }: Pr
       <p className="eyebrow">{SITE_NAME} · {year}</p>
       <h1 className="reading-title">{allTurned ? <>The cards say you are <em>{main.name}</em></> : 'Your reading awaits'}</h1>
 
-      <section className={`table${dealt ? ' dealt' : ''}`} aria-label="Your three cards">
+      <section ref={tableRef} className={`table${dealt ? ' dealt' : ''}`} style={{ '--s': cardScale } as CSSProperties} aria-label="Your three cards">
         <div className="spread">
           {faces.map((face, i) => {
             const up = i < turned
@@ -135,7 +150,7 @@ export function Reading({ books, stats, personality, year, onRestart, note }: Pr
                   <span className="flip-face flip-back" aria-hidden="true"><span className="scale"><CardBack /></span></span>
                   <span className="flip-face flip-front" aria-hidden="true"><span className="scale">{face}</span></span>
                 </button>
-                <span className="slot-label"><b>{NUMERALS[i]}</b> {POSITIONS[i]}</span>
+                <span className="slot-label"><b>{NUMERALS[i]}</b><span>{POSITIONS[i]}</span></span>
               </div>
             )
           })}
@@ -156,7 +171,6 @@ export function Reading({ books, stats, personality, year, onRestart, note }: Pr
             {saving === 'spread' ? 'Preparing…' : `${shareable ? 'Share' : 'Save'} the whole spread`}
           </button>
           {failed && <p className="small" role="alert">The image could not be created in this browser.</p>}
-          {note && <p className="small">{note}</p>}
           <button className="link" onClick={onRestart}>Try another file</button>
         </section>
       )}
