@@ -1,9 +1,8 @@
 import type { Ref } from 'react'
 import { HASHTAG } from '../lib/brand'
-import { genreColourOf } from '../lib/colours'
 import type { Personality } from '../lib/personality'
 import { styleOf, TYPE_COUNT } from '../lib/typeStyle'
-import type { ShelfBook, Stats } from '../lib/types'
+import type { Stats } from '../lib/types'
 
 const num = (n: number) => n.toLocaleString('en-GB')
 /** Long names such as "The Chunky Book Champion" are set a size smaller. */
@@ -29,7 +28,6 @@ export function TypeFace({ personality }: { personality: Personality }) {
 
 interface ShareCardProps {
   ref?: Ref<HTMLDivElement>
-  books: ShelfBook[]
   stats: Stats
   personality: Personality
   /** "2026" or "all time". */
@@ -38,15 +36,10 @@ interface ShareCardProps {
 }
 
 /** The 360x640 card that is exported at 1080x1920. */
-export function ShareCard({ ref, books, stats, personality, label, colour }: ShareCardProps) {
+export function ShareCard({ ref, stats, personality, label, colour }: ShareCardProps) {
   const { main, habit } = personality
   const type = styleOf(main.name)
-  const colourOf = genreColourOf(stats)
 
-  // Mini shelf: scaled so any number of books fits one row.
-  const maxPages = stats.longest?.pages ?? 1
-  const widths = books.map((b) => 5 + ((b.pages ?? (stats.avgPages || 250)) / maxPages) * 16)
-  const scale = Math.min(1, 290 / widths.reduce((sum, w) => sum + w + 2, 0))
   const pages = num(stats.pages)
   const count = num(stats.bookCount)
 
@@ -63,11 +56,7 @@ export function ShareCard({ ref, books, stats, personality, label, colour }: Sha
         <div style={{ background: '#C8EBD9' }}><b>{num(stats.authorCount)}</b><span>authors</span></div>
         <div style={{ background: '#D9C8F5' }}><b>{stats.genreBasis ? stats.genreCount : '—'}</b><span>genres</span></div>
       </div>
-      <div className={`st-row st-row-mini${scale < 0.6 ? ' st-row-dense' : ''}`}>
-        {books.map((b, i) => (
-          <i key={b.id} style={{ width: Math.max(1.5, widths[i] * scale), height: 44 + ((i * 7) % 5) * 6, background: colourOf(b.genre) }} />
-        ))}
-      </div>
+      <p className="st-poster-line">{main.line}</p>
       <dl>
         {stats.topGenre && <div><dt>Top genre</dt><dd>{stats.topGenre.name}</dd></div>}
         {stats.topAuthor && <div><dt>Top author</dt><dd>{stats.topAuthor.name}</dd></div>}

@@ -117,3 +117,11 @@ mark { background: linear-gradient(transparent 55%, var(--butter) 55% 92%, trans
 .drop:hover, .drop-over, .drop:focus-within { box-shadow: 8px 8px 0 var(--ink); }
 .lock { border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
 .howto { box-shadow: 3px 3px 0 var(--ink); }
+
+/* ---------- Refinement: calmer and more grown-up ---------- */
+.hero-tag { rotate: 0deg; background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+.hero h1 { text-shadow: none; }
+.drop { border-width: 2px; border-radius: 18px; box-shadow: 0 4px 0 var(--ink); }
+.drop:hover, .drop-over, .drop:focus-within { transform: none; box-shadow: 0 6px 0 var(--ink); }
+.lock { border-width: 1.5px; box-shadow: none; }
+.howto { border-width: 1.5px; border-radius: 14px; box-shadow: 0 3px 0 var(--ink); }

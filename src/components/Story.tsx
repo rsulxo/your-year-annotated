@@ -417,7 +417,7 @@ export function Story({ books, stats, personality, year, onRestart, note }: Prop
       <div className="st-center">
         <h2>Your {year}, on <mark>one card</mark></h2>
         <div className="st-poster-wrap" data-hold>
-          <ShareCard ref={posterRef} books={books} stats={stats} personality={personality} label={label} colour={cardColour} />
+          <ShareCard ref={posterRef} stats={stats} personality={personality} label={label} colour={cardColour} />
         </div>
         <div className="st-swatches" role="group" aria-label="Card colour">
           {cardColours.map((c) => (

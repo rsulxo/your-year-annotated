@@ -1,7 +1,7 @@
 import { ShareCard, TypeFace } from '../components/TypeCards'
 import '../components/story.css'
 import { sampleLibrary } from '../lib/sample'
-import { computeStats, shelfBooks } from '../lib/stats'
+import { computeStats } from '../lib/stats'
 import { styleOf } from '../lib/typeStyle'
 import { everyPairing, everyType } from './allTypes'
 
@@ -11,7 +11,6 @@ import { everyPairing, everyType } from './allTypes'
  */
 export default function TypeGallery() {
   const year = sampleLibrary.books[0].year as number
-  const books = shelfBooks(sampleLibrary, year, {})
   // Stress the share card with the largest numbers and longest labels it should ever see.
   const stats = {
     ...computeStats(sampleLibrary, year, {}),
@@ -40,7 +39,7 @@ export default function TypeGallery() {
               {p.habit && <p><b>{p.habit.name}:</b> <span className="st-habit-meaning">{p.habit.meaning} </span>{p.habit.why}</p>}
             </div>
             <div className="gal-poster" data-fit>
-              <ShareCard books={books} stats={stats} personality={p} label="all time" colour={colour} />
+              <ShareCard stats={stats} personality={p} label="all time" colour={colour} />
             </div>
           </section>
         )
