@@ -1,10 +1,10 @@
 # Shelf Portrait
 
-Find out what kind of reader you were in 2026, and get the book cover to prove it.
+A tarot reading for your year in books.
 
-Upload a Goodreads or StoryGraph CSV export. A wrapped book turns over to show a cover about you: your reader type is the title, your name is the author, and your year is the blurb. The cover downloads (or shares) as a 1080×1920 image. Underneath is a "back cover" with what the type means, your numbers, your longest read and a few records.
+Upload a Goodreads or StoryGraph CSV export and three cards are dealt: **the past** (what you read in 2026), **your nature** (your reader type, one of twenty) and **your fortune** (what the cards suggest next). Turn each one over, read it, draw another fortune if you like, then save your reader card or the whole spread as a 1080×1920 image.
 
-Everything runs in the browser and there is no backend. The file is never uploaded; only titles, authors and ISBNs go to the Open Library search API to find genres and one book jacket, and results are cached in localStorage.
+Everything runs in the browser and there is no backend. The file is never uploaded; only titles, authors and ISBNs go to the Open Library search API to work out genres, and the results are cached in localStorage.
 
 ## Commands
 
@@ -13,15 +13,25 @@ Everything runs in the browser and there is no backend. The file is never upload
 - `pnpm test` – unit tests
 - `pnpm lint`
 
+## Publishing
+
+Pushing to `main` on GitHub builds and publishes the site with `.github/workflows/deploy.yml`. One-off setup: in the repository, open Settings → Pages and set Source to "GitHub Actions". The build uses relative paths, so it works at a project address such as `https://<user>.github.io/<repo>/`.
+
 ## Layout
 
+- `src/App.tsx` – start page (upload and the how-to) and the loading screen
+- `src/components/Reading.tsx` – the table: deal, turn over, read, save
+- `src/components/TarotCard.tsx` – the three kinds of card
 - `src/lib/parse.ts` – CSV parsing for both export formats
-- `src/lib/openLibrary.ts`, `src/lib/genres.ts` – genre and jacket lookup, genre mapping
+- `src/lib/openLibrary.ts`, `src/lib/genres.ts` – genre lookup and mapping
 - `src/lib/stats.ts` – the numbers
-- `src/lib/personality.ts` – the 20 reader types and all their wording
-- `src/lib/typeStyle.ts` – each type's colour and edition number
+- `src/lib/personality.ts` – the twenty reader types and their wording
+- `src/lib/reading.ts` – the words for the year card and the fortunes
+- `src/lib/typeCards.ts` – which tarot card illustrates what
 - `src/lib/share.ts` – image export and sharing
-- `src/components/Cover.tsx` – the book cover (the shareable)
-- `src/components/Result.tsx` – the page: the flip, the controls and the back cover
-- `src/lib/brand.ts` – product name, hashtag and the year covered
-- `src/dev/` – `/#types` in development shows every type's cover, to check they fit
+- `src/lib/brand.ts` – name, hashtag, year covered and creator credit
+- `src/dev/` – `/#types` in development shows every card, to check they fit
+
+## Credits
+
+Card artwork by Pamela Colman Smith (1909–10), public domain via Wikimedia Commons. Full list in [CREDITS.md](CREDITS.md). Made by [@spine.explorer](https://www.instagram.com/spine.explorer/).

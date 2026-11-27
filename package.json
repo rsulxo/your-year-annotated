@@ -1,5 +1,5 @@
 {
-  "name": "book-wrapped",
+  "name": "shelf-portrait",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -28,5 +28,6 @@
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
-  }
+  },
+  "packageManager": "pnpm@12.16.1"
 }

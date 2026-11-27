@@ -74,11 +74,17 @@ b, strong { font-weight: 600; }
 .howto > p { margin: 6px 0 12px; font-size: 15px; }
 .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border: 1.5px solid var(--ink); border-radius: 10px; margin-bottom: 12px; }
 .tabs button { min-height: 44px; border: 0; border-radius: 7px; background: none; font-size: 16px; }
-.tabs button[aria-selected='true'] { background: var(--ink); color: var(--cream); }
+.tabs button[aria-pressed='true'] { background: var(--ink); color: var(--cream); }
 .howto ol { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 10px; font-size: 15px; }
 .howto li { counter-increment: step; display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; }
 .howto li::before { content: counter(step); width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--butter); display: grid; place-items: center; font-family: var(--heading); font-weight: 600; font-size: 15px; }
 .howto .tip { margin: 12px 0 0; padding-top: 10px; border-top: 1.5px dashed rgba(61, 58, 75, 0.35); font-size: 13.5px; color: var(--ink-soft); }
+
+/* ---------- Footer ---------- */
+
+.foot { margin-top: 22px; text-align: center; font-size: 13px; color: var(--ink-soft); display: grid; gap: 6px; justify-items: center; }
+.foot p { margin: 0; max-width: 36ch; }
+.foot a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; display: inline-block; padding: 13px 8px; margin: -13px -8px; }
 
 /* ---------- Shuffling ---------- */
 

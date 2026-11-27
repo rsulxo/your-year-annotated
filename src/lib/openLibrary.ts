@@ -87,39 +87,3 @@ export async function lookupBooks(
   saveCache(cache)
   return cache
 }
-
-const COVER_KEY = 'book-wrapped:covers:v1'
-
-/** Find a cover image for one book. Resolves with an image URL, or null if Open Library has none. */
-export async function findCover(title: string, author: string, signal: AbortSignal): Promise<string | null> {
-  const key = `${title}|${author}`.toLowerCase()
-  let cache: Record<string, number> = {}
-  try {
-    cache = JSON.parse(localStorage.getItem(COVER_KEY) ?? '{}')
-  } catch {
-    // No storage: just look it up.
-  }
-  const url = (id: number) => (id ? `https://covers.openlibrary.org/b/id/${id}-L.jpg` : null)
-  if (key in cache) return url(cache[key])
-
-  const short = title.split(/[:(]/)[0].trim()
-  for (const t of short && short !== title ? [title, short] : [title]) {
-    const res = await fetch(
-      `https://openlibrary.org/search.json?title=${encodeURIComponent(t)}&author=${encodeURIComponent(author)}&fields=cover_i&limit=5`,
-      { signal },
-    )
-    if (!res.ok) return null
-    const json = (await res.json()) as { docs?: { cover_i?: number }[] }
-    const id = json.docs?.find((d) => d.cover_i)?.cover_i
-    if (id) {
-      cache[key] = id
-      try {
-        localStorage.setItem(COVER_KEY, JSON.stringify(cache))
-      } catch {
-        // Storage full or blocked.
-      }
-      return url(id)
-    }
-  }
-  return null
-}

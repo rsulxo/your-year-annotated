@@ -1,10 +1,10 @@
-import { useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { HASHTAG, SITE_NAME } from '../lib/brand'
 import type { Personality } from '../lib/personality'
 import { fortunesFor, yearCardTitle, yearReading } from '../lib/reading'
 import { canShareImages, download, renderPng, shareImage } from '../lib/share'
-import { ART_CREDIT } from '../lib/typeCards'
 import type { ShelfBook, Stats } from '../lib/types'
+import { Footer } from './Footer'
 import { CardBack, FortuneCard, TypeCard, YearCard } from './TarotCard'
 import './reading.css'
 
@@ -36,6 +36,7 @@ export function Reading({ books, stats, personality, year, onRestart, note }: Pr
   const [shareable] = useState(canShareImages)
   const cardShot = useRef<HTMLDivElement>(null)
   const spreadShot = useRef<HTMLDivElement>(null)
+  const cardButtons = useRef<(HTMLButtonElement | null)[]>([])
 
   const fortune = fortunes[draw % fortunes.length]
   const faces: ReactNode[] = [<YearCard key="year" stats={stats} />, <TypeCard key="type" personality={personality} />, <FortuneCard key="fortune" fortune={fortune} />]
@@ -46,6 +47,27 @@ export function Reading({ books, stats, personality, year, onRestart, note }: Pr
     if (i === turned) setTurned(turned + 1)
     setFocus(i)
   }
+
+  // Closing a card hands keyboard focus back to the card it came from.
+  const close = () => {
+    const from = focus
+    setFocus(null)
+    if (from !== null) requestAnimationFrame(() => cardButtons.current[from]?.focus())
+  }
+  const isOpen = focus !== null
+  useEffect(() => {
+    if (!isOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setFocus((from) => {
+          if (from !== null) requestAnimationFrame(() => cardButtons.current[from]?.focus())
+          return null
+        })
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [isOpen])
 
   const caption = `The cards have spoken: in ${year} I was ${main.name}. ${num(stats.bookCount)} books, ${num(stats.pages)} pages. ${HASHTAG}`
   const save = async (which: 'card' | 'spread', how: 'share' | 'download') => {
@@ -88,6 +110,8 @@ export function Reading({ books, stats, personality, year, onRestart, note }: Pr
 
   return (
     <main className="reading">
+      {/* While a card is open, everything behind it is out of reach of the keyboard and screen readers. */}
+      <div className="stage" inert={isOpen}>
       <p className="eyebrow">{SITE_NAME} · {year}</p>
       <h1 className="reading-title">{allTurned ? <>The cards say you are <em>{main.name}</em></> : 'Your reading awaits'}</h1>
 
@@ -99,6 +123,7 @@ export function Reading({ books, stats, personality, year, onRestart, note }: Pr
             return (
               <div className="slot" key={i}>
                 <button
+                  ref={(el) => { cardButtons.current[i] = el }}
                   className={`flip flip-${i}${up ? ' flipped' : ''}${next ? ' next' : ''}`}
                   onClick={() => tap(i)}
                   disabled={!dealt || i > turned}
@@ -129,7 +154,8 @@ export function Reading({ books, stats, personality, year, onRestart, note }: Pr
         </section>
       )}
 
-      <p className="small credit">{ART_CREDIT}</p>
+      <Footer />
+      </div>
 
       {focus !== null && (
         <div className="focus" role="dialog" aria-modal="true" aria-label={`Card ${NUMERALS[focus]}, ${POSITIONS[focus]}`}>
@@ -165,7 +191,7 @@ export function Reading({ books, stats, personality, year, onRestart, note }: Pr
               </div>
             )}
 
-            <button className="btn btn-solid" autoFocus onClick={() => setFocus(null)}>
+            <button className="btn btn-solid" autoFocus onClick={close}>
               {turned < 3 ? 'Back to the table' : 'Back to my spread'}
             </button>
           </div>

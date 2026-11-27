@@ -8,7 +8,7 @@
 .tc-art img { display: block; height: 100%; width: auto; max-width: 100%; object-fit: contain; border-radius: 7px; box-shadow: 0 0 0 1.5px var(--ink), 0 4px 0 rgba(61, 58, 75, 0.25); background: var(--paper); user-select: none; }
 .tc-title { margin-top: 12px; font-family: var(--heading); font-weight: 600; font-size: 23px; line-height: 1.04; letter-spacing: -0.01em; min-height: 48px; display: flex; align-items: center; justify-content: center; }
 .tc-title-long { font-size: 19px; }
-.tc-kicker { margin-top: 3px; font-size: 9.5px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--red); }
+.tc-kicker { margin-top: 3px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); }
 
 /* the back of every card */
 .tb { background-color: var(--red); border-color: var(--butter); background-image: repeating-linear-gradient(45deg, rgba(255, 241, 184, 0.4) 0 1.5px, transparent 1.5px 13px), repeating-linear-gradient(-45deg, rgba(255, 241, 184, 0.4) 0 1.5px, transparent 1.5px 13px); }
@@ -20,6 +20,7 @@
 
 /* ---------- The reading ---------- */
 
+.stage { width: 100%; display: flex; flex-direction: column; align-items: center; }
 .reading { max-width: 440px; margin: 0 auto; padding: 24px 16px 64px; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .eyebrow { margin: 0; font-size: 11.5px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--red); }
 .reading-title { font-size: 31px; line-height: 1.1; margin: 8px 0 18px; max-width: 11em; }
@@ -41,8 +42,8 @@
 }
 .spread { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; gap: 10px; }
 .slot { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.slot-label { font-size: 9.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--butter); transition: opacity 0.4s 0.5s; }
-.slot-label b { font-family: var(--heading); font-size: 13px; letter-spacing: 0.06em; margin-right: 2px; }
+.slot-label { font-size: 11px; line-height: 1.3; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--butter); transition: opacity 0.4s 0.5s; }
+.slot-label b { font-family: var(--heading); font-size: 14px; letter-spacing: 0.06em; margin-right: 2px; }
 
 .flip { position: relative; width: calc(260px * var(--s)); height: calc(450px * var(--s)); padding: 0; border: 0; background: none; perspective: 900px; transition: transform 0.7s cubic-bezier(0.2, 1.1, 0.3, 1), filter 0.3s; }
 .flip:disabled { cursor: default; }
@@ -73,7 +74,6 @@
 .btn-solid { background: var(--ink); color: var(--cream); box-shadow: 0 4px 0 #1f1d29; }
 .btn-gold { background: var(--butter); }
 
-.credit { margin-top: 26px !important; max-width: 34ch; font-size: 12px; }
 .keep { width: 100%; max-width: 330px; margin-top: 12px; display: grid; gap: 12px; }
 .rise { animation: rise 0.6s 0.3s cubic-bezier(0.2, 1, 0.3, 1) both; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }

@@ -1,12 +1,8 @@
 import { toBlob } from 'html-to-image'
 
-/** Width of the on-screen image in CSS pixels; exported at 3x for 1080px. */
-export const SHOT_WIDTH = 360
-export const STORY_HEIGHT = 640
-
 let warmedUp = false
 
-/** Render a node as a PNG at 3x: 1080 wide, and 1920 tall for the story layout. */
+/** Render a node as a PNG at 3x its laid-out size (360 x 640 becomes 1080 x 1920). */
 export async function renderPng(node: HTMLElement): Promise<Blob> {
   // The node may sit inside scaled or rotated wrappers on the page; the image must not inherit any of that.
   const options = { pixelRatio: 3, width: node.offsetWidth, height: node.offsetHeight, style: { transform: 'none', margin: '0' } }
