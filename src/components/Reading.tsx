@@ -31,6 +31,7 @@ export function Reading({ books, stats, personality, year, onRestart, note }: Pr
   const [turned, setTurned] = useState(0) // how many cards are face up
   const [focus, setFocus] = useState<number | null>(null)
   const [draw, setDraw] = useState(0)
+  const [name, setName] = useState('')
   const [saving, setSaving] = useState('')
   const [failed, setFailed] = useState(false)
   const [shareable] = useState(canShareImages)
@@ -39,6 +40,8 @@ export function Reading({ books, stats, personality, year, onRestart, note }: Pr
   const cardButtons = useRef<(HTMLButtonElement | null)[]>([])
 
   const fortune = fortunes[draw % fortunes.length]
+  // "Asha’s 2026 in books" when a name is given, "My 2026 in books" when not.
+  const whose = name.trim() ? `${name.trim()}’s` : 'My'
   const faces: ReactNode[] = [<YearCard key="year" stats={stats} />, <TypeCard key="type" personality={personality} />, <FortuneCard key="fortune" fortune={fortune} />]
   const allTurned = turned >= 3
 
@@ -144,6 +147,10 @@ export function Reading({ books, stats, personality, year, onRestart, note }: Pr
 
       {allTurned && (
         <section className="keep rise">
+          <label className="field">
+            <span>Your name on the image (optional)</span>
+            <input value={name} maxLength={20} autoComplete="given-name" enterKeyHint="done" onChange={(e) => setName(e.target.value)} />
+          </label>
           {saveButtons('card', 'my card')}
           <button className="btn" disabled={!!saving} onClick={() => save('spread', shareable ? 'share' : 'download')}>
             {saving === 'spread' ? 'Preparing…' : `${shareable ? 'Share' : 'Save'} the whole spread`}
@@ -201,13 +208,13 @@ export function Reading({ books, stats, personality, year, onRestart, note }: Pr
       {/* Laid out off screen at full size, only so they can be turned into images. */}
       <div className="shots" aria-hidden="true">
         <div className="shot" ref={cardShot}>
-          <p className="shot-top">My {year} in books</p>
+          <p className="shot-top">{whose} {year} in books</p>
           <div className="shot-card"><TypeCard personality={personality} /></div>
           <p className="shot-line">{main.line}</p>
           <p className="shot-foot">{num(stats.bookCount)} books · {num(stats.pages)} pages · {HASHTAG}</p>
         </div>
         <div className="shot" ref={spreadShot}>
-          <p className="shot-top">My {year} reading</p>
+          <p className="shot-top">{whose} {year} reading</p>
           <div className="shot-spread">
             {faces.map((face, i) => (
               <div className="shot-mini" key={i}><span className="scale">{face}</span></div>
