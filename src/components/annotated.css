@@ -78,11 +78,13 @@
 /* ---------- The shareable image ---------- */
 
 .shots { position: fixed; left: -10000px; top: 0; pointer-events: none; }
-.shot { width: 360px; height: 640px; overflow: hidden; display: flex; flex-direction: column; gap: 14px; padding: 24px 30px 18px 20px; background-color: var(--desk); background-image: var(--grain); background-size: 7px 7px, 11px 11px; color: var(--desk-ink); font-family: var(--text); }
+.shot { width: 360px; height: 640px; overflow: hidden; display: flex; flex-direction: column; gap: 12px; padding: 22px 30px 14px 20px; background-color: var(--desk); background-image: var(--grain); background-size: 7px 7px, 11px 11px; color: var(--desk-ink); font-family: var(--text); }
 .shot p { margin: 0; }
 .shot-top { padding-left: 10px; text-align: center; font-family: var(--heading); font-weight: 600; font-size: 18px; line-height: 1.1; letter-spacing: -0.01em; }
 .shot-top em { font-style: italic; }
-.shot-foot { padding-left: 10px; text-align: center; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; }
+.shot-foot { padding-left: 10px; display: grid; gap: 3px; text-align: center; white-space: nowrap; font-size: 11.5px; line-height: 1.2; }
+.shot-foot b { font-weight: 600; }
+.shot-tag { font-size: 9.5px; font-weight: 600; letter-spacing: 0.16em; }
 
 /* a second sheet underneath, slightly askew */
 .shot-stack { position: relative; flex: 1; min-height: 0; }

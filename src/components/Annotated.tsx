@@ -1,6 +1,6 @@
 import { Fragment, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type Ref } from 'react'
 import { countEvent } from '../lib/analytics'
-import { HASHTAG, SITE_NAME } from '../lib/brand'
+import { HASHTAG, SITE_NAME, SITE_URL } from '../lib/brand'
 import { passageFor, tabsFor, type GenreTab, type Mark, type Passage } from '../lib/passage'
 import type { Personality } from '../lib/personality'
 import { canShareImages, download, freezeLines, renderPng, shareImage } from '../lib/share'
@@ -84,7 +84,7 @@ export function Annotated({ books, stats, personality, year, onRestart }: Props)
     toggle(id)
   }
 
-  const caption = `My ${year} in books, annotated: ${num(stats.bookCount)} books, ${num(stats.pages)} pages, and apparently I’m ${main.name}. ${HASHTAG}`
+  const caption = `My ${year} in books, annotated: ${num(stats.bookCount)} books, ${num(stats.pages)} pages, and apparently I’m ${main.name}. Make yours at https://${SITE_URL} ${HASHTAG}`
 
   const makeImage = async (handle: (blob: Blob, fileName: string) => void | Promise<void>) => {
     if (!shot.current) return
@@ -319,7 +319,10 @@ export function Shot({ passage, tabs, personality, year, name = '', desk = DESKS
           </div>
         </div>
       </div>
-      <p className="shot-foot">{HASHTAG}</p>
+      <div className="shot-foot">
+        <p>Make yours at <b>{SITE_URL}</b></p>
+        <p className="shot-tag">{HASHTAG}</p>
+      </div>
     </div>
   )
 }

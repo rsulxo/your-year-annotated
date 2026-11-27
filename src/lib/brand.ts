@@ -1,6 +1,8 @@
 /** The product name. Change it here and in index.html. */
 export const SITE_NAME = 'Your year annotated'
 export const HASHTAG = '#YourYearAnnotated'
+/** Where the site lives, as printed on the shareable image. */
+export const SITE_URL = 'your-year-annotated.netlify.app'
 /** The one year the story covers. */
 export const WRAPPED_YEAR = 2026
 /** Who made it, shown in the footer. */
