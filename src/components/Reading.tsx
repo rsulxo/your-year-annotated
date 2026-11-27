@@ -3,6 +3,7 @@ import { HASHTAG, SITE_NAME } from '../lib/brand'
 import type { Personality } from '../lib/personality'
 import { fortunesFor, yearCardTitle, yearReading } from '../lib/reading'
 import { canShareImages, download, renderPng, shareImage } from '../lib/share'
+import { ART_CREDIT } from '../lib/typeCards'
 import type { ShelfBook, Stats } from '../lib/types'
 import { CardBack, FortuneCard, TypeCard, YearCard } from './TarotCard'
 import './reading.css'
@@ -37,7 +38,7 @@ export function Reading({ books, stats, personality, year, onRestart, note }: Pr
   const spreadShot = useRef<HTMLDivElement>(null)
 
   const fortune = fortunes[draw % fortunes.length]
-  const faces: ReactNode[] = [<YearCard key="year" stats={stats} />, <TypeCard key="type" personality={personality} />, <FortuneCard key="fortune" fortune={fortune} year={year} />]
+  const faces: ReactNode[] = [<YearCard key="year" stats={stats} />, <TypeCard key="type" personality={personality} />, <FortuneCard key="fortune" fortune={fortune} />]
   const allTurned = turned >= 3
 
   const tap = (i: number) => {
@@ -127,6 +128,8 @@ export function Reading({ books, stats, personality, year, onRestart, note }: Pr
           <button className="link" onClick={onRestart}>Try another file</button>
         </section>
       )}
+
+      <p className="small credit">{ART_CREDIT}</p>
 
       {focus !== null && (
         <div className="focus" role="dialog" aria-modal="true" aria-label={`Card ${NUMERALS[focus]}, ${POSITIONS[focus]}`}>

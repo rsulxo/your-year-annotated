@@ -6,6 +6,7 @@ import { ExportError, parseExport } from './lib/parse'
 import { personalityFor } from './lib/personality'
 import { sampleLibrary } from './lib/sample'
 import { booksIn, computeStats, shelfBooks } from './lib/stats'
+import { ART_CREDIT } from './lib/typeCards'
 import type { Library, Lookup } from './lib/types'
 
 const YEAR = WRAPPED_YEAR
@@ -137,6 +138,7 @@ export default function App() {
         <p className="small">
           Only books you finished in {YEAR} are counted. Your file is read on this device and never uploaded; to work out genres, book titles, authors and ISBNs are looked up on Open Library.
         </p>
+        <p className="small">{ART_CREDIT}</p>
       </main>
     )
   }

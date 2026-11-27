@@ -31,7 +31,7 @@ export default function TypeGallery() {
         <section key={s.bookCount} className="gal-item" data-name={`Year card: ${s.bookCount}`}><YearCard stats={s} /></section>
       ))}
       {fortunes.map((f) => (
-        <section key={f.title} className="gal-item" data-name={`Fortune: ${f.title}`}><FortuneCard fortune={f} year={WRAPPED_YEAR} /></section>
+        <section key={f.title} className="gal-item" data-name={`Fortune: ${f.title}`}><FortuneCard fortune={f} /></section>
       ))}
     </div>
   )

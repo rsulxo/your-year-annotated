@@ -1,0 +1,71 @@
+/**
+ * The tarot artwork used on the cards: Pamela Colman Smith's illustrations for the
+ * Rider-Waite-Smith deck (1909-10), public domain, via Wikimedia Commons. See CREDITS.md.
+ */
+
+export interface CardArt {
+  /** File name in public/cards, without the extension. */
+  slug: string
+  /** The card's own name, as printed on it. */
+  name: string
+}
+
+const art = (slug: string, name: string): CardArt => ({ slug, name })
+
+export const ART: Record<string, CardArt> = {
+  fool: art('fool', 'The Fool'),
+  magician: art('magician', 'The Magician'),
+  'high-priestess': art('high-priestess', 'The High Priestess'),
+  empress: art('empress', 'The Empress'),
+  emperor: art('emperor', 'The Emperor'),
+  hierophant: art('hierophant', 'The Hierophant'),
+  lovers: art('lovers', 'The Lovers'),
+  chariot: art('chariot', 'The Chariot'),
+  strength: art('strength', 'Strength'),
+  hermit: art('hermit', 'The Hermit'),
+  'wheel-of-fortune': art('wheel-of-fortune', 'Wheel of Fortune'),
+  justice: art('justice', 'Justice'),
+  'hanged-man': art('hanged-man', 'The Hanged Man'),
+  temperance: art('temperance', 'Temperance'),
+  tower: art('tower', 'The Tower'),
+  star: art('star', 'The Star'),
+  moon: art('moon', 'The Moon'),
+  sun: art('sun', 'The Sun'),
+  world: art('world', 'The World'),
+  'eight-of-pentacles': art('eight-of-pentacles', 'Eight of Pentacles'),
+  'nine-of-cups': art('nine-of-cups', 'Nine of Cups'),
+  'two-of-wands': art('two-of-wands', 'Two of Wands'),
+  'ten-of-wands': art('ten-of-wands', 'Ten of Wands'),
+  'six-of-swords': art('six-of-swords', 'Six of Swords'),
+  'ten-of-cups': art('ten-of-cups', 'Ten of Cups'),
+  'six-of-cups': art('six-of-cups', 'Six of Cups'),
+  'four-of-pentacles': art('four-of-pentacles', 'Four of Pentacles'),
+}
+
+/** Which card stands for each reader type. */
+const BY_TYPE: Record<string, string> = {
+  'The Escapist': 'fool',
+  'The Futurist': 'star',
+  'The Hopeless Romantic': 'lovers',
+  'The Armchair Detective': 'justice',
+  'The Night Owl': 'moon',
+  'The Time Traveller': 'wheel-of-fortune',
+  'The Old Soul': 'hermit',
+  'The People Watcher': 'high-priestess',
+  'The Curious Mind': 'magician',
+  'The Self-Improver': 'temperance',
+  'The Young at Heart': 'sun',
+  'The Seeker': 'hierophant',
+  'The Omnivore': 'world',
+  'The Uncatalogued': 'hanged-man',
+  'The Speed Demon': 'chariot',
+  'The Binger': 'tower',
+  'The Chunky Book Champion': 'strength',
+  'The Generous Critic': 'empress',
+  'The Tough Crowd': 'emperor',
+  'The Steady Turner': 'eight-of-pentacles',
+}
+
+export const artFor = (typeName: string): CardArt => ART[BY_TYPE[typeName] ?? 'fool']
+export const YEAR_ART = ART['nine-of-cups']
+export const ART_CREDIT = 'Card artwork by Pamela Colman Smith, from the Rider-Waite-Smith tarot (1909–10). Public domain, via Wikimedia Commons.'
