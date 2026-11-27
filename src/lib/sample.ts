@@ -1,6 +1,7 @@
+import { WRAPPED_YEAR } from './brand'
 import type { Library } from './types'
 
-const year = new Date().getFullYear()
+const year = WRAPPED_YEAR
 
 // title, author, pages, genre, rating, month, day
 const rows: [string, string, number, string, number, number, number][] = [

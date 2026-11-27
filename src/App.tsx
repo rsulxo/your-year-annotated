@@ -1,57 +1,52 @@
 import { useEffect, useMemo, useState, type ChangeEvent, type DragEvent } from 'react'
+import { Doodles } from './components/Doodles'
 import { Story } from './components/Story'
-import { SITE_NAME } from './lib/brand'
+import { SITE_NAME, WRAPPED_YEAR } from './lib/brand'
 import { loadCache, lookupBooks } from './lib/openLibrary'
 import { ExportError, parseExport } from './lib/parse'
 import { personalityFor } from './lib/personality'
 import { sampleLibrary } from './lib/sample'
-import { booksIn, computeStats, shelfBooks, yearsIn } from './lib/stats'
-import type { Library, Lookup, Period } from './lib/types'
+import { booksIn, computeStats, shelfBooks } from './lib/stats'
+import type { Library, Lookup } from './lib/types'
 
-function defaultPeriod(library: Library): Period {
-  const years = yearsIn(library.books)
-  const thisYear = new Date().getFullYear()
-  if (years.includes(thisYear)) return thisYear
-  return years[0] ?? 'all'
-}
+const YEAR = WRAPPED_YEAR
 
 export default function App() {
   const [library, setLibrary] = useState<Library | null>(null)
-  const [period, setPeriod] = useState<Period>('all')
   const [lookups, setLookups] = useState<Record<string, Lookup>>(loadCache)
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null)
   const [error, setError] = useState('')
   const [dragging, setDragging] = useState(false)
 
-  const stats = useMemo(() => (library ? computeStats(library, period, lookups) : null), [library, period, lookups])
-  const books = useMemo(() => (library ? shelfBooks(library, period, lookups) : []), [library, period, lookups])
+  const stats = useMemo(() => (library ? computeStats(library, YEAR, lookups) : null), [library, lookups])
+  const books = useMemo(() => (library ? shelfBooks(library, YEAR, lookups) : []), [library, lookups])
   const personality = useMemo(() => (stats ? personalityFor(stats) : null), [stats])
-  const periods = useMemo<Period[]>(() => (library ? [...yearsIn(library.books), 'all'] : []), [library])
   const undated = library ? library.books.filter((b) => b.year === null).length : 0
 
-  // Fetch genres for the books in the chosen period.
+  // Fetch genres for this year's books.
   useEffect(() => {
     if (!library) return
     const controller = new AbortController()
-    lookupBooks(booksIn(library.books, period), (done, total) => setProgress({ done, total }), controller.signal).then((cache) => {
+    lookupBooks(booksIn(library.books, YEAR), (done, total) => setProgress({ done, total }), controller.signal).then((cache) => {
       if (controller.signal.aborted) return
       setLookups({ ...cache })
       setProgress(null)
     })
     return () => controller.abort()
-  }, [library, period])
+  }, [library])
 
   const open = (next: Library) => {
+    if (!booksIn(next.books, YEAR).length) {
+      const missing = next.books.filter((b) => b.year === null).length
+      setError(
+        `No books finished in ${YEAR} were found in this file.` +
+          (missing ? ` ${missing} read ${missing === 1 ? 'book has' : 'books have'} no finish date; add the date on Goodreads or StoryGraph and export again.` : ''),
+      )
+      return
+    }
     setError('')
     setProgress({ done: 0, total: 0 })
-    setPeriod(defaultPeriod(next))
     setLibrary(next)
-  }
-
-  const choosePeriod = (next: Period) => {
-    if (next === period) return
-    setProgress({ done: 0, total: 0 })
-    setPeriod(next)
   }
 
   const readFile = async (file: File | undefined) => {
@@ -71,11 +66,12 @@ export default function App() {
 
   if (!library || !stats || !personality) {
     return (
-      <main className="page">
+      <main className="page landing">
+        <Doodles variant={1} />
         <header className="hero">
-          <div className="hero-dots" aria-hidden="true"><i /><i /><i /><i /></div>
+          <p className="hero-tag">Your {YEAR} in books</p>
           <h1>{SITE_NAME}</h1>
-          <p className="lede">Your year in books, one tap at a time.</p>
+          <p className="lede">Find out what kind of reader you were this year, <mark>one tap at a time</mark>.</p>
         </header>
 
         <label
@@ -116,7 +112,7 @@ export default function App() {
         <button className="link" onClick={() => open(sampleLibrary)}>No file yet? Try a sample</button>
 
         <p className="small">
-          Your file is read on this device and never uploaded. To work out genres, book titles, authors and ISBNs are looked up on Open Library.
+          Only books you finished in {YEAR} are counted. Your file is read on this device and never uploaded; to work out genres and find a cover, book titles, authors and ISBNs are looked up on Open Library.
         </p>
       </main>
     )
@@ -136,22 +132,7 @@ export default function App() {
     )
   }
 
-  const note =
-    period !== 'all' && undated > 0
-      ? `${undated === 1 ? '1 book has no read date and only counts' : `${undated} books have no read date and only count`} in All time.`
-      : undefined
+  const note = undated > 0 ? `${undated === 1 ? '1 read book has' : `${undated} read books have`} no finish date and ${undated === 1 ? "isn't" : "aren't"} counted.` : undefined
 
-  return (
-    <Story
-      key={String(period)}
-      books={books}
-      stats={stats}
-      personality={personality}
-      period={period}
-      periods={periods}
-      onPeriod={choosePeriod}
-      onRestart={() => setLibrary(null)}
-      note={note}
-    />
-  )
+  return <Story books={books} stats={stats} personality={personality} year={YEAR} onRestart={() => setLibrary(null)} note={note} />
 }
