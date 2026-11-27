@@ -103,6 +103,7 @@ b, strong { font-weight: 600; }
 .howto ol { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 10px; font-size: 15px; }
 .howto li { counter-increment: step; display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; }
 .howto li::before { content: counter(step); width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--butter); display: grid; place-items: center; font-family: var(--heading); font-weight: 600; font-size: 15px; }
+.howto a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
 .howto .tip { margin: 12px 0 0; padding-top: 10px; border-top: 1.5px dashed rgba(61, 58, 75, 0.35); font-size: 13.5px; color: var(--ink-soft); }
 
 /* ---------- Footer ---------- */

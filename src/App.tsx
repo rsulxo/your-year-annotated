@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ChangeEvent, type DragEvent } from 'react'
+import { useEffect, useMemo, useState, type ChangeEvent, type DragEvent, type ReactNode } from 'react'
 import { Footer } from './components/Footer'
 import { Annotated } from './components/Annotated'
 import { countEvent } from './lib/analytics'
@@ -15,12 +15,20 @@ const YEAR = WRAPPED_YEAR
 type Source = 'goodreads' | 'storygraph'
 
 /** Plain steps for someone who has never exported their reading list before. */
-const STEPS: Record<Source, { intro: string; steps: string[]; tip: string }> = {
+/** A link out to Goodreads or StoryGraph; opens in a new tab so the page here is kept. */
+const out = (href: string, text: string) => (
+  <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${text} (opens in a new tab)`}>
+    {/* a long address may only break after a slash, never in the middle of a word */}
+    {text.split('/').map((part, i) => (i ? <span key={i}>/<wbr />{part}</span> : part))}
+  </a>
+)
+
+const STEPS: Record<Source, { intro: string; steps: ReactNode[]; tip: string }> = {
   goodreads: {
     intro: 'Goodreads keeps a list of everything you have read. It will hand you a copy as a small file, and that file is all we need.',
     steps: [
       'Open goodreads.com in a web browser and sign in. This has to be the website; the Goodreads app has no export button.',
-      'Choose My Books at the top. In the left-hand column, under Tools, choose Import and export. (If you are signed in, goodreads.com/review/import takes you straight there.)',
+      <>Choose My Books at the top. In the left-hand column, under Tools, choose Import and export. (If you are signed in, {out('https://www.goodreads.com/review/import', 'goodreads.com/review/import')} takes you straight there.)</>,
       'Press Export Library and give it a minute. A dated link appears on the same page; press it to download the file.',
       'Come back here, tap the yellow box above and pick that file. It is called goodreads_library_export.csv and is usually in your Downloads folder.',
     ],
@@ -29,7 +37,7 @@ const STEPS: Record<Source, { intro: string; steps: string[]; tip: string }> = {
   storygraph: {
     intro: 'StoryGraph will give you a copy of your reading list as a small file, and that file is all we need.',
     steps: [
-      'Open app.thestorygraph.com and sign in.',
+      <>Open {out('https://app.thestorygraph.com', 'app.thestorygraph.com')} and sign in.</>,
       'Open the menu by your profile picture and choose Manage Account. Near the bottom of that page, find the option to export your StoryGraph library.',
       'Ask for the export and give it a few minutes. When it is ready, download the file. StoryGraph may also email you a link to it.',
       'Come back here, tap the yellow box above and pick that file. It ends in .csv and is usually in your Downloads folder.',
@@ -130,7 +138,7 @@ export default function App() {
           <div aria-live="polite">
           <p>{guide.intro}</p>
           <ol>
-            {guide.steps.map((step) => <li key={step}><span>{step}</span></li>)}
+            {guide.steps.map((step, i) => <li key={i}><span>{step}</span></li>)}
           </ol>
           <p className="tip">{guide.tip}</p>
           </div>
