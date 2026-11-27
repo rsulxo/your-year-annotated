@@ -50,7 +50,7 @@ describe('computeStats', () => {
     expect(s.droughtDays).toBe(70)
     const p = personalityFor(s)
     expect(p.main.name).toBe('The Futurist')
-    expect(p.main.why).toContain('2 of your 2 books')
+    expect(p.main.why).toBe('All 2 books we found a genre for were Science Fiction.')
   })
   it('includes undated books in all time and notes missing pages', () => {
     const s = computeStats(lib, 'all', lookups)

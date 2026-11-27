@@ -2,9 +2,9 @@ import type { Stats } from './types'
 
 export interface Trait {
   name: string
-  /** One playful line, printed on the receipt. */
+  /** One short line, printed on the personality card. */
   line: string
-  /** What the type means, shown in the explainer under the receipt. */
+  /** What the type means, shown under the card once it is revealed. */
   meaning: string
   /** The evidence from this reader's own numbers. */
   why: string
@@ -13,7 +13,7 @@ export interface Trait {
 }
 
 export interface Personality {
-  /** The headline type on the stamp. */
+  /** The headline type. */
   main: Trait
   /** A second type from reading habits, when the main one comes from genres. */
   habit?: Trait
@@ -29,79 +29,94 @@ interface Archetype {
 const ARCHETYPES: Archetype[] = [
   {
     name: 'The Escapist',
-    line: 'Why stay in this world when there are maps in the front of the book?',
-    meaning: 'Escapists read to leave. You want invented worlds with their own rules, histories and maps, and the further a story is from an ordinary Tuesday, the better it works on you.',
+    line: "Real life is fine. It just doesn't come with a map at the front.",
+    meaning:
+      "You'd rather be somewhere else, ideally somewhere with dragons, a questionable magic system and at least two moons. Nine hundred pages doesn't bother you, as long as they take you a long way from the washing-up.",
     genres: ['Fantasy'],
   },
   {
     name: 'The Futurist',
-    line: 'Already living three centuries ahead and filing notes from orbit.',
-    meaning: 'Futurists read to ask "what if?". You like big ideas pushed to their limits: new technology, other planets, societies that went a different way.',
+    line: 'Reads the future so the present feels less odd.',
+    meaning:
+      "Spaceships, strange technology, societies that took a different turn. You like a book that asks 'what if?' and then actually follows it through, and you've almost certainly explained a plot to someone who didn't ask.",
     genres: ['Science Fiction'],
   },
   {
     name: 'The Hopeless Romantic',
-    line: 'Will read 400 pages of yearning for one good confession.',
-    meaning: 'Hopeless Romantics read for the feeling. You are here for the slow burn, the almost-kiss and the ending where it all works out, and you would not skip a page of it.',
+    line: 'Will sit through 300 pages of pining for one decent kiss.',
+    meaning:
+      "You're here for the slow burn, the misunderstanding in the rain and the bit where they finally say it. You know roughly how it ends before you start, and that's exactly the point.",
     genres: ['Romance'],
   },
   {
     name: 'The Armchair Detective',
-    line: 'Had the culprit by chapter six. Kept reading to be sure.',
-    meaning: 'Armchair Detectives read to solve. You collect clues, distrust every alibi and enjoy being fooled almost as much as being right.',
+    line: 'Suspected the nice one from chapter two. Was right.',
+    meaning:
+      "You read with one eyebrow raised. Nobody's alibi is safe, least of all the helpful neighbour's, and you're quietly thrilled on the rare occasion a book manages to fool you.",
     genres: ['Mystery & Crime', 'Thriller', 'True Crime'],
   },
   {
     name: 'The Night Owl',
-    line: 'Reads the scary ones with the lights off, on purpose.',
-    meaning: 'Night Owls read for the shiver. You like dread that builds slowly and the kind of story that makes the hallway look different afterwards.',
+    line: 'Reads the creepy ones at night, then checks the landing.',
+    meaning:
+      'You like a book that makes the house sound different. Slow dread, a bad feeling about the cellar, something not quite right about the neighbours. Sleep is for people who read other genres.',
     genres: ['Horror'],
   },
   {
     name: 'The Time Traveller',
-    line: 'Most at home in any century except this one.',
-    meaning: 'Time Travellers read to visit the past. Courts, wars, old cities and the people who lived through them are where you feel most at home.',
+    line: "Happiest in any century that isn't this one.",
+    meaning:
+      "Give you a royal court, a wartime kitchen or a ship that hasn't sunk yet and you're gone. You like knowing how people really lived, and you've lost whole evenings checking whether a detail was true.",
     genres: ['Historical Fiction', 'History'],
   },
   {
     name: 'The Old Soul',
-    line: 'Dog-eared classics, underlined sentences, strong tea.',
-    meaning: 'Old Souls read for the writing itself. You go for classics and literary fiction, linger on a good sentence and care more about how a story is told than how fast it moves.',
+    line: 'Owns a pencil purely for underlining.',
+    meaning:
+      "You go for the books people mean when they say 'proper books', and you read them properly. A good sentence gets read twice. You don't mind if not much happens, so long as it's well put.",
     genres: ['Classics', 'Literary Fiction', 'Poetry', 'Short Stories', 'General Fiction'],
   },
   {
     name: 'The People Watcher',
-    line: "Collects other people's lives one memoir at a time.",
-    meaning: 'People Watchers read real lives. Memoirs and biographies let you sit inside someone else\'s decisions, and you find true stories stranger and better than invented ones.',
+    line: 'Nosy, but in a literary way.',
+    meaning:
+      "Other people's lives are the best stories going, and you'd take a good memoir over most novels. You want to know what they were thinking, where it went wrong and who they fell out with.",
     genres: ['Biography & Memoir'],
   },
   {
     name: 'The Curious Mind',
-    line: 'Reads to answer one question and leaves with ten more.',
-    meaning: 'Curious Minds read to understand how things work. Science, ideas, society, the wider world: you finish a book knowing more and wanting the next one.',
+    line: 'Started with one question. Now has eleven.',
+    meaning:
+      "You read to find things out, and it rarely stops at one book. Black holes this month, the history of salt the next. You're the one at dinner saying 'I was reading about this, actually'.",
     genres: ['Science & Nature', 'Philosophy', 'Politics & Society', 'Travel', 'Food & Cooking', 'General Nonfiction'],
   },
   {
     name: 'The Self-Improver',
-    line: 'Every book is a small renovation project on the self.',
-    meaning: 'Self-Improvers read to get better at something. Habits, work, money, the mind: you want a book to leave you with something to try on Monday.',
+    line: "Has a new morning routine. It's the fourth this year.",
+    meaning:
+      "You like a book that gives you something to try on Monday. Habits, money, focus, work: if there's a better way of doing it, you want to hear the argument. Some of it even sticks.",
     genres: ['Self-Help & Psychology', 'Business'],
   },
   {
     name: 'The Young at Heart',
-    line: 'Knows the best stories were never just for kids.',
-    meaning: 'The Young at Heart read for wonder and fun. Young adult, graphic novels, comedy and children\'s classics: you never accepted that these were only for one age.',
+    line: 'Never accepted that the good books stop at sixteen.',
+    meaning:
+      "Young adult, graphic novels, the funny ones, the books you loved as a kid. You read because it's fun, and you've no time for anyone who thinks that makes it less serious.",
     genres: ['Young Adult', "Children's", 'Graphic Novels', 'Humour'],
   },
   {
     name: 'The Seeker',
-    line: 'Reads for the questions that outlast the last page.',
-    meaning: 'Seekers read for meaning. Faith, purpose and how to live are the questions you keep returning to, and you read slowly because of it.',
+    line: 'Reads slowly. Thinks about it for a week.',
+    meaning:
+      "You're drawn to the big questions: faith, purpose, how to live a decent life. These aren't books you race through, and you tend to come back to the same ones.",
     genres: ['Religion & Spirituality'],
   },
 ]
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
+
+/** "Fantasy", "Mystery & Crime and Thriller", "A, B and C" */
+const listed = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`)
 
 function genreTrait(stats: Stats): Trait | null {
   if (!stats.genreBasis) return null
@@ -120,20 +135,21 @@ function genreTrait(stats: Stats): Trait | null {
   if (stats.genreCount >= 6 && bestScore / stats.genreBasis < 0.34) {
     return {
       name: 'The Omnivore',
-      line: 'No shelf is safe. Will read anything once, and usually twice.',
-      meaning: 'Omnivores refuse to pick a lane. You move between genres without a favourite, and your next book rarely looks like your last.',
-      why: `Your books spread across ${stats.genreCount} genres and none of them made up more than a third.`,
+      line: 'A thriller, a cookbook and some poetry walk into a tote bag.',
+      meaning:
+        "You don't have a genre, you have a pile. Whatever looked good at the time goes on it, and your next book almost never resembles your last. Recommending you something is impossible, in a good way.",
+      why: `Your books were spread over ${stats.genreCount} genres, and no single one made up more than a third.`,
     }
   }
 
-  const shelves = best.genres.filter((g) => stats.genreCounts[g])
-  return {
-    name: best.name,
-    line: best.line,
-    meaning: best.meaning,
-    why: `${bestScore} of your ${plural(stats.genreBasis, 'book')} with a known genre ${bestScore === 1 ? 'was' : 'were'} ${shelves.join(', ')}.`,
-    genres: best.genres,
-  }
+  const shelves = listed(best.genres.filter((g) => stats.genreCounts[g]))
+  const basis = stats.genreBasis
+  let why: string
+  if (basis === 1) why = `The one book we found a genre for was ${shelves}.`
+  else if (bestScore === basis) why = `All ${basis} books we found a genre for were ${shelves}.`
+  else why = `${bestScore} of the ${basis} books we found a genre for ${bestScore === 1 ? 'was' : 'were'} ${shelves}.`
+
+  return { name: best.name, line: best.line, meaning: best.meaning, why, genres: best.genres }
 }
 
 function habitTrait(stats: Stats): Trait | null {
@@ -143,40 +159,45 @@ function habitTrait(stats: Stats): Trait | null {
   if (stats.bookCount >= 50) {
     return {
       name: 'The Speed Demon',
-      line: 'Finishes a book in the time it takes others to pick one.',
-      meaning: 'Speed Demons get through 50 or more books in a year. That is about one a week, every week.',
-      why: `You finished ${stats.bookCount} books.`,
+      line: 'Finished one on the bus. Started another at the stop.',
+      meaning:
+        "Fifty books or more in a year works out at roughly one a week. Either you read very fast or you've quietly given up television.",
+      why: `You finished ${stats.bookCount} books this year.`,
     }
   }
   if (stats.bookCount >= 4 && months.length > 1 && months[0] >= 3 && months[0] >= 2 * months[1]) {
     return {
       name: 'The Binger',
-      line: 'Nothing for weeks, then an entire shelf in one go.',
-      meaning: 'Bingers read in bursts. One month towers over the rest, usually when a series took hold or a holiday arrived.',
-      why: `${stats.busiestMonth?.name ?? 'Your busiest month'} had ${months[0]} books, at least double any other month.`,
+      line: 'Nothing for weeks, then five books in a fortnight.',
+      meaning:
+        "You don't read steadily, you read in bursts. One month leaves the rest standing, usually because a series got its hooks in or you finally had a week off.",
+      why: `${stats.busiestMonth?.name ?? 'Your busiest month'} alone had ${months[0]} books, at least twice as many as any other month.`,
     }
   }
   if (stats.chunkyCount >= 3 && stats.chunkyCount / stats.bookCount >= 0.3) {
     return {
       name: 'The Chunky Book Champion',
-      line: 'If it cannot double as a doorstop, is it even a book?',
-      meaning: 'Chunky Book Champions pick the long ones on purpose. A page count over 500 is an invitation to you.',
+      line: "If it can't prop a door open, why bother?",
+      meaning:
+        "You pick the long ones on purpose. Five hundred pages doesn't put you off; if anything it's a selling point. Your wrists have opinions about this.",
       why: `${stats.chunkyCount} of your ${stats.bookCount} books ran past 500 pages.`,
     }
   }
   if (stats.ratedCount >= 3 && stats.avgRating >= 4.2) {
     return {
       name: 'The Generous Critic',
-      line: 'Five stars. Five stars. Oh, this one? Five stars.',
-      meaning: 'Generous Critics love most of what they read. Either you choose very well or you forgive very easily, and both are good qualities.',
+      line: 'Five stars. Five stars. Oh go on then, five stars.',
+      meaning:
+        "You like most of what you read, and you say so. Either you're very good at choosing books or you're just kind, and neither is a bad thing.",
       why: `Your average rating was ${rating} out of 5.`,
     }
   }
   if (stats.ratedCount >= 3 && stats.avgRating < 3.2) {
     return {
       name: 'The Tough Crowd',
-      line: 'A three-star review from you is a standing ovation.',
-      meaning: 'Tough Crowds make a book earn its stars. High ratings from you are rare, so they mean something.',
+      line: 'Three stars from you is practically a standing ovation.',
+      meaning:
+        "A book has to work for its stars with you. You don't hand out fives for effort, so when you do rate something highly, people should take note.",
       why: `Your average rating was ${rating} out of 5.`,
     }
   }
@@ -184,9 +205,10 @@ function habitTrait(stats: Stats): Trait | null {
   if (months.length >= 6 && active / months.length >= 0.8 && months[0] <= 2 * (stats.bookCount / months.length)) {
     return {
       name: 'The Steady Turner',
-      line: 'A few pages every day. The tortoise had it right.',
-      meaning: 'Steady Turners read at an even pace all year, with no slumps and no binges.',
-      why: `You finished a book in ${active} of ${months.length} months.`,
+      line: 'A chapter a night, every night. No fuss.',
+      meaning:
+        "No slumps, no binges, just a book on the go all year round. It's the least dramatic way to read, and it gets through more than you'd think.",
+      why: `You finished at least one book in ${active} of ${plural(months.length, 'month')}.`,
     }
   }
   return null
@@ -194,9 +216,9 @@ function habitTrait(stats: Stats): Trait | null {
 
 const UNCATALOGUED: Trait = {
   name: 'The Uncatalogued',
-  line: 'Our systems could not file you under anything.',
-  meaning: 'There was not enough genre or rating information in this file to place you. Take it as a compliment.',
-  why: 'No genres could be found for these books.',
+  line: "We looked. We couldn't pin you down.",
+  meaning: "There wasn't enough genre or rating information in this file for us to work out your type. It's us, not you.",
+  why: "We couldn't find genres for these books.",
 }
 
 export function personalityFor(stats: Stats): Personality {

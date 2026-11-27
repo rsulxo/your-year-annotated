@@ -17,12 +17,17 @@
 }
 .st button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
-.st-progress { display: flex; gap: 4px; }
-.st-progress i { flex: 1; height: 4px; border-radius: 2px; background: rgba(61, 58, 75, 0.18); transition: background 0.3s; }
-.st-progress i.on { background: var(--ink); }
+/* progress: a tiny shelf that fills with books as you read on */
+.st-progress { display: flex; align-items: flex-end; gap: 3px; height: 16px; padding: 0 4px; border-bottom: 2.5px solid var(--ink); }
+.st-progress i { flex: 1; height: 9px; border: 1.5px solid var(--ink); border-bottom: 0; border-radius: 2px 2px 0 0; background: transparent; opacity: 0.35; transition: opacity 0.3s, background 0.3s, height 0.3s cubic-bezier(0.2, 1.5, 0.4, 1); }
+.st-progress i.on { opacity: 1; height: 13px; background: var(--paper); }
+.st-progress i.on:nth-child(4n + 1) { background: #f4a7bb; height: 12px; }
+.st-progress i.on:nth-child(4n + 2) { background: #ffe27a; }
+.st-progress i.on:nth-child(4n + 3) { background: #9fdcc0; height: 11px; }
+.st-progress i.on:nth-child(4n) { background: #bba4ec; }
 
 .st-slide { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 20px 0; animation: st-in 0.45s cubic-bezier(0.2, 1.2, 0.4, 1) both; }
-@keyframes st-in { from { opacity: 0; transform: translateY(18px) scale(0.98); } }
+@keyframes st-in { from { opacity: 0; transform: translateX(34px) rotate(1.6deg); } }
 .st-center { text-align: center; display: flex; flex-direction: column; align-items: center; }
 
 .st h2 { font-size: 30px; line-height: 1.1; margin: 6px 0 0; }
@@ -83,7 +88,7 @@
 .st-verdict-low { animation-delay: 0.15s; rotate: 1deg; }
 
 /* personality flip card */
-.st-flip { position: relative; width: 250px; height: 300px; margin-top: 18px; padding: 0; border: 0; background: none; perspective: 900px; }
+.st-flip { position: relative; width: 250px; height: 272px; margin-top: 8px; padding: 0; border: 0; background: none; perspective: 900px; }
 .st-face { position: absolute; inset: 0; text-align: center; border: 3px solid var(--ink); border-radius: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 18px; backface-visibility: hidden; transition: transform 0.7s cubic-bezier(0.3, 1.3, 0.5, 1); box-shadow: 0 8px 0 var(--ink); }
 .st-face i { font-style: normal; }
 .st-front { background: var(--lavender); animation: st-wiggle 1.6s ease-in-out infinite; }
@@ -97,7 +102,7 @@
 @keyframes st-wiggle { 0%, 100% { rotate: -2deg; } 50% { rotate: 2deg; } }
 .st-badge { display: inline-block; padding: 3px 12px; border-radius: 999px; border: 2px solid var(--ink); background: var(--butter); font-size: 13px; font-weight: 600; font-style: normal; }
 .st-meaning-slot { width: 100%; }
-.st-meaning { margin-top: 16px; padding: 14px 16px; border: 2px solid var(--ink); border-radius: 16px; background: var(--paper); text-align: left; font-size: 14.5px; cursor: default; }
+.st-meaning { margin-top: 18px; padding: 12px 15px; line-height: 1.4; border: 2px solid var(--ink); border-radius: 16px; background: var(--paper); text-align: left; font-size: 13.5px; cursor: default; }
 .st-meaning p { margin: 0; }
 .st-meaning p + p { margin-top: 8px; padding-top: 8px; border-top: 2px dashed rgba(61, 58, 75, 0.3); }
 
@@ -180,7 +185,9 @@
   .st-type-name { font-size: 27px; }
   .st-type-name.st-name-long { font-size: 23px; }
   .st-back em { font-size: 12.5px; margin-top: 2px; }
-  .st-meaning { margin-top: 16px; padding: 10px 14px; font-size: 13px; line-height: 1.38; }
+  .st-meaning { margin-top: 14px; padding: 9px 13px; font-size: 12.5px; line-height: 1.36; }
+  .st-habit-meaning { display: none; }
+  .st-flip { margin-top: 4px; }
   .st-meaning p + p { margin-top: 6px; padding-top: 6px; }
   .st-poster-wrap { width: 205px; height: 365px; margin-top: 8px; }
   .st-poster { transform: scale(0.57); }
@@ -196,23 +203,19 @@
 
 /* ---------- Depth and character ---------- */
 
-/* layers: texture, doodles, then content */
 .st::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.55; }
 .st[data-texture='0']::before { background-image: radial-gradient(rgba(255, 255, 255, 0.8) 1.6px, transparent 2.1px); background-size: 18px 18px; }
 .st[data-texture='1']::before { background-image: linear-gradient(rgba(255, 255, 255, 0.55) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(255, 255, 255, 0.55) 1.5px, transparent 1.5px); background-size: 26px 26px; }
 .st[data-texture='2']::before { background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0 2px, transparent 2px 14px); }
 .st-progress, .st-slide, .st-nav { position: relative; z-index: 1; }
 
-.doodles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.doodles svg { position: absolute; overflow: visible; filter: drop-shadow(2px 3px 0 rgba(61, 58, 75, 0.9)); animation: doodle 5s ease-in-out infinite; }
-@keyframes doodle { 50% { translate: 0 -7px; } }
 
 /* sticker-style kicker */
 .st-kicker { display: inline-block; align-self: flex-start; width: fit-content; padding: 5px 12px 4px; border-radius: 999px; background: var(--ink); color: var(--cream); rotate: -2deg; margin-bottom: 10px; letter-spacing: 0.12em; }
 .st-center .st-kicker { align-self: center; }
 
 /* marker highlight on the word that matters */
-.st mark, .landing mark { background: linear-gradient(transparent 55%, rgba(255, 253, 248, 0.95) 55% 92%, transparent 92%); color: inherit; padding: 0 0.12em; margin: 0 -0.06em; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.st mark, .landing mark { background: linear-gradient(transparent 52%, var(--mark, #fffdf8) 52% 93%, transparent 93%); color: inherit; padding: 0 0.12em; margin: 0 -0.06em; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
 /* lifted cards: a hard offset shadow, like cut paper */
 .st-detail, .st-verdict, .st-clue-open, .st-meaning, .st-chip { box-shadow: 4px 4px 0 var(--ink); }
@@ -260,5 +263,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .doodles svg, .st-book-cover { animation: none; }
+  .st-book-cover { animation: none; }
+}
+/* the explanation box at the width it has on a 375px phone */
+.gal-meaning { width: 335px; margin: 0; }
+
+/* the bottom of every card is a "desk" the page controls sit on */
+.st::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 78px; background: rgba(61, 58, 75, 0.07); border-top: 2px dashed rgba(61, 58, 75, 0.3); pointer-events: none; }
+.st-folio { font-style: italic; font-size: 14px; }
+@media (max-height: 720px) {
+  .st::after { height: 66px; }
+  .st-progress { height: 14px; }
 }

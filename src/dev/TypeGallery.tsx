@@ -34,6 +34,11 @@ export default function TypeGallery() {
                 <TypeFace personality={p} />
               </span>
             </div>
+            <div className="st-meaning gal-meaning">
+              <p>{p.main.meaning}</p>
+              <p><b>Why you:</b> {p.main.why}</p>
+              {p.habit && <p><b>{p.habit.name}:</b> <span className="st-habit-meaning">{p.habit.meaning} </span>{p.habit.why}</p>}
+            </div>
             <div className="gal-poster" data-fit>
               <ShareCard books={books} stats={stats} personality={p} label="all time" colour={colour} />
             </div>

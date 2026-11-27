@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState, type ChangeEvent, type DragEvent } from 'react'
-import { Doodles } from './components/Doodles'
 import { Story } from './components/Story'
 import { SITE_NAME, WRAPPED_YEAR } from './lib/brand'
 import { loadCache, lookupBooks } from './lib/openLibrary'
@@ -67,7 +66,6 @@ export default function App() {
   if (!library || !stats || !personality) {
     return (
       <main className="page landing">
-        <Doodles variant={1} />
         <header className="hero">
           <p className="hero-tag">Your {YEAR} in books</p>
           <h1>{SITE_NAME}</h1>

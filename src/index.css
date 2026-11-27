@@ -110,11 +110,6 @@ b, strong { font-weight: 600; }
 
 /* ---------- Landing character ---------- */
 
-.landing { position: relative; }
-.landing > *:not(.doodles) { position: relative; z-index: 1; }
-.doodles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.doodles svg { position: absolute; overflow: visible; filter: drop-shadow(2px 3px 0 rgba(61, 58, 75, 0.9)); }
-.landing .doodles svg:nth-child(n + 2) { display: none; }
 .hero-tag { display: inline-block; margin: 0 0 12px; padding: 5px 14px 4px; border-radius: 999px; background: var(--ink); color: var(--cream); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; rotate: -2deg; }
 .hero h1 { text-shadow: 4px 4px 0 var(--pink); }
 mark { background: linear-gradient(transparent 55%, var(--butter) 55% 92%, transparent 92%); color: inherit; padding: 0 0.1em; }

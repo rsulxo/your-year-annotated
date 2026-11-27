@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
 import { HASHTAG } from '../lib/brand'
 import { GENRE_COLOURS, genreColourOf } from '../lib/colours'
 import { findCover } from '../lib/openLibrary'
@@ -6,7 +6,6 @@ import type { Personality } from '../lib/personality'
 import { canShareImages, download, renderPng, shareImage } from '../lib/share'
 import { styleOf } from '../lib/typeStyle'
 import type { ShelfBook, Stats } from '../lib/types'
-import { Doodles } from './Doodles'
 import { ShareCard, TypeFace } from './TypeCards'
 import './story.css'
 
@@ -17,6 +16,14 @@ const CARD_COLOURS = [
   { label: 'Butter', colour: '#FFF1B8' },
   { label: 'Cream', colour: '#FFF8F0' },
 ]
+/** Highlighter colour that stands out on each card background. */
+const MARK: Record<string, string> = {
+  'var(--lavender)': '#FFF1B8',
+  'var(--butter)': '#F9C6D3',
+  'var(--mint)': '#FFF1B8',
+  'var(--pink)': '#FFFDF8',
+  'var(--cream)': '#F9C6D3',
+}
 const MONTHS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D']
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const num = (n: number) => n.toLocaleString('en-GB')
@@ -162,8 +169,7 @@ export function Story({ books, stats, personality, year, onRestart, note }: Prop
     .filter((b) => b.genre && !onType(b))
     .sort((a, b) => stats.genreCounts[a.genre as string] - stats.genreCounts[b.genre as string] || byRating(a, b))[0]
 
-  // `plain` cards are already full, so they skip the background shapes.
-  const slides: { bg: string; body: ReactNode; plain?: boolean }[] = []
+  const slides: { bg: string; body: ReactNode }[] = []
 
   slides.push({
     bg: 'var(--lavender)',
@@ -349,7 +355,6 @@ export function Story({ books, stats, personality, year, onRestart, note }: Prop
 
   slides.push({
     bg: 'var(--mint)',
-    plain: true,
     body: (
       <div className="st-center">
         <p className="st-mono st-kicker">And so, your reader personality is…</p>
@@ -367,7 +372,7 @@ export function Story({ books, stats, personality, year, onRestart, note }: Prop
             <div className="st-meaning st-pop" data-hold>
               <p>{main.meaning}</p>
               <p><b>Why you:</b> {main.why}</p>
-              {habit && <p><b>{habit.name}:</b> {habit.meaning} {habit.why}</p>}
+              {habit && <p><b>{habit.name}:</b> <span className="st-habit-meaning">{habit.meaning} </span>{habit.why}</p>}
             </div>
           )}
         </div>
@@ -408,7 +413,6 @@ export function Story({ books, stats, personality, year, onRestart, note }: Prop
 
   slides.push({
     bg: 'var(--cream)',
-    plain: true,
     body: (
       <div className="st-center">
         <h2>Your {year}, on <mark>one card</mark></h2>
@@ -468,8 +472,7 @@ export function Story({ books, stats, personality, year, onRestart, note }: Prop
   }
 
   return (
-    <div className="st" data-texture={current % 3} style={{ background: slides[current].bg }} onClick={onTap}>
-      {!slides[current].plain && <Doodles variant={current} />}
+    <div className="st" data-texture={current % 3} style={{ background: slides[current].bg, '--mark': MARK[slides[current].bg] } as CSSProperties} onClick={onTap}>
       <div className="st-progress" aria-hidden="true">
         {slides.map((_, i) => <i key={i} className={i <= current ? 'on' : ''} />)}
       </div>
@@ -478,7 +481,7 @@ export function Story({ books, stats, personality, year, onRestart, note }: Prop
       </section>
       <nav className="st-nav" aria-label="Story">
         <button onClick={() => go(-1)} disabled={current === 0} aria-label="Previous card">←</button>
-        <span className="st-mono">{current + 1} / {slides.length}</span>
+        <span className="st-folio">page {current + 1} of {slides.length}</span>
         <button onClick={() => go(1)} disabled={current === last} aria-label="Next card">→</button>
       </nav>
     </div>
