@@ -102,3 +102,11 @@ b, strong { font-weight: 600; }
   .shuffle i { animation: none; }
   .drop { transition: none; }
 }
+
+/* ---------- One system for every screen (see reading.css) ---------- */
+.page { padding: 24px 20px 64px; gap: 16px; }
+.drop, .howto { border-radius: 16px; box-shadow: 0 5px 0 rgba(61, 58, 75, 0.2); }
+.howto { padding: 20px 20px 16px; }
+.tabs { margin-bottom: 16px; }
+.howto > p, .howto > div > p { margin: 8px 0 12px; font-size: 15px; }
+.foot { margin-top: 24px; }

@@ -125,7 +125,6 @@
 .shot-fortune { margin-top: 18px !important; padding-top: 16px; border-top: 1.5px dashed rgba(255, 241, 184, 0.5); font-size: 13px; line-height: 1.45; color: var(--cream); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; }
 
 /* narrow or short phones */
-@media (max-width: 350px) { .table { --s: 0.33; } }
 @media (max-height: 720px) {
   .focus-in { --s: 0.66; gap: 10px; padding-top: 16px; }
   .reading-title { font-size: 27px; margin-bottom: 14px; }
@@ -141,3 +140,31 @@
 .gal-item { display: grid; gap: 6px; }
 .gal-item::before { content: attr(data-name); font: 600 12px var(--text); }
 .gal .shots { position: static; display: flex; flex-wrap: wrap; gap: 20px; }
+
+/* ---------- One system for every screen ----------
+   Gutter 20px. Controls: full column width, 54px tall, 12px corners, 2px ink outline.
+   Panels (table, guide, upload box): 16px corners, the same soft drop edge. Spacing in steps of 8. */
+.reading { padding: 24px 20px 64px; }
+.reading-title { margin: 8px 0 16px; }
+.table { border-radius: 16px; box-shadow: inset 0 0 0 5px #4a3f5e, inset 0 0 0 6.5px rgba(255, 241, 184, 0.6), 0 5px 0 rgba(61, 58, 75, 0.2); }
+.hint { margin-top: 16px; }
+.keep { max-width: none; margin-top: 16px; gap: 12px; }
+.btn { width: 100%; min-height: 54px; }
+.deal { width: auto; min-width: 200px; }
+.field input { min-height: 54px; }
+.focus-in { padding: 24px 20px 32px; gap: 16px; }
+.focus .btn { max-width: none; }
+.words { width: 100%; max-width: none; gap: 12px; }
+.words > h2, .words > p:not(.aside) { max-width: 34ch; }
+@media (max-height: 720px) {
+  .focus-in { padding-top: 16px; gap: 12px; }
+}
+
+/* the three cards must always sit inside the table, whatever the phone width */
+@media (max-width: 389px) {
+  .table { --s: 0.37; padding-left: 8px; padding-right: 8px; }
+  .spread { gap: 6px; }
+}
+@media (max-width: 350px) {
+  .table { --s: 0.31; }
+}
