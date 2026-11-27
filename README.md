@@ -13,7 +13,7 @@ Everything runs in the browser and there is no backend. The file is never upload
 
 ## Publishing
 
-Pushing to `main` on GitHub builds and publishes the site with `.github/workflows/deploy.yml`. One-off setup: in the repository, open Settings → Pages and set Source to "GitHub Actions". The build uses relative paths, so it works at a project address such as `https://<user>.github.io/<repo>/`.
+Hosted on Netlify, which builds from `netlify.toml` (tests, then `pnpm build`, publishing `dist/`) every time `main` is pushed to GitHub. The build uses relative paths, so it works at any address.
 
 ## Visit counting
 

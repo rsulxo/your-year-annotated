@@ -1,0 +1,7 @@
+# Netlify builds the site from this file: run the tests, build, and publish the dist folder.
+[build]
+  command = "pnpm test && pnpm build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
