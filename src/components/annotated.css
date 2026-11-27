@@ -5,17 +5,21 @@
 .result-hint { margin: 0; }
 
 /* the desk the page lies on */
-.desk { background-color: var(--desk); background-image: var(--grain); background-size: 7px 7px, 11px 11px; border: 2px solid var(--ink); border-radius: 16px; padding: 14px 24px 18px 12px; box-shadow: var(--lift); transition: background-color 0.2s; }
+.desk { background-color: var(--desk); background-image: var(--grain); background-size: 7px 7px, 11px 11px; border: 2px solid var(--ink); border-radius: 16px; padding: 10px 20px 14px 8px; box-shadow: var(--lift); transition: background-color 0.2s; }
 
 /* the page */
-.leaf { position: relative; background: var(--paper); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 4px; padding: 16px 20px 14px 18px; box-shadow: 0 5px 0 rgba(0, 0, 0, 0.18); }
+.leaf { position: relative; background: var(--paper); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 4px; padding: 16px 18px 14px 16px; box-shadow: 0 5px 0 rgba(0, 0, 0, 0.18); }
 .leaf p { margin: 0; }
 .leaf-running { display: flex; justify-content: space-between; padding-bottom: 6px; border-bottom: 1px solid rgba(61, 58, 75, 0.3); font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
 .leaf .chapter { margin-top: 18px; text-align: center; font-size: 11.5px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--red); }
 .chapter-title { margin-top: 6px; text-align: center; font-style: italic; font-size: 23px; line-height: 1.15; text-wrap: balance; }
 .rule { width: 44px; height: 2px; margin: 14px auto 16px; background: var(--ink); opacity: 0.45; }
 
-.prose { font-size: 16.5px; line-height: 1.8; text-indent: 1.3em; }
+/* Short lines leave ragged gaps at the right-hand edge, so long words may break and the browser evens the lines out. */
+.prose { font-size: 15.5px; line-height: 1.8; text-indent: 1.3em; text-wrap: pretty; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 8 4 3; }
+.mark { -webkit-hyphens: none; hyphens: none; }
+/* a number stays with its noun: "14 authors" never splits over two lines */
+.mark-butter, .mark-mint:not(.mark-title) { white-space: nowrap; }
 .prose-first { text-indent: 0; }
 
 /* highlighter */
@@ -91,6 +95,8 @@
 
 .shot-text { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
 .shot .prose { font-size: var(--fs, 12.8px); line-height: 1.66; }
+/* the image has longer lines, where a held-together phrase would leave a hole at the end of the line above */
+.shot .mark { white-space: normal; }
 .shot .note { font-size: calc(var(--fs, 12.8px) * 1.34); margin: 0 0 0.3em 14px !important; animation: none; }
 .shot .note::before { content: none; }
 
@@ -102,10 +108,10 @@
 .shot-key i { display: inline-block; width: 11px; height: 8px; margin-right: 6px; border: 1px solid var(--ink); border-radius: 1px 2px 2px 1px; }
 
 @media (max-width: 350px) {
-  .desk { padding: 12px 20px 16px 8px; }
-  .leaf { padding: 14px 16px 12px 14px; }
-  .prose { font-size: 16px; }
-  .chapter-title { font-size: 21px; }
+  .desk { padding: 8px 18px 12px 6px; }
+  .desk .leaf { padding: 14px 16px 12px 12px; }
+  .desk .prose { font-size: 15px; }
+  .desk .chapter-title { font-size: 21px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
