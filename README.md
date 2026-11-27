@@ -1,6 +1,4 @@
-# Shelf Portrait
-
-Your year in books, annotated.
+# Your year annotated
 
 Upload a Goodreads or StoryGraph CSV export and your 2026 reading is written up as a page from a novel and marked up the way an annotator would: highlighted phrases with a pencilled note behind each, sticky tabs for your most-read genres, and a bookplate with your reader type (one of twenty). Pick a desk colour, add your name, then share or download the page as a 1080×1920 image.
 

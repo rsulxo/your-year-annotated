@@ -96,7 +96,7 @@ export default function App() {
       <main className="page">
         <header className="hero">
           <div className="hero-leaf" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /><b /><b /><b /></div>
-          <p className="hero-tag">Your {YEAR} in books, annotated</p>
+          <p className="hero-tag">A page about your {YEAR} in books</p>
           <h1>{SITE_NAME}</h1>
           <p className="lede">Hand over your reading list and we’ll write your year up as a page from a novel, then mark it up: highlights, notes in the margin, and the kind of reader you turned out to be.</p>
         </header>

@@ -1,6 +1,6 @@
 /** The product name. Change it here and in index.html. */
-export const SITE_NAME = 'Shelf Portrait'
-export const HASHTAG = '#ShelfPortrait'
+export const SITE_NAME = 'Your year annotated'
+export const HASHTAG = '#YourYearAnnotated'
 /** The one year the story covers. */
 export const WRAPPED_YEAR = 2026
 /** Who made it, shown in the footer. */

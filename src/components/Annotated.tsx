@@ -87,7 +87,7 @@ export function Annotated({ books, stats, personality, year, onRestart }: Props)
     setNotice('')
     try {
       await document.fonts.ready
-      await handle(await renderPng(shot.current), `shelf-portrait-${year}.png`)
+      await handle(await renderPng(shot.current), `your-year-annotated-${year}.png`)
     } catch {
       setFailed(true)
     } finally {
@@ -112,7 +112,7 @@ export function Annotated({ books, stats, personality, year, onRestart }: Props)
     <main className="page result" style={deskStyle(desk)}>
       <header className="result-head">
         <p className="eyebrow">{SITE_NAME} · {year}</p>
-        <h1>Your year, annotated</h1>
+        <h1>Here’s your page</h1>
         <p className="result-hint">Tap anything highlighted to read the note beside it.</p>
       </header>
 
