@@ -16,6 +16,17 @@ export interface Book {
   presetGenre?: string
 }
 
+/** A book as the story shows it, with genre and pages already resolved. */
+export interface ShelfBook {
+  id: string
+  title: string
+  author: string
+  pages?: number
+  rating?: number
+  genre?: string
+  month?: number
+}
+
 export interface Library {
   source: Source
   /** False when the export has no page-count column (StoryGraph). */

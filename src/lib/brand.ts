@@ -1,3 +1,3 @@
-/** The product name. Change it here and it changes everywhere (also update index.html). */
-export const SITE_NAME = 'Readceipt'
-export const HASHTAG = '#Readceipt'
+/** Working title. Change it here and in index.html. */
+export const SITE_NAME = 'Shelf Life'
+export const HASHTAG = '#ShelfLife'

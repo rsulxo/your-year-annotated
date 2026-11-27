@@ -1,5 +1,5 @@
 import { lookupKey } from './openLibrary'
-import type { Book, Item, Library, Lookup, Period, Ranked, RatedBook, Stats } from './types'
+import type { Book, Item, Library, Lookup, Period, Ranked, RatedBook, ShelfBook, Stats } from './types'
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const DAY = 86_400_000
@@ -26,6 +26,24 @@ function top(counts: Map<string, number>, tiebreak?: Map<string, number>): Ranke
 
 /** Sort key that puts undated books last. */
 const when = (b: Book) => (b.year ?? 9999) * 10_000 + (b.month ?? 99) * 100 + (b.day ?? 99)
+
+/** The period's books in the order they were finished, with genre and pages filled in. */
+export function shelfBooks(library: Library, period: Period, lookups: Record<string, Lookup>): ShelfBook[] {
+  return booksIn(library.books, period)
+    .sort((a, b) => when(a) - when(b))
+    .map((b) => {
+      const lookup = lookups[lookupKey(b)]
+      return {
+        id: b.id,
+        title: b.title,
+        author: b.author,
+        pages: b.pages ?? (library.hasPageColumn ? undefined : lookup?.pages),
+        rating: b.rating,
+        genre: b.presetGenre ?? lookup?.genre ?? undefined,
+        month: b.month,
+      }
+    })
+}
 
 export function computeStats(library: Library, period: Period, lookups: Record<string, Lookup>, now = new Date()): Stats {
   const books = booksIn(library.books, period).sort((a, b) => when(a) - when(b))
