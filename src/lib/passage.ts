@@ -80,7 +80,7 @@ export function passageFor(stats: Stats, personality: Personality, year: number,
   const pace = days / stats.bookCount
   const opening: Piece[] = [
     'It was a year of ',
-    mark('books', plural(stats.bookCount, 'book'), 'butter', stats.bookCount === 1 ? 'one still counts' : pace < 2 ? 'nearly one a day?!' : `one every ${Math.round(pace)} days or so`),
+    mark('books', plural(stats.bookCount, 'book'), 'butter', stats.bookCount === 1 ? 'one still counts' : pace < 2 ? 'nearly one a day?!' : `a book every ${Math.round(pace)} days or so`),
     '.',
   ]
   const authorNote =
@@ -94,7 +94,7 @@ export function passageFor(stats: Stats, personality: Personality, year: number,
     const without = stats.booksWithoutPages ? ` (${stats.booksWithoutPages} had no page count)` : ''
     opening.push(
       ' You turned ',
-      mark('pages', `${num(stats.pages)} pages`, 'butter', `about ${num(Math.round(stats.pages / days))} a day${without}`),
+      mark('pages', `${num(stats.pages)} pages`, 'butter', `about ${num(Math.round(stats.pages / days))} pages a day${without}`),
       ' to get through them, and kept company with ',
       authors,
       ' along the way.',
@@ -108,14 +108,14 @@ export function passageFor(stats: Stats, personality: Personality, year: number,
   const where: Piece[] = []
   if (stats.topGenre) {
     const { name, count } = stats.topGenre
-    const genre = mark('genre', name, 'lavender', `${count} of the ${stats.genreBasis} we could place`)
+    const genre = mark('genre', name, 'lavender', `${count} of the ${stats.genreBasis} books we could place`)
     // "Most" only when the top genre really was most of the year.
     if (count / stats.genreBasis >= 0.4) where.push('Most of that time was spent in ', genre)
     else where.push(genre, ' came up more than anything else')
   }
   if (stats.busiestMonth) {
     const { name, count } = stats.busiestMonth
-    const month = mark('month', name, 'lavender', count > 1 ? `${count} finished in one month` : 'a good month')
+    const month = mark('month', name, 'lavender', count > 1 ? `${count} books finished that month` : 'a good month')
     if (where.length) where.push(', and ', month, ' was when nobody could reach you.')
     else where.push(month, ' was when nobody could reach you.')
   } else if (where.length) {

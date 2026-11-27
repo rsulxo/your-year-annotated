@@ -292,16 +292,17 @@ export function Shot({ passage, tabs, personality, year, name = '', desk = DESKS
             <div ref={words}>
             {paragraphs.map((para, p) => {
               // One note a paragraph: enough to look scribbled on, not so many the page is hard to read.
+              // An asterisk on the highlight and on the note shows which phrase the note belongs to.
               const noted = para.pieces.filter((piece): piece is Mark => typeof piece !== 'string')
               const note = noted.find((m) => m.id === 'pages' || m.id === 'favourite') ?? noted[0]
               return (
                 <Fragment key={para.id}>
                   <p className={`prose${p === 0 ? ' prose-first' : ''}`}>
                     {para.pieces.map((piece, i) =>
-                      typeof piece === 'string' ? <Words key={i} text={piece} /> : <span key={i} className={`mark mark-${piece.tint}${piece.title ? ' mark-title' : ''}`}><Words text={piece.text} /></span>,
+                      typeof piece === 'string' ? <Words key={i} text={piece} /> : <span key={i} className={`mark mark-${piece.tint}${piece.title ? ' mark-title' : ''}`}><Words text={piece.text} />{piece === note && <span className="star">*</span>}</span>,
                     )}
                   </p>
-                  {note && <p className={`note note-${note.tint}`}><Words text={note.note} /></p>}
+                  {note && <p className={`note note-${note.tint}`}><span className="star">*</span><Words text={note.note} /></p>}
                 </Fragment>
               )
             })}
