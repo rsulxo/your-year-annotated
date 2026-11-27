@@ -1,27 +1,21 @@
 import type { Personality } from './personality'
-import { ART, artFor, type CardArt } from './typeCards'
+import { ART, artFor, YEAR_ART, type CardArt } from './typeCards'
 import type { ShelfBook, Stats } from './types'
 
-/** The words for the three-card reading: the year, the reader, and the fortune. */
+/** The words for the three-card reading. Every card goes by its own tarot name. */
 
 const num = (n: number) => n.toLocaleString('en-GB')
 const plural = (n: number, word: string) => `${num(n)} ${word}${n === 1 ? '' : 's'}`
+const clip = (text: string, max = 40) => (text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text)
 
-const ONES = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen']
-const TENS = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety']
-
-/** 18 -> "Eighteen", 42 -> "Forty-Two"; numbers of 100 and over stay as figures. */
-export function numberWord(n: number): string {
-  if (n < 1 || n > 99) return num(n)
-  if (n < 20) return ONES[n]
-  return TENS[Math.floor(n / 10)] + (n % 10 ? `-${ONES[n % 10]}` : '')
-}
-
-/** The name of the first card, in the manner of "the Eight of Cups". */
-export const yearCardTitle = (stats: Stats) => `${numberWord(stats.bookCount)} of Books`
+/** The first card, for the year just gone, is always the Nine of Cups. */
+export const YEAR_CARD_NAME = YEAR_ART.name
 
 export function yearReading(stats: Stats): string {
-  const parts = [`You turned ${num(stats.pages)} pages across ${plural(stats.bookCount, 'book')} and met ${plural(stats.authorCount, 'author')} along the way.`]
+  const parts = [
+    'The Nine of Cups is the wish card: a year that went the way you hoped, and the satisfied look of someone who knows it.',
+    `You turned ${num(stats.pages)} pages across ${plural(stats.bookCount, 'book')} and met ${plural(stats.authorCount, 'author')} along the way.`,
+  ]
   if (stats.topGenre && stats.busiestMonth) parts.push(`${stats.topGenre.name} kept calling you back, and ${stats.busiestMonth.name} was when the spell was strongest.`)
   else if (stats.topGenre) parts.push(`${stats.topGenre.name} kept calling you back.`)
   if (stats.favourite) parts.push(`The one you loved best was ${stats.favourite.title}.`)
@@ -29,11 +23,13 @@ export function yearReading(stats: Stats): string {
 }
 
 export interface Fortune {
+  /** The tarot card's own name. */
   title: string
-  /** The tarot card that illustrates it. */
   card: CardArt
   text: string
 }
+
+const fortune = (slug: string, text: string): Fortune => ({ title: ART[slug].name, card: ART[slug], text })
 
 /** Every fortune this reader's year can support; the reader draws through them in turn. */
 export function fortunesFor(stats: Stats, personality: Personality, books: ShelfBook[], year: number): Fortune[] {
@@ -45,49 +41,53 @@ export function fortunesFor(stats: Stats, personality: Personality, books: Shelf
     .sort((a, b) => stats.genreCounts[a.genre as string] - stats.genreCounts[b.genre as string])[0]
 
   if (twist?.genre) {
-    out.push({
-      title: 'The Open Door',
-      card: ART['two-of-wands'],
-      text: `You stepped into ${twist.genre} this year with ${twist.title}, and then stepped out again. The cards say the door is still ajar. Go back through it in ${next}.`,
-    })
+    out.push(
+      fortune(
+        'two-of-wands',
+        `The Two of Wands stands on the battlements with the world in one hand, deciding where to go next. You stepped into ${twist.genre} this year with ${twist.title}, and then stepped out again. The cards say go back in ${next}.`,
+      ),
+    )
   }
   if (stats.longest?.pages) {
-    out.push({
-      title: 'The Mountain',
-      card: ART['ten-of-wands'],
-      text: `You climbed ${stats.longest.title}, all ${num(stats.longest.pages)} pages of it. Nothing on your shelf can frighten you now. A taller one is waiting, and you will enjoy the view.`,
-    })
+    out.push(
+      fortune(
+        'ten-of-wands',
+        `The Ten of Wands carries a heavy load a long way, and gets there. You carried ${stats.longest.title}, all ${num(stats.longest.pages)} pages of it. Nothing on your shelf can frighten you now, and a longer one is waiting.`,
+      ),
+    )
   }
   if (stats.droughtDays) {
-    out.push({
-      title: 'The Returning Tide',
-      card: ART['six-of-swords'],
-      text: `There were ${stats.droughtDays} days this year when no book was finished. Do not fret when it happens again. The tide went out, and the tide came back, as it always does.`,
-    })
+    out.push(
+      fortune(
+        'six-of-swords',
+        `The Six of Swords is a quiet crossing to calmer water. There were ${stats.droughtDays} days this year when no book was finished. Don't fret when it happens again; you always reach the other side.`,
+      ),
+    )
   }
   if (stats.busiestMonth) {
-    out.push({
-      title: 'The Golden Month',
-      card: ART['ten-of-cups'],
-      text: `${stats.busiestMonth.name} was your luckiest month, with ${plural(stats.busiestMonth.count, 'book')} finished. Keep your diary clear when it comes round again, and have a stack ready.`,
-    })
+    out.push(
+      fortune(
+        'ten-of-cups',
+        `The Ten of Cups is the happiest card in the deck, all rainbow and contentment. ${stats.busiestMonth.name} was yours, with ${plural(stats.busiestMonth.count, 'book')} finished. Keep your diary clear when it comes round again.`,
+      ),
+    )
   }
   if (stats.topAuthor && stats.topAuthor.count > 1) {
-    out.push({
-      title: 'The Faithful Companion',
-      card: ART['six-of-cups'],
-      text: `${stats.topAuthor.name} kept you company ${stats.topAuthor.count} times this year and has not let you down yet. There is at least one more of theirs in your future.`,
-    })
+    out.push(
+      fortune(
+        'six-of-cups',
+        `The Six of Cups is the card of old friends and fond returns. ${stats.topAuthor.name} kept you company ${stats.topAuthor.count} times this year and hasn't let you down yet. There's at least one more of theirs in your future.`,
+      ),
+    )
   }
-  out.push({
-    title: 'The Unread Shelf',
-    card: ART['four-of-pentacles'],
-    text: `Your next favourite is a book you already own. It has been sitting on the shelf for some time, waiting very patiently. You will know it when you see it.`,
-  })
+  out.push(
+    fortune(
+      'four-of-pentacles',
+      'The Four of Pentacles holds on tightly to what it has. So do you, judging by your shelves. Your next favourite is a book you already own, and it has been waiting very patiently.',
+    ),
+  )
   return out
 }
-
-const clip = (text: string, max = 40) => (text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text)
 
 /** A few plain sentences on how the year went, for the page and for the image people share. */
 export function yearSummary(stats: Stats, personality: Personality): string {

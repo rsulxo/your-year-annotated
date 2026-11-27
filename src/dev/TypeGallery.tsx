@@ -14,12 +14,6 @@ export default function TypeGallery() {
   const base = computeStats(sampleLibrary, WRAPPED_YEAR, {})
   const books = shelfBooks(sampleLibrary, WRAPPED_YEAR, {})
   const types = everyType()
-  // The year card at its extremes.
-  const years = [
-    { ...base, bookCount: 1, pages: 96, authorCount: 1, genreCount: 1 },
-    { ...base, bookCount: 77, pages: 28431, authorCount: 61 },
-    { ...base, bookCount: 2345, pages: 1234567, authorCount: 1890, genreCount: 24 },
-  ]
   const fortunes = fortunesFor(base, types[0], books, WRAPPED_YEAR)
 
   return (
@@ -27,9 +21,7 @@ export default function TypeGallery() {
       {types.map((p) => (
         <section key={p.main.name} className="gal-item" data-name={`${p.main.name} (key)`}><TypeCard personality={p} /></section>
       ))}
-      {years.map((s) => (
-        <section key={s.bookCount} className="gal-item" data-name={`Year card: ${s.bookCount}`}><YearCard stats={s} /></section>
-      ))}
+      <section className="gal-item" data-name="Year card"><YearCard /></section>
       {fortunes.map((f) => (
         <section key={f.title} className="gal-item" data-name={`Fortune: ${f.title}`}><FortuneCard fortune={f} /></section>
       ))}

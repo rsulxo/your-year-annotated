@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { HASHTAG, SITE_NAME } from '../lib/brand'
 import type { Personality } from '../lib/personality'
-import { fortunesFor, yearCardTitle, yearReading, yearSummary } from '../lib/reading'
+import { fortunesFor, YEAR_CARD_NAME, yearReading, yearSummary } from '../lib/reading'
 import { canShareImages, download, renderPng, shareImage } from '../lib/share'
 import { artFor } from '../lib/typeCards'
 import type { ShelfBook, Stats } from '../lib/types'
@@ -61,7 +61,7 @@ export function Reading({ books, stats, personality, year, onRestart }: Props) {
   const fortune = fortunes[draw % fortunes.length]
   // "Asha’s 2026 in books" when a name is given, "My 2026 in books" when not.
   const whose = name.trim() ? `${name.trim()}’s` : 'My'
-  const faces: ReactNode[] = [<YearCard key="year" stats={stats} />, <TypeCard key="type" personality={personality} />, <FortuneCard key="fortune" fortune={fortune} />]
+  const faces: ReactNode[] = [<YearCard key="year" />, <TypeCard key="type" personality={personality} />, <FortuneCard key="fortune" fortune={fortune} />]
   const allTurned = turned >= 3
 
   const tap = (i: number) => {
@@ -202,7 +202,7 @@ export function Reading({ books, stats, personality, year, onRestart }: Props) {
 
             {focus === 0 && (
               <div className="words">
-                <h2>{yearCardTitle(stats)}</h2>
+                <h2>{YEAR_CARD_NAME}</h2>
                 <p>{yearReading(stats)}</p>
                 {stats.longest?.pages && <p className="aside">Your longest journey was {stats.longest.title}, at {num(stats.longest.pages)} pages.</p>}
               </div>
@@ -241,7 +241,7 @@ export function Reading({ books, stats, personality, year, onRestart }: Props) {
             {faces.map((face, i) => (
               <div className="shot-col" key={i}>
                 <div className="shot-mini"><span className="scale">{face}</span></div>
-                <span className="shot-cap"><i>{POSITIONS[i]}</i><b>{[yearCardTitle(stats), cardName, fortune.title][i]}</b></span>
+                <span className="shot-cap"><i>{POSITIONS[i]}</i><b>{[YEAR_CARD_NAME, cardName, fortune.title][i]}</b></span>
               </div>
             ))}
           </div>
