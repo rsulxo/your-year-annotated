@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode }
 import { HASHTAG } from '../lib/brand'
 import type { Personality } from '../lib/personality'
 import { canShareImages, download, renderPng, shareImage } from '../lib/share'
+import { styleOf, TYPE_COUNT } from '../lib/typeStyle'
 import type { Period, ShelfBook, Stats } from '../lib/types'
 import './story.css'
 
@@ -74,6 +75,8 @@ interface Props {
 
 export function Story({ books, stats, personality, period, periods, onPeriod, onRestart, note }: Props) {
   const { main, habit } = personality
+  const type = styleOf(main.name)
+  const habitStyle = habit ? styleOf(habit.name) : null
   const label = period === 'all' ? 'all time' : String(period)
   const yours = period === 'all' ? 'Your reading life' : `Your ${period}`
 
@@ -100,7 +103,8 @@ export function Story({ books, stats, personality, period, periods, onPeriod, on
   const [saving, setSaving] = useState(false)
   const [failed, setFailed] = useState(false)
   const [shareable] = useState(canShareImages)
-  const [cardColour, setCardColour] = useState(CARD_COLOURS[0].colour)
+  const [cardColour, setCardColour] = useState(type.colour)
+  const [clues, setClues] = useState(0)
   const [today] = useState(() => new Date())
   const posterRef = useRef<HTMLDivElement>(null)
 
@@ -144,6 +148,25 @@ export function Story({ books, stats, personality, period, periods, onPeriod, on
   // Mini shelf on the share card: scaled so any number of books fits one row.
   const miniWidths = books.map((b) => 5 + share(b) * 16)
   const miniScale = Math.min(1, 296 / miniWidths.reduce((sum, w) => sum + w + 2, 0))
+
+  const cardColours = CARD_COLOURS.some((c) => c.colour === type.colour) ? CARD_COLOURS : [{ label: 'Your type', colour: type.colour }, ...CARD_COLOURS]
+
+  // Evidence for the type, shown one clue at a time before the reveal.
+  const onType = (b: ShelfBook) => !!b.genre && !!main.genres?.includes(b.genre)
+  const favBook = stats.favourite ? books.find((b) => b.title === stats.favourite?.title) : undefined
+  const clueList: string[] = []
+  if (stats.genreBasis) clueList.push(main.why)
+  if (favBook?.genre) clueList.push(`Your favourite, ${favBook.title}, was ${favBook.genre}${onType(favBook) && clueList.length ? ' too' : ''}.`)
+  else if (stats.topAuthor && stats.topAuthor.count > 1) clueList.push(`You went back to ${stats.topAuthor.name} ${stats.topAuthor.count} times.`)
+  if (habit) clueList.push(habit.why)
+  else if (stats.genreBasis) clueList.push(`You met ${plural(stats.authorCount, 'author')} across ${plural(stats.genreCount, 'genre')}.`)
+
+  // The book that is most "you", and the one that broke the pattern.
+  const byRating = (a: ShelfBook, b: ShelfBook) => (b.rating ?? 0) - (a.rating ?? 0) || (b.pages ?? 0) - (a.pages ?? 0)
+  const mostYou = books.filter(onType).sort(byRating)[0]
+  const twist = books
+    .filter((b) => b.genre && !onType(b))
+    .sort((a, b) => stats.genreCounts[a.genre as string] - stats.genreCounts[b.genre as string] || byRating(a, b))[0]
 
   const slides: { bg: string; body: ReactNode }[] = []
 
@@ -354,6 +377,31 @@ export function Story({ books, stats, personality, period, periods, onPeriod, on
     })
   }
 
+  if (clueList.length >= 2) {
+    slides.push({
+      bg: 'var(--pink)',
+      body: (
+        <div>
+          <p className="st-mono">The evidence</p>
+          <h2>We found {clueList.length} clues about you</h2>
+          <ol className="st-clues" aria-live="polite">
+            {clueList.map((clue, i) => (
+              <li key={i} className={i < clues ? 'st-clue st-clue-open' : 'st-clue'}>
+                <b>Clue {i + 1}</b>
+                <span>{i < clues ? clue : '· · ·'}</span>
+              </li>
+            ))}
+          </ol>
+          {clues < clueList.length ? (
+            <button className="st-btn st-btn-wide" onClick={() => setClues(clues + 1)}>{clues === 0 ? 'Show the first clue' : 'Next clue'}</button>
+          ) : (
+            <p className="st-hint st-hint-left">Which makes you… →</p>
+          )}
+        </div>
+      ),
+    })
+  }
+
   slides.push({
     bg: 'var(--mint)',
     body: (
@@ -364,10 +412,11 @@ export function Story({ books, stats, personality, period, periods, onPeriod, on
             <b>?</b>
             <i>Tap to reveal</i>
           </span>
-          <span className="st-face st-back" aria-hidden="true">
-            <i className="st-mono">Reader personality</i>
+          <span className="st-face st-back" aria-hidden="true" style={{ background: type.colour }}>
+            <i className="st-emblem">{type.emblem}</i>
+            <i className="st-mono">Reader type {type.number} of {TYPE_COUNT}</i>
             <b>{main.name}</b>
-            {habit && <i className="st-badge">&amp; {habit.name}</i>}
+            {habit && <i className="st-badge">{habitStyle?.emblem} &amp; {habit.name}</i>}
             <em>{main.line}</em>
           </span>
         </button>
@@ -384,6 +433,37 @@ export function Story({ books, stats, personality, period, periods, onPeriod, on
     ),
   })
 
+  if (mostYou || twist) {
+    slides.push({
+      bg: 'var(--lavender)',
+      body: (
+        <div>
+          <p className="st-mono">Read like {main.name}</p>
+          <h2>{mostYou && twist ? 'Your most "you" book, and your plot twist' : mostYou ? 'Your most "you" book' : 'Your plot twist'}</h2>
+          {mostYou && (
+            <div className="st-verdict st-verdict-fav" style={{ background: type.colour }}>
+              <p className="st-mono">{type.emblem} Peak {main.name.replace(/^The /, '')}</p>
+              <b>{mostYou.title}</b>
+              <span>{mostYou.author} · {mostYou.genre}</span>
+              {mostYou.rating ? <Stars n={mostYou.rating} /> : null}
+            </div>
+          )}
+          {twist && (
+            <div className="st-verdict st-verdict-low">
+              <p className="st-mono">🌀 Out of character</p>
+              <b>{twist.title}</b>
+              <span>
+                {twist.author} · {twist.genre}
+                {stats.genreCounts[twist.genre as string] === 1 ? ', your only one' : `, one of just ${stats.genreCounts[twist.genre as string]}`}
+              </span>
+              {twist.rating ? <Stars n={twist.rating} /> : null}
+            </div>
+          )}
+        </div>
+      ),
+    })
+  }
+
   slides.push({
     bg: 'var(--cream)',
     body: (
@@ -391,9 +471,11 @@ export function Story({ books, stats, personality, period, periods, onPeriod, on
         <h2>{yours}, on one card</h2>
         <div className="st-poster-wrap" data-hold>
           <div className="st-poster" ref={posterRef} style={{ backgroundColor: cardColour }}>
-            <p className="st-mono">My {label} in books</p>
+            <div className="st-poster-frame" aria-hidden="true" />
+            <div className="st-poster-emblem">{type.emblem}</div>
+            <p className="st-mono">My {label} in books · type {type.number}/{TYPE_COUNT}</p>
             <div className="st-poster-name">{main.name}</div>
-            {habit && <div className="st-badge">&amp; {habit.name}</div>}
+            {habit && <div className="st-badge">{habitStyle?.emblem} &amp; {habit.name}</div>}
             <div className="st-tiles">
               <div style={{ background: '#F9C6D3' }}><b>{num(stats.bookCount)}</b><span>books</span></div>
               <div style={{ background: '#FFF1B8' }}><b>{num(stats.pages)}</b><span>pages</span></div>
@@ -415,7 +497,7 @@ export function Story({ books, stats, personality, period, periods, onPeriod, on
           </div>
         </div>
         <div className="st-swatches" role="group" aria-label="Card colour">
-          {CARD_COLOURS.map((c) => (
+          {cardColours.map((c) => (
             <button
               key={c.label}
               className={c.colour === cardColour ? 'on' : ''}
@@ -439,7 +521,7 @@ export function Story({ books, stats, personality, period, periods, onPeriod, on
         </div>
         {failed && <p className="st-note" role="alert">The image could not be created in this browser.</p>}
         <div className="st-links">
-          <button onClick={() => { setStep(0); setGuess(null); setRevealed(false); setPicked(null); setBubble(null); setMonth(null) }}>Replay</button>
+          <button onClick={() => { setStep(0); setGuess(null); setRevealed(false); setPicked(null); setBubble(null); setMonth(null); setClues(0) }}>Replay</button>
           <button onClick={onRestart}>Try another file</button>
         </div>
       </div>

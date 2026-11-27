@@ -8,6 +8,8 @@ export interface Trait {
   meaning: string
   /** The evidence from this reader's own numbers. */
   why: string
+  /** Genres that make up this type; absent for habit types and The Omnivore. */
+  genres?: string[]
 }
 
 export interface Personality {
@@ -130,6 +132,7 @@ function genreTrait(stats: Stats): Trait | null {
     line: best.line,
     meaning: best.meaning,
     why: `${bestScore} of your ${plural(stats.genreBasis, 'book')} with a known genre ${bestScore === 1 ? 'was' : 'were'} ${shelves.join(', ')}.`,
+    genres: best.genres,
   }
 }
 
