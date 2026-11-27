@@ -6,6 +6,7 @@ import { canShareImages, download, renderPng, shareImage } from '../lib/share'
 import { artFor, yearArtFor } from '../lib/typeCards'
 import type { ShelfBook, Stats } from '../lib/types'
 import { Footer } from './Footer'
+import { Sky } from './Sky'
 import { CardBack, FortuneCard, TypeCard, YearCard } from './TarotCard'
 import './reading.css'
 
@@ -150,6 +151,7 @@ export function Reading({ books, stats, personality, year, onRestart }: Props) {
       <h1 className="reading-title">{allTurned ? <>Your card is <em>{cardName}</em></> : 'Your reading awaits'}</h1>
 
       <section ref={tableRef} className={`table${dealt ? ' dealt' : ''}`} style={{ '--s': cardScale } as CSSProperties} aria-label="Your three cards">
+        <Sky />
         <div className="spread">
           {faces.map((face, i) => {
             const up = i < turned
@@ -260,6 +262,7 @@ export function Reading({ books, stats, personality, year, onRestart }: Props) {
       {/* Laid out off screen at full size, only so they can be turned into images. */}
       <div className="shots" aria-hidden="true">
         <div className="shot" ref={shot}>
+          <Sky />
           <p className="shot-top">{whose} {year} reading</p>
           <div className="shot-spread">
             {faces.map((face, i) => (
