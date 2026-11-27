@@ -32,10 +32,11 @@ export function YearCard({ stats }: { stats: Stats }) {
   return <Frame art={YEAR_ART} kicker="The past" title={yearCardTitle(stats)} tint="#FFF1B8" />
 }
 
-/** The reader type. */
+/** The reader's own card, shown under its real name. */
 export function TypeCard({ personality }: { personality: Personality }) {
   const { main } = personality
-  return <Frame art={artFor(main.name)} kicker="Your nature" title={main.name} tint={styleOf(main.name).colour} />
+  const art = artFor(main.name)
+  return <Frame art={art} kicker="Your nature" title={art.name} tint={styleOf(main.name).colour} />
 }
 
 /** The fortune. */

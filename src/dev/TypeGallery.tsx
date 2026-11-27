@@ -25,7 +25,7 @@ export default function TypeGallery() {
   return (
     <div className="gal">
       {types.map((p) => (
-        <section key={p.main.name} className="gal-item" data-name={p.main.name}><TypeCard personality={p} /></section>
+        <section key={p.main.name} className="gal-item" data-name={`${p.main.name} (key)`}><TypeCard personality={p} /></section>
       ))}
       {years.map((s) => (
         <section key={s.bookCount} className="gal-item" data-name={`Year card: ${s.bookCount}`}><YearCard stats={s} /></section>

@@ -65,7 +65,7 @@
 .flip.flipped:hover { transform: translateY(-4px); }
 
 .deal { position: absolute; left: 50%; bottom: 46px; transform: translateX(-50%); z-index: 3; white-space: nowrap; }
-.hint { margin: 16px 0 0; max-width: 30ch; min-height: 3em; font-style: italic; color: var(--ink-soft); }
+.hint { margin: 16px 0 0; max-width: 32ch; min-height: 3em; color: var(--ink); }
 
 .btn { min-height: 50px; padding: 12px 18px; border: 2px solid var(--ink); border-radius: 12px; background: var(--paper); font-size: 17px; box-shadow: 0 4px 0 var(--ink); transition: transform 0.1s, box-shadow 0.1s; }
 .btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 0 0 var(--ink); }
@@ -200,3 +200,35 @@
 .summary h2 { font-size: 21px; line-height: 1.15; }
 .summary p { margin: 8px 0 0; }
 .summary .next { padding-top: 8px; border-top: 1.5px dashed rgba(61, 58, 75, 0.35); }
+
+/* the image: spread the content down the full height, with no empty band at the bottom */
+.shot { padding: 34px 26px 28px; }
+.shot-top { margin-bottom: 18px !important; }
+.shot-spread { margin-top: auto; }
+.shot-name { margin-top: 24px; font-size: 36px; }
+.shot-name-long { font-size: 28px; }
+.shot-line { font-size: 16px; }
+.shot-summary { margin-top: 18px !important; padding-top: 18px; font-size: 14px; line-height: 1.48; }
+.shot-next { margin-top: 12px !important; font-size: 14px; line-height: 1.48; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; }
+.shot-foot { margin-top: auto !important; padding-top: 18px; }
+
+/* larger cards in the image, each with its name underneath at a size that can be read on a phone */
+.shot { padding-left: 16px; padding-right: 16px; }
+.shot-spread { --s: 0.412; gap: 6px; align-items: flex-start; }
+.shot-col { width: calc(260px * var(--s)); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.shot-cap { display: flex; flex-direction: column; align-items: center; gap: 1px; line-height: 1.2; }
+.shot-cap i { font-style: normal; font-size: 8.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+.shot-cap b { font-family: var(--heading); font-weight: 600; font-size: 12.5px; color: var(--cream); }
+.shot-name { margin-top: 20px; }
+.shot-line, .shot-summary, .shot-next { max-width: 300px; }
+.shot-summary { width: 300px; }
+
+/* nothing in the image may be squeezed out when a name or title runs long */
+.shot > * { flex-shrink: 0; }
+.shot { padding-top: 30px; padding-bottom: 24px; }
+.shot-top { margin-bottom: 14px !important; }
+.shot-name { margin-top: 16px; }
+.shot-line { margin-top: 8px !important; }
+.shot-summary { margin-top: 14px !important; padding-top: 14px; }
+.shot-next { margin-top: 10px !important; }
+.shot-foot { padding-top: 12px; }

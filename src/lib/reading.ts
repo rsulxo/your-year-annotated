@@ -1,5 +1,5 @@
 import type { Personality } from './personality'
-import { ART, type CardArt } from './typeCards'
+import { ART, artFor, type CardArt } from './typeCards'
 import type { ShelfBook, Stats } from './types'
 
 /** The words for the three-card reading: the year, the reader, and the fortune. */
@@ -100,6 +100,6 @@ export function yearSummary(stats: Stats, personality: Personality): string {
     // A shortened title already ends in an ellipsis, so it takes no full stop.
     parts.push(`The favourite was ${title}${title.endsWith('…') ? '' : '.'}`)
   }
-  if (personality.habit) parts.push(`Also answers to ${personality.habit.name}.`)
+  if (personality.habit) parts.push(`Crossed by ${artFor(personality.habit.name).name}.`)
   return parts.join(' ')
 }

@@ -3,6 +3,7 @@ import { HASHTAG, SITE_NAME } from '../lib/brand'
 import type { Personality } from '../lib/personality'
 import { fortunesFor, yearCardTitle, yearReading, yearSummary } from '../lib/reading'
 import { canShareImages, download, renderPng, shareImage } from '../lib/share'
+import { artFor } from '../lib/typeCards'
 import type { ShelfBook, Stats } from '../lib/types'
 import { Footer } from './Footer'
 import { CardBack, FortuneCard, TypeCard, YearCard } from './TarotCard'
@@ -23,6 +24,9 @@ interface Props {
 /** The reading table: deal three cards, turn each one over, read it, keep one. */
 export function Reading({ books, stats, personality, year, onRestart }: Props) {
   const { main, habit } = personality
+  // What the reader sees is the tarot card itself; the type keys stay behind the scenes.
+  const cardName = artFor(main.name).name
+  const crossName = habit ? artFor(habit.name).name : ''
   const fortunes = useMemo(() => fortunesFor(stats, personality, books, year), [stats, personality, books, year])
 
   const [dealt, setDealt] = useState(false)
@@ -87,7 +91,7 @@ export function Reading({ books, stats, personality, year, onRestart }: Props) {
     return () => window.removeEventListener('keydown', onKey)
   }, [isOpen])
 
-  const caption = `The cards have spoken: in ${year} I was ${main.name}. ${num(stats.bookCount)} books, ${num(stats.pages)} pages. ${HASHTAG}`
+  const caption = `The cards have spoken: my ${year} reading card is ${cardName}. ${num(stats.bookCount)} books, ${num(stats.pages)} pages. ${HASHTAG}`
   const summary = yearSummary(stats, personality)
 
   // One image: the whole spread on the table, with the summary beneath.
@@ -132,7 +136,7 @@ export function Reading({ books, stats, personality, year, onRestart }: Props) {
       {/* While a card is open, everything behind it is out of reach of the keyboard and screen readers. */}
       <div className="stage" inert={isOpen}>
       <p className="eyebrow">{SITE_NAME} · {year}</p>
-      <h1 className="reading-title">{allTurned ? <>The cards say you are <em>{main.name}</em></> : 'Your reading awaits'}</h1>
+      <h1 className="reading-title">{allTurned ? <>Your card is <em>{cardName}</em></> : 'Your reading awaits'}</h1>
 
       <section ref={tableRef} className={`table${dealt ? ' dealt' : ''}`} style={{ '--s': cardScale } as CSSProperties} aria-label="Your three cards">
         <div className="spread">
@@ -205,11 +209,11 @@ export function Reading({ books, stats, personality, year, onRestart }: Props) {
             )}
             {focus === 1 && (
               <div className="words">
-                <h2>{main.name}</h2>
+                <h2>{cardName}</h2>
                 <p className="motto">{main.line}</p>
                 <p>{main.meaning}</p>
                 <p className="aside"><b>Why the cards say so:</b> {main.why}</p>
-                {habit && <p className="aside"><b>Crossed by {habit.name}:</b> {habit.meaning} {habit.why}</p>}
+                {habit && <p className="aside"><b>Crossed by {crossName}:</b> {habit.meaning} {habit.why}</p>}
               </div>
             )}
             {focus === 2 && (
@@ -235,10 +239,13 @@ export function Reading({ books, stats, personality, year, onRestart }: Props) {
           <p className="shot-top">{whose} {year} reading</p>
           <div className="shot-spread">
             {faces.map((face, i) => (
-              <div className="shot-mini" key={i}><span className="scale">{face}</span></div>
+              <div className="shot-col" key={i}>
+                <div className="shot-mini"><span className="scale">{face}</span></div>
+                <span className="shot-cap"><i>{POSITIONS[i]}</i><b>{[yearCardTitle(stats), cardName, fortune.title][i]}</b></span>
+              </div>
             ))}
           </div>
-          <h2 className={`shot-name${main.name.length > 16 ? ' shot-name-long' : ''}`}>{main.name}</h2>
+          <h2 className={`shot-name${cardName.length > 16 ? ' shot-name-long' : ''}`}>{cardName}</h2>
           <p className="shot-line">{main.line}</p>
           <p className="shot-summary">{summary}</p>
           <p className="shot-next"><b>What comes next:</b> {fortune.title}.</p>

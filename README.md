@@ -2,7 +2,7 @@
 
 A tarot reading for your year in books.
 
-Upload a Goodreads or StoryGraph CSV export and three cards are dealt: **the past** (what you read in 2026), **your nature** (your reader type, one of twenty) and **your fortune** (what the cards suggest next). Turn each one over, read it, draw another fortune if you like, then save your reader card or the whole spread as a 1080×1920 image.
+Upload a Goodreads or StoryGraph CSV export and three cards are dealt: **the past** (what you read in 2026), **your nature** (the tarot card that suits how you read, one of twenty) and **your fortune** (what the cards suggest next). Turn each one over, read it, draw another fortune if you like, then share or download the whole spread as a 1080×1920 image.
 
 Everything runs in the browser and there is no backend. The file is never uploaded; only titles, authors and ISBNs go to the Open Library search API to work out genres, and the results are cached in localStorage.
 
@@ -25,7 +25,7 @@ Pushing to `main` on GitHub builds and publishes the site with `.github/workflow
 - `src/lib/parse.ts` – CSV parsing for both export formats
 - `src/lib/openLibrary.ts`, `src/lib/genres.ts` – genre lookup and mapping
 - `src/lib/stats.ts` – the numbers
-- `src/lib/personality.ts` – the twenty reader types and their wording
+- `src/lib/personality.ts` – which card a reader gets, and what each card says
 - `src/lib/reading.ts` – the words for the year card and the fortunes
 - `src/lib/typeCards.ts` – which tarot card illustrates what
 - `src/lib/share.ts` – image export and sharing
