@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest'
+import { everyPairing, everyType } from '../dev/allTypes'
 import { classify } from './genres'
 import { parseExport } from './parse'
 import { personalityFor } from './personality'
 import { computeStats, yearsIn } from './stats'
+import { styleOf, TYPE_COUNT } from './typeStyle'
 
 const goodreads = `Book Id,Title,Author,ISBN,ISBN13,My Rating,Number of Pages,Date Read,Date Added,Exclusive Shelf,Read Count
 1,"The Hunger Games (The Hunger Games, #1)",Suzanne Collins,"=""0439023483""","=""9780439023481""",5,374,2026/03/01,2026/02/01,read,2
@@ -85,5 +87,18 @@ describe('habit personalities', () => {
   })
   it('spots steady readers', () => {
     expect(habit(Array.from({ length: 12 }, (_, m) => row(m, `2026/${m + 1}/10`, 300, 3.5)))).toBe('The Steady Turner')
+  })
+})
+
+describe('reader types', () => {
+  it('can reach every type, and each has its own emblem and number', () => {
+    const names = everyType().map((p) => p.main.name)
+    expect(new Set(names).size).toBe(TYPE_COUNT)
+    expect(names.map((n) => styleOf(n).number).sort((a, b) => a - b)).toEqual(Array.from({ length: TYPE_COUNT }, (_, i) => i + 1))
+  })
+  it('pairs genre types with habit types', () => {
+    const pairs = everyPairing()
+    expect(pairs).toHaveLength(72)
+    expect(pairs.every((p) => p.habit && styleOf(p.habit.name).number > 14)).toBe(true)
   })
 })

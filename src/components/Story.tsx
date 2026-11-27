@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { HASHTAG } from '../lib/brand'
+import { GENRE_COLOURS, genreColourOf } from '../lib/colours'
 import type { Personality } from '../lib/personality'
 import { canShareImages, download, renderPng, shareImage } from '../lib/share'
-import { styleOf, TYPE_COUNT } from '../lib/typeStyle'
+import { styleOf } from '../lib/typeStyle'
 import type { Period, ShelfBook, Stats } from '../lib/types'
+import { ShareCard, TypeFace } from './TypeCards'
 import './story.css'
 
-const GENRE_COLOURS = ['#F9C6D3', '#D9C8F5', '#C8EBD9', '#FFF1B8', '#F4A7BB', '#BBA4EC', '#9FDCC0', '#FFE27A', '#F7B89B']
-const UNKNOWN_COLOUR = '#FFFDF8'
 const CARD_COLOURS = [
   { label: 'Lavender', colour: '#D9C8F5' },
   { label: 'Pink', colour: '#F9C6D3' },
@@ -76,15 +76,11 @@ interface Props {
 export function Story({ books, stats, personality, period, periods, onPeriod, onRestart, note }: Props) {
   const { main, habit } = personality
   const type = styleOf(main.name)
-  const habitStyle = habit ? styleOf(habit.name) : null
   const label = period === 'all' ? 'all time' : String(period)
   const yours = period === 'all' ? 'Your reading life' : `Your ${period}`
 
   const genres = useMemo(() => Object.entries(stats.genreCounts).sort((a, b) => b[1] - a[1]), [stats])
-  const colourOf = (genre?: string) => {
-    const i = genres.findIndex(([g]) => g === genre)
-    return i < 0 ? UNKNOWN_COLOUR : GENRE_COLOURS[i % GENRE_COLOURS.length]
-  }
+  const colourOf = genreColourOf(stats)
 
   // Big libraries get thinner, shorter spines so the shelf stays on one screen.
   const compact = books.length > 18
@@ -144,10 +140,6 @@ export function Story({ books, stats, personality, period, periods, onPeriod, on
       setSaving(false)
     }
   }
-
-  // Mini shelf on the share card: scaled so any number of books fits one row.
-  const miniWidths = books.map((b) => 5 + share(b) * 16)
-  const miniScale = Math.min(1, 296 / miniWidths.reduce((sum, w) => sum + w + 2, 0))
 
   const cardColours = CARD_COLOURS.some((c) => c.colour === type.colour) ? CARD_COLOURS : [{ label: 'Your type', colour: type.colour }, ...CARD_COLOURS]
 
@@ -278,7 +270,7 @@ export function Story({ books, stats, personality, period, periods, onPeriod, on
           <h2>{stats.genreCount === 1 ? `One genre: ${stats.topGenre.name}` : `${stats.genreCount} genres, but mostly ${stats.topGenre.name}`}</h2>
           <div className="st-bubbles">
             {topGenres.map(([g, n], i) => {
-              const size = Math.round(58 + Math.sqrt(n / maxGenre) * 82)
+              const size = Math.round(56 + Math.sqrt(n / maxGenre) * 70)
               return (
                 <button
                   key={g}
@@ -413,11 +405,7 @@ export function Story({ books, stats, personality, period, periods, onPeriod, on
             <i>Tap to reveal</i>
           </span>
           <span className="st-face st-back" aria-hidden="true" style={{ background: type.colour }}>
-            <i className="st-emblem">{type.emblem}</i>
-            <i className="st-mono">Reader type {type.number} of {TYPE_COUNT}</i>
-            <b>{main.name}</b>
-            {habit && <i className="st-badge">{habitStyle?.emblem} &amp; {habit.name}</i>}
-            <em>{main.line}</em>
+            <TypeFace personality={personality} />
           </span>
         </button>
         <div className="st-meaning-slot" aria-live="polite">
@@ -470,31 +458,7 @@ export function Story({ books, stats, personality, period, periods, onPeriod, on
       <div className="st-center">
         <h2>{yours}, on one card</h2>
         <div className="st-poster-wrap" data-hold>
-          <div className="st-poster" ref={posterRef} style={{ backgroundColor: cardColour }}>
-            <div className="st-poster-frame" aria-hidden="true" />
-            <div className="st-poster-emblem">{type.emblem}</div>
-            <p className="st-mono">My {label} in books · type {type.number}/{TYPE_COUNT}</p>
-            <div className="st-poster-name">{main.name}</div>
-            {habit && <div className="st-badge">{habitStyle?.emblem} &amp; {habit.name}</div>}
-            <div className="st-tiles">
-              <div style={{ background: '#F9C6D3' }}><b>{num(stats.bookCount)}</b><span>books</span></div>
-              <div style={{ background: '#FFF1B8' }}><b>{num(stats.pages)}</b><span>pages</span></div>
-              <div style={{ background: '#C8EBD9' }}><b>{num(stats.authorCount)}</b><span>authors</span></div>
-              <div style={{ background: '#D9C8F5' }}><b>{stats.genreBasis ? stats.genreCount : '—'}</b><span>genres</span></div>
-            </div>
-            <div className={`st-row st-row-mini${miniScale < 0.6 ? ' st-row-dense' : ''}`}>
-              {books.map((b, i) => (
-                <i key={b.id} style={{ width: Math.max(1.5, miniWidths[i] * miniScale), height: 44 + ((i * 7) % 5) * 6, background: colourOf(b.genre) }} />
-              ))}
-            </div>
-            <dl>
-              {stats.topGenre && <div><dt>Top genre</dt><dd>{stats.topGenre.name}</dd></div>}
-              {stats.topAuthor && <div><dt>Top author</dt><dd>{stats.topAuthor.name}</dd></div>}
-              {stats.favourite && <div><dt>Favourite</dt><dd>{stats.favourite.title}</dd></div>}
-              {stats.longest && <div><dt>Longest</dt><dd>{stats.longest.title}</dd></div>}
-            </dl>
-            <div className="st-poster-tag">{HASHTAG}</div>
-          </div>
+          <ShareCard ref={posterRef} books={books} stats={stats} personality={personality} label={label} colour={cardColour} />
         </div>
         <div className="st-swatches" role="group" aria-label="Card colour">
           {cardColours.map((c) => (

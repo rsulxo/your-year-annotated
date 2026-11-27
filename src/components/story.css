@@ -24,8 +24,8 @@
 .st-center { text-align: center; display: flex; flex-direction: column; align-items: center; }
 
 .st h2 { font-size: 30px; line-height: 1.1; margin: 6px 0 0; }
-.st-mono { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; margin: 0; font-style: normal; }
-.st-giant { font-size: 96px; line-height: 1; font-weight: 600; margin: 4px 0; letter-spacing: -0.02em; }
+.st-mono { font-family: var(--text); font-weight: 600; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; margin: 0; font-style: normal; }
+.st-giant { font-family: var(--heading); font-size: 96px; line-height: 1; font-weight: 700; margin: 4px 0; letter-spacing: -0.04em; }
 .st-giant-text { font-size: 64px; }
 .st-tabular { font-variant-numeric: tabular-nums; font-size: 76px; }
 .st-lede { font-size: 20px; margin: 8px 0 0; max-width: 22ch; }
@@ -57,12 +57,12 @@
 .st-shelf-compact { gap: 10px; max-height: 372px; overflow-y: auto; padding-top: 10px; cursor: default; }
 .st-row { display: flex; align-items: flex-end; gap: 3px; padding: 0 6px; border-bottom: 6px solid var(--ink); border-radius: 0 0 3px 3px; }
 .st-spine { flex: none; padding: 0; border: 2px solid var(--ink); border-bottom: 0; border-radius: 4px 4px 0 0; overflow: hidden; display: flex; align-items: center; justify-content: center; transform-origin: bottom; animation: st-drop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both; transition: transform 0.15s; }
-.st-spine span { writing-mode: vertical-rl; font-family: var(--mono); font-size: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: 90%; }
+.st-spine span { writing-mode: vertical-rl; font-family: var(--text); font-size: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: 90%; }
 .st-spine-on { transform: translateY(-8px) rotate(-3deg); }
 @keyframes st-drop { from { opacity: 0; transform: translateY(-40px) rotate(8deg); } }
 
 .st-detail { margin-top: 16px; padding: 12px 16px; border: 2px solid var(--ink); border-radius: 16px; background: var(--paper); display: grid; gap: 2px; font-size: 15px; min-height: 76px; align-content: center; cursor: default; }
-.st-detail .st-mono { font-size: 11px; letter-spacing: 0.04em; text-transform: none; }
+.st-detail .st-mono { font-size: 12.5px; font-weight: 400; letter-spacing: 0; text-transform: none; }
 .st-stars { color: var(--stamp); letter-spacing: 1px; }
 .st-stars i { font-style: normal; opacity: 0.25; }
 
@@ -76,9 +76,9 @@
 /* months */
 .st-bars { display: grid; gap: 4px; align-items: end; margin-top: 22px; height: 190px; }
 .st-bar { background: none; border: 0; padding: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; }
-.st-bar b { font-family: var(--mono); font-size: 12px; }
+.st-bar b { font-family: var(--text); font-size: 12px; }
 .st-bar i { width: 100%; border: 2px solid var(--ink); border-radius: 6px 6px 2px 2px; background: var(--paper); transform-origin: bottom; animation: st-grow 0.6s cubic-bezier(0.2, 1.3, 0.4, 1) both; }
-.st-bar span { font-family: var(--mono); font-size: 11px; }
+.st-bar span { font-family: var(--text); font-size: 11px; }
 .st-bar-top i { background: var(--pink); }
 .st-bar-on i { background: var(--ink); }
 @keyframes st-grow { from { transform: scaleY(0); } }
@@ -92,13 +92,14 @@
 
 /* personality flip card */
 .st-flip { position: relative; width: 250px; height: 300px; margin-top: 18px; padding: 0; border: 0; background: none; perspective: 900px; }
-.st-face { position: absolute; inset: 0; border: 3px solid var(--ink); border-radius: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 18px; backface-visibility: hidden; transition: transform 0.7s cubic-bezier(0.3, 1.3, 0.5, 1); box-shadow: 0 8px 0 var(--ink); }
+.st-face { position: absolute; inset: 0; text-align: center; border: 3px solid var(--ink); border-radius: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 18px; backface-visibility: hidden; transition: transform 0.7s cubic-bezier(0.3, 1.3, 0.5, 1); box-shadow: 0 8px 0 var(--ink); }
 .st-face i { font-style: normal; }
 .st-front { background: var(--lavender); animation: st-wiggle 1.6s ease-in-out infinite; }
 .st-front b { font-size: 120px; line-height: 1; font-weight: 600; }
 .st-back { background: var(--pink); transform: rotateY(180deg); }
-.st-back b { font-size: 32px; line-height: 1.05; font-weight: 600; }
-.st-back em { font-family: var(--mono); font-size: 13px; line-height: 1.35; margin-top: 6px; }
+.st-type-name { font-family: var(--heading); font-size: 32px; line-height: 1.02; font-weight: 700; letter-spacing: -0.02em; }
+.st-type-name.st-name-long { font-size: 26px; }
+.st-back em { font-size: 13.5px; line-height: 1.35; margin-top: 4px; }
 .st-flipped .st-front { transform: rotateY(-180deg); animation: none; }
 .st-flipped .st-back { transform: rotateY(0); }
 @keyframes st-wiggle { 0%, 100% { rotate: -2deg; } 50% { rotate: 2deg; } }
@@ -110,19 +111,20 @@
 
 /* share card: 360x640 (exported at 1080x1920), shown at 0.68 */
 .st-poster-wrap { width: 245px; height: 435px; margin-top: 12px; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(61, 58, 75, 0.2); cursor: default; }
-.st-poster { position: relative; width: 360px; height: 640px; transform: scale(0.68); transform-origin: top left; background-color: var(--lavender); background-image: radial-gradient(rgba(255, 255, 255, 0.55) 1.5px, transparent 2px); background-size: 18px 18px; padding: 30px 28px 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--ink); font-family: var(--heading); }
-.st-poster-name { font-size: 40px; line-height: 1; font-weight: 600; margin: 8px 0 8px; }
+.st-poster { position: relative; width: 360px; height: 640px; transform: scale(0.68); transform-origin: top left; background-color: var(--lavender); background-image: radial-gradient(rgba(255, 255, 255, 0.55) 1.5px, transparent 2px); background-size: 18px 18px; padding: 30px 28px 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--ink); }
+.st-poster-name { font-family: var(--heading); font-size: 40px; line-height: 1; font-weight: 700; letter-spacing: -0.02em; margin: 8px 0 8px; }
+.st-poster-name.st-name-long { font-size: 32px; }
 .st-poster-frame { position: absolute; inset: 10px; border: 2px solid var(--ink); border-radius: 22px; pointer-events: none; }
 .st-poster-emblem { width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--ink); background: var(--paper); display: grid; place-items: center; font-size: 38px; line-height: 1; margin-bottom: 10px; box-shadow: 0 4px 0 var(--ink); }
 .st-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; margin-top: 16px; }
 .st-tiles div { border: 2px solid var(--ink); border-radius: 16px; padding: 10px 6px 8px; display: grid; }
 .st-tiles b { font-size: 32px; line-height: 1; font-weight: 600; }
-.st-tiles span { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; }
+.st-tiles span { font-family: var(--text); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; }
 .st-row-mini { margin-top: 16px; gap: 2px; border-bottom-width: 4px; justify-content: center; align-self: stretch; padding: 0; }
 .st-row-mini i { flex: none; border: 1.5px solid var(--ink); border-bottom: 0; border-radius: 2px 2px 0 0; }
 .st-row-dense { gap: 1px; }
 .st-row-dense i { border-width: 0.5px; }
-.st-poster dl { margin: 14px 0 0; width: 100%; display: grid; gap: 5px; font-family: var(--mono); font-size: 12px; text-align: left; }
+.st-poster dl { margin: 14px 0 0; width: 100%; display: grid; gap: 5px; font-family: var(--text); font-size: 12px; text-align: left; }
 .st-poster dl div { display: flex; justify-content: space-between; gap: 10px; }
 .st-poster dt { text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.75; flex: none; }
 .st-poster dd { margin: 0; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -149,7 +151,7 @@
 /* evidence */
 .st-clues { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
 .st-clue { padding: 12px 16px; border: 2px dashed var(--ink); border-radius: 16px; display: grid; gap: 2px; font-size: 15px; opacity: 0.55; }
-.st-clue b { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+.st-clue b { font-family: var(--text); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
 .st-clue-open { border-style: solid; background: var(--paper); opacity: 1; animation: st-pop 0.45s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
 .st-btn-wide { width: 100%; margin-top: 18px; font-size: 17px; }
 .st-hint-left { margin-top: 22px; font-size: 18px; font-weight: 600; }
@@ -157,3 +159,44 @@
 /* type emblem */
 .st-emblem { font-size: 52px; line-height: 1; }
 .st-verdict span:not(.st-stars) { font-size: 14px; }
+
+/* display face for numbers, names and badges */
+.st-bubble b, .st-verdict b, .st-front b, .st-tiles b, .st-badge, .st-chip, .st-poster-tag, .st-hint, .st-bar b, .st-clue b { font-family: var(--heading); font-weight: 700; }
+.st-tiles b { letter-spacing: -0.02em; }
+.st-tiles b.st-tight { font-size: 25px; line-height: 32px; }
+.st-badge { white-space: nowrap; max-width: 100%; }
+.st-bar span { font-weight: 600; }
+
+/* development gallery (/#types) */
+.gal { display: flex; flex-wrap: wrap; gap: 28px; padding: 24px; }
+.gal-item { display: grid; gap: 16px; justify-items: center; }
+.gal-item::before { content: attr(data-name); font: 600 12px var(--heading); }
+.gal .st-flip { margin: 0; }
+.gal-poster { width: 360px; height: 640px; overflow: hidden; }
+
+/* Short phones (about 700px tall and under): tighten so each card still fits one screen. */
+@media (max-height: 720px) {
+  .st { padding-top: 10px; padding-bottom: 10px; }
+  .st-slide { padding: 10px 0; }
+  .st h2 { font-size: 25px; }
+  .st-giant { font-size: 80px; }
+  .st-bubbles { zoom: 0.8; margin-top: 12px; }
+  .st-detail { margin-top: 12px; min-height: 64px; padding: 10px 14px; font-size: 14px; }
+  .st-flip { width: 230px; height: 236px; margin-top: 12px; }
+  .st-face { padding: 12px 14px; gap: 5px; box-shadow: 0 6px 0 var(--ink); }
+  .st-emblem { font-size: 36px; }
+  .st-type-name { font-size: 27px; }
+  .st-type-name.st-name-long { font-size: 23px; }
+  .st-back em { font-size: 12.5px; margin-top: 2px; }
+  .st-meaning { margin-top: 16px; padding: 10px 14px; font-size: 13px; line-height: 1.38; }
+  .st-meaning p + p { margin-top: 6px; padding-top: 6px; }
+  .st-poster-wrap { width: 205px; height: 365px; margin-top: 8px; }
+  .st-poster { transform: scale(0.57); }
+  .st-swatches { margin-top: 8px; }
+  .st-actions { margin-top: 8px; }
+  .st-links { margin-top: 2px; }
+  .st-nav button { width: 44px; height: 44px; }
+}
+
+/* gallery shows the share card at full size, whatever the screen height */
+.gal .st-poster { transform: none; }

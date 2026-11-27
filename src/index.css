@@ -1,7 +1,8 @@
-@import '@fontsource/fredoka/500.css';
-@import '@fontsource/fredoka/600.css';
-@import '@fontsource/courier-prime/400.css';
-@import '@fontsource/courier-prime/700.css';
+@import '@fontsource/bricolage-grotesque/600.css';
+@import '@fontsource/bricolage-grotesque/700.css';
+@import '@fontsource/literata/400.css';
+@import '@fontsource/literata/400-italic.css';
+@import '@fontsource/literata/600.css';
 
 :root {
   --cream: #fff8f0;
@@ -13,8 +14,9 @@
   --ink-soft: #6b677b;
   --paper: #fffdf8;
   --stamp: #c83f68;
-  --heading: 'Fredoka', 'Trebuchet MS', sans-serif;
-  --mono: 'Courier Prime', 'Courier New', monospace;
+  /* Display face for headings, numbers and buttons; book face for everything read as text. */
+  --heading: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+  --text: 'Literata', Georgia, 'Times New Roman', serif;
 }
 
 * { box-sizing: border-box; }
@@ -23,16 +25,17 @@ body {
   margin: 0;
   background: var(--cream);
   color: var(--ink);
-  font-family: var(--heading);
-  font-weight: 500;
+  font-family: var(--text);
+  font-weight: 400;
   font-size: 16px;
   line-height: 1.45;
   -webkit-text-size-adjust: 100%;
 }
 
 button, input { font: inherit; color: inherit; }
-button { cursor: pointer; }
-h1, h2, h3 { font-weight: 600; margin: 0; }
+button { cursor: pointer; font-family: var(--heading); font-weight: 600; }
+h1, h2, h3, summary { font-family: var(--heading); font-weight: 700; margin: 0; letter-spacing: -0.02em; }
+b, strong { font-weight: 600; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 .page {
@@ -73,17 +76,17 @@ h1, h2, h3 { font-weight: 600; margin: 0; }
 .drop:focus-within { outline: 3px solid var(--ink); outline-offset: 3px; }
 .drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .drop-icon { font-size: 40px; line-height: 1; }
-.drop-title { font-size: 22px; font-weight: 600; }
+.drop-title { font-family: var(--heading); font-size: 22px; font-weight: 700; }
 .drop-sub { font-size: 14px; }
 
 .error { margin: 0; color: #a3214a; font-weight: 600; text-align: center; }
 .lock { margin: 0; text-align: center; padding: 10px 14px; border-radius: 999px; background: var(--mint); font-size: 15px; }
 
 .howto { background: var(--paper); border: 2px solid var(--ink); border-radius: 16px; padding: 12px 16px; }
-.howto summary { cursor: pointer; font-weight: 600; min-height: 24px; }
+.howto summary { cursor: pointer; font-weight: 600; letter-spacing: 0; min-height: 24px; }
 .howto ol { margin: 10px 0 2px; padding-left: 22px; display: grid; gap: 6px; font-size: 15px; }
 
-.link { background: none; border: 0; padding: 12px; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; align-self: center; }
+.link { font-family: var(--text); font-weight: 400; background: none; border: 0; padding: 12px; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; align-self: center; }
 .small { margin: 0; font-size: 13px; color: var(--ink-soft); text-align: center; }
 
 /* ---------- Loading ---------- */
