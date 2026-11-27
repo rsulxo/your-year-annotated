@@ -32,16 +32,22 @@ export function freezeLines(root: HTMLElement): () => void {
   })
   // Measure everything before changing anything.
   const starts: HTMLElement[] = []
-  for (const words of blocks.values()) {
+  for (const [block, words] of blocks) {
     let top = words[0].offsetTop
     for (const word of words.slice(1)) {
-      if (word.offsetTop - top > 5) starts.push(word)
+      if (word.offsetTop - top > 5) {
+        // When the new line begins with a highlight, break before the whole highlight. A break placed
+        // inside it would leave the highlight's opening edge behind as a sliver on the line above.
+        let start = word
+        while (start.parentElement && start.parentElement !== block && !start.previousSibling) start = start.parentElement
+        starts.push(start)
+      }
       top = word.offsetTop
     }
   }
-  const added = starts.map((word) => {
+  const added = starts.map((start) => {
     const br = document.createElement('br')
-    word.before(br)
+    start.before(br)
     return br
   })
   for (const block of blocks.keys()) block.style.whiteSpace = 'nowrap'
