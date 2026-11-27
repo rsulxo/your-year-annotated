@@ -1,4 +1,5 @@
 import { Fragment, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type Ref } from 'react'
+import { countEvent } from '../lib/analytics'
 import { HASHTAG, SITE_NAME } from '../lib/brand'
 import { passageFor, tabsFor, type GenreTab, type Mark, type Passage } from '../lib/passage'
 import type { Personality } from '../lib/personality'
@@ -94,10 +95,15 @@ export function Annotated({ books, stats, personality, year, onRestart }: Props)
       setSaving(false)
     }
   }
-  const onDownload = () => makeImage(download)
+  const onDownload = () =>
+    makeImage((blob, fileName) => {
+      download(blob, fileName)
+      countEvent('image-downloaded')
+    })
   // Phones open their share sheet. Where there is none, the image is copied ready to paste, or saved.
   const onShare = () =>
     makeImage(async (blob, fileName) => {
+      countEvent('image-shared')
       if (shareable) return shareImage(blob, fileName, caption)
       try {
         await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])

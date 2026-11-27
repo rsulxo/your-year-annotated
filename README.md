@@ -15,6 +15,10 @@ Everything runs in the browser and there is no backend. The file is never upload
 
 Pushing to `main` on GitHub builds and publishes the site with `.github/workflows/deploy.yml`. One-off setup: in the repository, open Settings → Pages and set Source to "GitHub Actions". The build uses relative paths, so it works at a project address such as `https://<user>.github.io/<repo>/`.
 
+## Visit counting
+
+Optional, with [GoatCounter](https://www.goatcounter.com) (free for non-commercial sites, no cookies). Create a site there, then put its code in `GOATCOUNTER_CODE` in `src/lib/brand.ts`. The dashboard then shows visits plus four events: `page-made`, `sample-viewed`, `image-shared` and `image-downloaded`. Nothing from a reading list is sent. It is off in development and while the code is empty.
+
 ## Layout
 
 - `src/App.tsx` – start page (upload and the how-to) and the loading screen
@@ -25,6 +29,7 @@ Pushing to `main` on GitHub builds and publishes the site with `.github/workflow
 - `src/lib/personality.ts` – which reader type someone gets, and what each one says
 - `src/lib/passage.ts` – the words on the page, the highlights and their notes
 - `src/lib/typeStyle.ts` – each reader type's colour
+- `src/lib/analytics.ts` – anonymous visit and event counting
 - `src/lib/share.ts` – image export and sharing
 - `src/lib/brand.ts` – name, hashtag, year covered and creator credit
 - `src/dev/` – `/#types` in development shows the shareable image for every reader type, to check they fit

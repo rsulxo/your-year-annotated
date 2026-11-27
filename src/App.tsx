@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState, type ChangeEvent, type DragEvent } from 'react'
 import { Footer } from './components/Footer'
 import { Annotated } from './components/Annotated'
-import { SITE_NAME, WRAPPED_YEAR } from './lib/brand'
+import { countEvent } from './lib/analytics'
+import { GOATCOUNTER_CODE, SITE_NAME, WRAPPED_YEAR } from './lib/brand'
 import { loadCache, lookupBooks } from './lib/openLibrary'
 import { ExportError, parseExport } from './lib/parse'
 import { personalityFor } from './lib/personality'
@@ -71,6 +72,7 @@ export default function App() {
       return
     }
     setError('')
+    countEvent(next.source === 'sample' ? 'sample-viewed' : 'page-made')
     setProgress({ done: 0, total: 0 })
     setLibrary(next)
   }
@@ -137,7 +139,7 @@ export default function App() {
         <button className="link" onClick={() => open(sampleLibrary)}>No file yet? See a sample page</button>
 
         <p className="small">
-          Only books you finished in {YEAR} are counted. Your file is read on this device and never uploaded; to work out genres, book titles, authors and ISBNs are looked up on Open Library.
+          Only books you finished in {YEAR} are counted. Your file is read on this device and never uploaded; to work out genres, book titles, authors and ISBNs are looked up on Open Library.{GOATCOUNTER_CODE && ' Visits are counted anonymously, with no cookies.'}
         </p>
         <Footer />
       </main>
