@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type ChangeEvent, type DragEvent } from 'react'
-import { Result } from './components/Result'
+import { Reading } from './components/Reading'
 import { SITE_NAME, WRAPPED_YEAR } from './lib/brand'
 import { loadCache, lookupBooks } from './lib/openLibrary'
 import { ExportError, parseExport } from './lib/parse'
@@ -10,12 +10,39 @@ import type { Library, Lookup } from './lib/types'
 
 const YEAR = WRAPPED_YEAR
 
+type Source = 'goodreads' | 'storygraph'
+
+/** Plain steps for someone who has never exported their reading list before. */
+const STEPS: Record<Source, { intro: string; steps: string[]; tip: string }> = {
+  goodreads: {
+    intro: 'Goodreads keeps a list of everything you have read. It will hand you a copy as a small file, and that file is all we need.',
+    steps: [
+      'Open goodreads.com in a web browser and sign in. This has to be the website; the Goodreads app has no export button.',
+      'Choose My Books at the top. In the left-hand column, under Tools, choose Import and export.',
+      'Press Export Library and wait a minute. A link named "Your export from…" appears; press it to download the file.',
+      'Come back here, tap the yellow box above and pick that file. It is called goodreads_library_export.csv and is usually in your Downloads folder.',
+    ],
+    tip: 'On a phone? It works in your phone’s browser too. If you cannot see My Books, ask the browser for the desktop site.',
+  },
+  storygraph: {
+    intro: 'StoryGraph will give you a copy of your reading list as a small file, and that file is all we need.',
+    steps: [
+      'Open app.thestorygraph.com (or the app) and sign in.',
+      'Open the menu and choose Manage Account. Scroll down to Manage Your Data and choose Export StoryGraph Library.',
+      'Press Generate export. After a moment a download link appears on the same page, and StoryGraph emails it to you as well. Download the file.',
+      'Come back here, tap the yellow box above and pick that file. It ends in .csv and is usually in your Downloads folder.',
+    ],
+    tip: 'A large library can take a few minutes to export. You can leave the page and use the emailed link later.',
+  },
+}
+
 export default function App() {
   const [library, setLibrary] = useState<Library | null>(null)
   const [lookups, setLookups] = useState<Record<string, Lookup>>(loadCache)
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null)
   const [error, setError] = useState('')
   const [dragging, setDragging] = useState(false)
+  const [source, setSource] = useState<Source>('goodreads')
 
   const stats = useMemo(() => (library ? computeStats(library, YEAR, lookups) : null), [library, lookups])
   const books = useMemo(() => (library ? shelfBooks(library, YEAR, lookups) : []), [library, lookups])
@@ -53,7 +80,7 @@ export default function App() {
     try {
       open(parseExport(await file.text()))
     } catch (err) {
-      setError(err instanceof ExportError ? err.message : 'That file could not be read.')
+      setError(err instanceof ExportError ? err.message : 'That file could not be read. Check it is the .csv file from Goodreads or StoryGraph.')
     }
   }
 
@@ -64,12 +91,14 @@ export default function App() {
   }
 
   if (!library || !stats || !personality) {
+    const guide = STEPS[source]
     return (
       <main className="page">
         <header className="hero">
-          <p className="hero-tag">Your {YEAR} in books</p>
+          <div className="hero-cards" aria-hidden="true"><i /><i /><i /></div>
+          <p className="hero-tag">A reading for your {YEAR} in books</p>
           <h1>{SITE_NAME}</h1>
-          <p className="lede">Find out what kind of reader you were this year, and get <em>the book cover to prove it</em>.</p>
+          <p className="lede">Hand over your reading list and we’ll deal you three cards: what you read, who you are as a reader, and what comes next.</p>
         </header>
 
         <label
@@ -82,34 +111,31 @@ export default function App() {
           onDrop={onDrop}
         >
           <input type="file" accept=".csv,text/csv" onChange={(e: ChangeEvent<HTMLInputElement>) => readFile(e.target.files?.[0])} />
-          <span className="drop-title">Drop your export here</span>
-          <span className="drop-sub">or tap to choose a Goodreads or StoryGraph .csv</span>
+          <span className="drop-title">Choose your reading list</span>
+          <span className="drop-sub">Tap here and pick your Goodreads or StoryGraph file</span>
         </label>
         {error && <p className="error" role="alert">{error}</p>}
 
         <p className="lock">Your data never leaves your browser 🔒</p>
 
-        <details className="howto">
-          <summary>How to export from Goodreads</summary>
+        <section className="howto" aria-labelledby="howto-title">
+          <h2 id="howto-title">Never done this before?</h2>
+          <p>It takes about two minutes. First, tell us where you keep track of your books.</p>
+          <div className="tabs" role="tablist" aria-label="Where you track your books">
+            <button role="tab" aria-selected={source === 'goodreads'} onClick={() => setSource('goodreads')}>Goodreads</button>
+            <button role="tab" aria-selected={source === 'storygraph'} onClick={() => setSource('storygraph')}>StoryGraph</button>
+          </div>
+          <p>{guide.intro}</p>
           <ol>
-            <li>On goodreads.com (the website, not the app) open <b>My Books</b>.</li>
-            <li>Under <b>Tools</b> choose <b>Import and export</b>, then <b>Export Library</b>.</li>
-            <li>Download the file when the link appears and drop it above.</li>
+            {guide.steps.map((step) => <li key={step}><span>{step}</span></li>)}
           </ol>
-        </details>
-        <details className="howto">
-          <summary>How to export from StoryGraph</summary>
-          <ol>
-            <li>Open <b>Manage Account</b> from your profile menu.</li>
-            <li>Scroll to <b>Manage Your Data</b> and choose <b>Export StoryGraph Library</b>.</li>
-            <li>Press <b>Generate export</b>, download the file and drop it above.</li>
-          </ol>
-        </details>
+          <p className="tip">{guide.tip}</p>
+        </section>
 
-        <button className="link" onClick={() => open(sampleLibrary)}>No file yet? Try a sample</button>
+        <button className="link" onClick={() => open(sampleLibrary)}>No file yet? See a sample reading</button>
 
         <p className="small">
-          Only books you finished in {YEAR} are counted. Your file is read on this device and never uploaded; to work out genres and find a cover, book titles, authors and ISBNs are looked up on Open Library.
+          Only books you finished in {YEAR} are counted. Your file is read on this device and never uploaded; to work out genres, book titles, authors and ISBNs are looked up on Open Library.
         </p>
       </main>
     )
@@ -119,16 +145,17 @@ export default function App() {
     const share = progress.total ? progress.done / progress.total : 0
     return (
       <main className="page loading" aria-live="polite">
-        <h1>Reading your year…</h1>
+        <div className="shuffle" aria-hidden="true"><i /><i /><i /></div>
+        <h1>Shuffling the deck…</h1>
         <div className="loading-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(share * 100)}>
           <i style={{ width: `${share * 100}%` }} />
         </div>
-        <p className="small">{progress.total ? `Finding genres: ${progress.done} of ${progress.total}` : 'Just a moment'}</p>
+        <p className="small">{progress.total ? `Consulting the shelves: ${progress.done} of ${progress.total} books` : 'Just a moment'}</p>
       </main>
     )
   }
 
   const note = undated > 0 ? `${undated === 1 ? '1 read book has' : `${undated} read books have`} no finish date and ${undated === 1 ? "isn't" : "aren't"} counted.` : undefined
 
-  return <Result books={books} stats={stats} personality={personality} year={YEAR} onRestart={() => setLibrary(null)} note={note} />
+  return <Reading books={books} stats={stats} personality={personality} year={YEAR} onRestart={() => setLibrary(null)} note={note} />
 }

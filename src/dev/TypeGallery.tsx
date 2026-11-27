@@ -1,37 +1,37 @@
-import { Cover } from '../components/Cover'
-import '../components/result.css'
+import '../components/reading.css'
+import { FortuneCard, TypeCard, YearCard } from '../components/TarotCard'
 import { WRAPPED_YEAR } from '../lib/brand'
+import { fortunesFor } from '../lib/reading'
 import { sampleLibrary } from '../lib/sample'
-import { computeStats } from '../lib/stats'
-import { styleOf } from '../lib/typeStyle'
-import { everyPairing, everyType } from './allTypes'
+import { computeStats, shelfBooks } from '../lib/stats'
+import { everyType } from './allTypes'
 
 /**
- * Development-only page (open /#types) that lays out the book cover for every
- * reader type, so their fit can be checked at a glance.
+ * Development-only page (open /#types) that lays out every card that can be dealt,
+ * so their fit can be checked at a glance.
  */
 export default function TypeGallery() {
-  // Stress the cover with the largest numbers and longest names it should ever see.
-  const stats = {
-    ...computeStats(sampleLibrary, WRAPPED_YEAR, {}),
-    bookCount: 2345,
-    pages: 1234567,
-    authorCount: 1890,
-    genreCount: 24,
-    topGenre: { name: 'Religion & Spirituality', count: 9 },
-    favourite: { title: 'The Hundred-Year-Old Man Who Climbed Out of the Window and Disappeared', rating: 5 },
-    longest: { title: 'Miss Peregrine’s Home for Peculiar Children: The Graphic Novel', pages: 1200 },
-  }
-  const all = [...everyType(), ...everyPairing()]
+  const base = computeStats(sampleLibrary, WRAPPED_YEAR, {})
+  const books = shelfBooks(sampleLibrary, WRAPPED_YEAR, {})
+  const types = everyType()
+  // The year card at its extremes.
+  const years = [
+    { ...base, bookCount: 1, pages: 96, authorCount: 1, genreCount: 1 },
+    { ...base, bookCount: 77, pages: 28431, authorCount: 61 },
+    { ...base, bookCount: 2345, pages: 1234567, authorCount: 1890, genreCount: 24 },
+  ]
+  const fortunes = fortunesFor(base, types[0], books, WRAPPED_YEAR)
 
   return (
     <div className="gal">
-      {all.map((p, i) => (
-        <section key={i} className="gal-item" data-name={`${p.main.name}${p.habit ? ` + ${p.habit.name}` : ''}`}>
-          <div className="gal-cover">
-            <Cover stats={stats} personality={p} year={WRAPPED_YEAR} name={i % 2 ? 'Bartholomew Featherstonehaugh' : ''} colour={styleOf(p.main.name).colour} />
-          </div>
-        </section>
+      {types.map((p) => (
+        <section key={p.main.name} className="gal-item" data-name={p.main.name}><TypeCard personality={p} /></section>
+      ))}
+      {years.map((s) => (
+        <section key={s.bookCount} className="gal-item" data-name={`Year card: ${s.bookCount}`}><YearCard stats={s} /></section>
+      ))}
+      {fortunes.map((f) => (
+        <section key={f.title} className="gal-item" data-name={`Fortune: ${f.title}`}><FortuneCard fortune={f} year={WRAPPED_YEAR} /></section>
       ))}
     </div>
   )
