@@ -1,4 +1,4 @@
-# Book Wrapped
+# Readceipt
 
 A "wrapped" for readers, printed as a library receipt. Upload a Goodreads (or StoryGraph) CSV export and get a shareable 1080×1920 image with books read, pages, authors, genres, top genre and author, longest and shortest read, and a reader personality.
 

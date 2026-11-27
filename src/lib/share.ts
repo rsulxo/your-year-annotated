@@ -1,24 +1,14 @@
 import { toBlob } from 'html-to-image'
 
-export const STORY_WIDTH = 360
+/** Width of the on-screen image in CSS pixels; exported at 3x for 1080px. */
+export const SHOT_WIDTH = 360
 export const STORY_HEIGHT = 640
-const FILE_NAME = 'book-wrapped.png'
-
-export type Network = 'instagram' | 'x' | 'whatsapp' | 'tiktok' | 'facebook'
-
-export const NETWORKS: { id: Network; label: string }[] = [
-  { id: 'instagram', label: 'Instagram' },
-  { id: 'tiktok', label: 'TikTok' },
-  { id: 'whatsapp', label: 'WhatsApp' },
-  { id: 'x', label: 'X' },
-  { id: 'facebook', label: 'Facebook' },
-]
 
 let warmedUp = false
 
-/** Render the story node as a 1080x1920 PNG. */
+/** Render a node as a PNG at 3x: 1080 wide, and 1920 tall for the story layout. */
 export async function renderPng(node: HTMLElement): Promise<Blob> {
-  const options = { pixelRatio: 3, width: STORY_WIDTH, height: STORY_HEIGHT }
+  const options = { pixelRatio: 3, width: node.offsetWidth, height: node.offsetHeight }
   if (!warmedUp) {
     // Safari drops web fonts on the first render; a throwaway pass fixes it.
     await toBlob(node, options)
@@ -29,59 +19,30 @@ export async function renderPng(node: HTMLElement): Promise<Blob> {
   return blob
 }
 
-export function download(blob: Blob) {
+export function download(blob: Blob, fileName: string) {
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url
-  a.download = FILE_NAME
+  a.download = fileName
   a.click()
   setTimeout(() => URL.revokeObjectURL(url), 10_000)
 }
 
-async function copyImage(blob: Blob): Promise<boolean> {
+const asFile = (blob: Blob, fileName: string) => new File([blob], fileName, { type: 'image/png' })
+
+/** True on phones and other browsers that can hand an image to the native share sheet. */
+export function canShareImages(): boolean {
   try {
-    await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
-    return true
+    return !!navigator.canShare?.({ files: [asFile(new Blob(), 'x.png')] })
   } catch {
     return false
   }
 }
 
-function composeUrl(network: Network, caption: string): string {
-  const text = encodeURIComponent(caption)
-  switch (network) {
-    case 'x':
-      return `https://twitter.com/intent/tweet?text=${text}`
-    case 'whatsapp':
-      return `https://wa.me/?text=${text}`
-    case 'facebook':
-      return `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.origin)}`
-    case 'instagram':
-      return 'https://www.instagram.com/'
-    case 'tiktok':
-      return 'https://www.tiktok.com/upload'
+export async function shareImage(blob: Blob, fileName: string, text: string): Promise<void> {
+  try {
+    await navigator.share({ files: [asFile(blob, fileName)], text })
+  } catch (err) {
+    if ((err as Error).name !== 'AbortError') throw err
   }
-}
-
-export type ShareResult = 'shared' | 'cancelled' | 'saved-and-copied' | 'saved'
-
-/**
- * Phones: open the native share sheet with the image attached.
- * Desktop: save and copy the image, then open the network so the user can paste it.
- */
-export async function shareTo(network: Network, blob: Blob, caption: string): Promise<ShareResult> {
-  const file = new File([blob], FILE_NAME, { type: 'image/png' })
-  if (navigator.canShare?.({ files: [file] })) {
-    try {
-      await navigator.share({ files: [file], text: caption })
-      return 'shared'
-    } catch (err) {
-      if ((err as Error).name === 'AbortError') return 'cancelled'
-      // Any other failure falls through to the desktop path.
-    }
-  }
-  download(blob)
-  const copied = await copyImage(blob)
-  window.open(composeUrl(network, caption), '_blank', 'noopener')
-  return copied ? 'saved-and-copied' : 'saved'
 }

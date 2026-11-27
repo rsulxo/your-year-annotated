@@ -6,8 +6,12 @@ export interface Book {
   author: string
   isbn?: string
   pages?: number
-  /** Year the book was read; null when the export has no read date. */
+  /** The reader's own rating out of 5; undefined when unrated. */
+  rating?: number
+  /** Year the book was finished; null when the export has no read date. */
   year: number | null
+  month?: number
+  day?: number
   /** Set only for sample data; real files get genres from Open Library. */
   presetGenre?: string
 }
@@ -31,9 +35,14 @@ export interface Ranked {
   count: number
 }
 
-export interface PagedBook {
+export interface Item {
   title: string
-  pages: number
+  pages?: number
+}
+
+export interface RatedBook {
+  title: string
+  rating: number
 }
 
 export interface Stats {
@@ -41,13 +50,29 @@ export interface Stats {
   authorCount: number
   pages: number
   booksWithoutPages: number
+  avgPages: number
+  /** Books of 500 pages or more. */
+  chunkyCount: number
+  /** Every book in the period, in the order it was finished. */
+  items: Item[]
+  longest: Item | null
+
   genreCount: number
   /** How many books the genre figures are based on. */
   genreBasis: number
   genreCounts: Record<string, number>
   topGenre: Ranked | null
   topAuthor: Ranked | null
-  longest: PagedBook | null
-  shortest: PagedBook | null
-  avgPages: number
+
+  ratedCount: number
+  avgRating: number
+  favourite: RatedBook | null
+  /** Lowest-rated book (2 stars or fewer) that was still finished. */
+  finishedAnyway: RatedBook | null
+
+  /** Books finished in each month of the period; empty for "all time". */
+  monthCounts: number[]
+  busiestMonth: Ranked | null
+  /** Longest gap in days between two finished books. */
+  droughtDays: number | null
 }

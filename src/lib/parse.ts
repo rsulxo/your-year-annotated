@@ -11,9 +11,16 @@ const cleanIsbn = (v: string | undefined) => clean(v).replace(/[^0-9Xx]/g, '')
 /** "The Hunger Games (The Hunger Games, #1)" -> "The Hunger Games" */
 const stripSeries = (title: string) => title.replace(/\s*\([^()]*#[^()]*\)\s*$/, '').trim() || title
 
-const yearOf = (v: string | undefined): number | null => {
-  const m = clean(v).match(/\b(1[89]\d{2}|20\d{2})\b/)
-  return m ? Number(m[1]) : null
+/** Reads "2026/03/01", "2026-03-01" or a bare year. */
+const dateOf = (v: string | undefined) => {
+  const m = clean(v).match(/\b(1[89]\d{2}|20\d{2})(?:[/-](\d{1,2}))?(?:[/-](\d{1,2}))?/)
+  if (!m) return { year: null }
+  return { year: Number(m[1]), month: m[2] ? Number(m[2]) : undefined, day: m[3] ? Number(m[3]) : undefined }
+}
+
+const ratingOf = (v: string | undefined): number | undefined => {
+  const n = parseFloat(clean(v))
+  return Number.isFinite(n) && n > 0 ? n : undefined
 }
 
 const positiveInt = (v: string | undefined): number | undefined => {
@@ -30,7 +37,8 @@ function fromGoodreads(rows: Row[]): Book[] {
       author: clean(r['Author']) || 'Unknown',
       isbn: cleanIsbn(r['ISBN13']) || cleanIsbn(r['ISBN']) || undefined,
       pages: positiveInt(r['Number of Pages']),
-      year: yearOf(r['Date Read']),
+      rating: ratingOf(r['My Rating']),
+      ...dateOf(r['Date Read']),
     }))
 }
 
@@ -46,7 +54,8 @@ function fromStoryGraph(rows: Row[]): Book[] {
         author: clean(r['Authors']).split(',')[0].trim() || 'Unknown',
         isbn: isbn.length === 10 || isbn.length === 13 ? isbn : undefined,
         pages: positiveInt(r['Number of Pages'] ?? r['Pages']),
-        year: yearOf(r['Last Date Read']) ?? yearOf(r['Dates Read']),
+        rating: ratingOf(r['Star Rating']),
+        ...dateOf(clean(r['Last Date Read']) || r['Dates Read']),
       }
     })
 }

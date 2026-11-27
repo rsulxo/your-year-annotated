@@ -17,7 +17,7 @@ describe('parseExport', () => {
   it('keeps only the read shelf and cleans fields', () => {
     expect(lib.source).toBe('goodreads')
     expect(lib.books).toHaveLength(4)
-    expect(lib.books[0]).toMatchObject({ title: 'The Hunger Games', isbn: '9780439023481', pages: 374, year: 2026 })
+    expect(lib.books[0]).toMatchObject({ title: 'The Hunger Games', isbn: '9780439023481', pages: 374, year: 2026, month: 3, day: 1, rating: 5 })
     expect(lib.books[1].isbn).toBeUndefined()
     expect(lib.books[3].year).toBeNull()
     expect(yearsIn(lib.books)).toEqual([2026, 2025])
@@ -25,7 +25,8 @@ describe('parseExport', () => {
   it('reads StoryGraph exports', () => {
     const sg = parseExport('Title,Authors,ISBN/UID,Read Status,Last Date Read\nDune,"Frank Herbert, Someone",9780441172719,read,2026/04/02\nX,Y,,to-read,\n')
     expect(sg).toMatchObject({ source: 'storygraph', hasPageColumn: false })
-    expect(sg.books).toEqual([{ id: 'sg-0', title: 'Dune', author: 'Frank Herbert', isbn: '9780441172719', pages: undefined, year: 2026 }])
+    expect(sg.books[0]).toMatchObject({ title: 'Dune', author: 'Frank Herbert', isbn: '9780441172719', year: 2026, month: 4, day: 2 })
+    expect(sg.books).toHaveLength(1)
   })
   it('rejects other files', () => {
     expect(() => parseExport('a,b\n1,2\n')).toThrow()
@@ -40,8 +41,14 @@ describe('computeStats', () => {
     expect(s).toMatchObject({ bookCount: 2, authorCount: 2, pages: 986, booksWithoutPages: 0, genreCount: 1, genreBasis: 2 })
     expect(s.topGenre).toEqual({ name: 'Science Fiction', count: 2 })
     expect(s.longest?.title).toBe('Dune')
-    expect(s.shortest?.title).toBe('The Hunger Games')
-    expect(personalityFor(s).name).toBe('The Futurist')
+    expect(s.items.map((i) => i.title)).toEqual(['The Hunger Games', 'Dune'])
+    expect(s.favourite).toEqual({ title: 'The Hunger Games', rating: 5 })
+    expect(s.avgRating).toBe(4.5)
+    expect(s.busiestMonth?.name).toBe('March')
+    expect(s.droughtDays).toBe(70)
+    const p = personalityFor(s)
+    expect(p.main.name).toBe('The Futurist')
+    expect(p.main.why).toContain('2 of your 2 books')
   })
   it('includes undated books in all time and notes missing pages', () => {
     const s = computeStats(lib, 'all', lookups)
@@ -49,7 +56,7 @@ describe('computeStats', () => {
     expect(s.topAuthor).toEqual({ name: 'Jane Austen', count: 2 })
   })
   it('handles no genre data', () => {
-    expect(personalityFor(computeStats(lib, 2026, {})).name).toBe('The Uncatalogued')
+    expect(personalityFor(computeStats(lib, 2026, {})).main.name).toBe('The Uncatalogued')
   })
 })
 
@@ -62,5 +69,21 @@ describe('classify', () => {
     expect(classify(['History', 'World history', 'Non-Fiction', 'Science', 'Graphic novels', 'Comics & graphic novels'])).toBe('History')
     expect(classify(['Graphic novels', 'Comics & graphic novels', 'Fiction'])).toBe('Graphic Novels')
     expect(classify([])).toBeNull()
+  })
+})
+
+describe('habit personalities', () => {
+  const row = (i: number, date: string, pages = 300, rating = 4) => `${i},Book ${i},Author ${i},"=""""","=""""",${rating},${pages},${date},2026/01/01,read,1`
+  const header = 'Book Id,Title,Author,ISBN,ISBN13,My Rating,Number of Pages,Date Read,Date Added,Exclusive Shelf,Read Count\n'
+  const habit = (rows: string[]) => personalityFor(computeStats(parseExport(header + rows.join('\n')), 2026, {}, new Date(2026, 11, 1))).main.name
+  it('spots a binge month', () => {
+    expect(habit([row(1, '2026/01/05'), row(2, '2026/07/01'), row(3, '2026/07/09'), row(4, '2026/07/20'), row(5, '2026/07/28')])).toBe('The Binger')
+  })
+  it('spots long books and tough ratings', () => {
+    expect(habit([row(1, '2026/01/05', 800), row(2, '2026/03/01', 700), row(3, '2026/05/09', 650), row(4, '2026/09/20')])).toBe('The Chunky Book Champion')
+    expect(habit([row(1, '2026/01/05', 300, 2), row(2, '2026/03/01', 300, 3), row(3, '2026/05/09', 300, 3)])).toBe('The Tough Crowd')
+  })
+  it('spots steady readers', () => {
+    expect(habit(Array.from({ length: 12 }, (_, m) => row(m, `2026/${m + 1}/10`, 300, 3.5)))).toBe('The Steady Turner')
   })
 })
