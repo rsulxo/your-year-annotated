@@ -65,11 +65,11 @@ const STEPS: Record<Source, { intro: string; steps: ReactNode[]; tip: string }> 
     intro: 'Goodreads keeps a list of everything you have read. It will hand you a copy as a small file, and that file is all we need.',
     steps: [
       'Open goodreads.com in a web browser and sign in. This has to be the website; the Goodreads app has no export button.',
-      <>Choose My Books at the top. In the left-hand column, under Tools, choose Import and export. If you are already signed in, this takes you straight there: <ExportButton /></>,
+      <>Choose My Books at the top. In the left-hand column, under Tools, choose Import and export. If you are already signed in, this takes you straight there: <ExportButton /><small className="go-note">(If it opens the Goodreads app instead, come back, press and hold the button, and choose “Open in new tab”.)</small></>,
       'Press Export Library and give it a minute. A dated link appears on the same page; press it to download the file.',
       'Come back here, tap the yellow box above and pick that file. It is called goodreads_library_export.csv and is usually in your Downloads folder.',
     ],
-    tip: 'On a phone? It works in your phone’s browser too. If the button still opens the Goodreads app, press and hold it and choose to open it in a new tab. If you cannot see My Books, ask the browser for the desktop site.',
+    tip: 'On a phone? It works in your phone’s browser too. If you cannot see My Books, ask the browser for the desktop site.',
   },
   storygraph: {
     intro: 'StoryGraph will give you a copy of your reading list as a small file, and that file is all we need.',

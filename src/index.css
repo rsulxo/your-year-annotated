@@ -106,6 +106,7 @@ b, strong { font-weight: 600; }
 .howto a { color: var(--red); font-weight: 600; text-underline-offset: 3px; }
 /* a link set as a button: full width and tall enough for a thumb */
 .howto a.go { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 10px; padding: 8px 12px; border: 2px solid var(--ink); border-radius: 12px; background: var(--butter); color: var(--ink); font-family: var(--heading); font-size: 15px; text-align: center; text-decoration: none; text-wrap: balance; box-shadow: 0 3px 0 var(--ink); }
+.go-note { display: block; margin-top: 10px; font-size: 13.5px; line-height: 1.45; color: var(--ink-soft); }
 .howto a.go:active { transform: translateY(3px); box-shadow: none; }
 .howto .tip { margin: 12px 0 0; padding-top: 10px; border-top: 1.5px dashed rgba(61, 58, 75, 0.35); font-size: 13.5px; color: var(--ink-soft); }
 
