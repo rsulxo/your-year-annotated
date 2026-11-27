@@ -34,6 +34,9 @@ export const ART: Record<string, CardArt> = {
   'seven-of-cups': art('seven-of-cups', 'Seven of Cups'),
   'eight-of-pentacles': art('eight-of-pentacles', 'Eight of Pentacles'),
   'nine-of-cups': art('nine-of-cups', 'Nine of Cups'),
+  'ace-of-cups': art('ace-of-cups', 'Ace of Cups'),
+  'nine-of-pentacles': art('nine-of-pentacles', 'Nine of Pentacles'),
+  'eight-of-wands': art('eight-of-wands', 'Eight of Wands'),
   'two-of-wands': art('two-of-wands', 'Two of Wands'),
   'ten-of-wands': art('ten-of-wands', 'Ten of Wands'),
   'six-of-swords': art('six-of-swords', 'Six of Swords'),
@@ -67,5 +70,12 @@ const BY_TYPE: Record<string, string> = {
 }
 
 export const artFor = (typeName: string): CardArt => ART[BY_TYPE[typeName] ?? 'fool']
-export const YEAR_ART = ART['nine-of-cups']
+
+/** The first card depends on how much was read: a small start, a contented year, a full garden, or a year at speed. */
+export function yearArtFor(bookCount: number): CardArt {
+  if (bookCount <= 6) return ART['ace-of-cups']
+  if (bookCount <= 24) return ART['nine-of-cups']
+  if (bookCount <= 49) return ART['nine-of-pentacles']
+  return ART['eight-of-wands']
+}
 export const ART_CREDIT = 'Card artwork by Pamela Colman Smith, from the Rider-Waite-Smith tarot (1909–10). Public domain, via Wikimedia Commons.'

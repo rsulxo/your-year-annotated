@@ -33,6 +33,9 @@ All card illustrations are by **Pamela Colman Smith** (1878–1951), from the Ri
 | `public/cards/three-of-wands.jpg` | [RWS Tarot 1910 - Wands 03.png](https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Wands_03.png) | Public domain |
 | `public/cards/seven-of-cups.jpg` | [RWS Tarot 1910 - Cups 07.png](https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Cups_07.png) | Public domain |
 | `public/cards/page-of-wands.jpg` | [RWS Tarot 1910 - Wands 11 (Page).png](https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Wands_11_(Page).png) | Public domain |
+| `public/cards/ace-of-cups.jpg` | [RWS Tarot 1910 - Cups 01 (Ace).png](https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Cups_01_(Ace).png) | Public domain |
+| `public/cards/nine-of-pentacles.jpg` | [RWS Tarot 1910 - Pentacles 09.png](https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Pentacles_09.png) | Public domain |
+| `public/cards/eight-of-wands.jpg` | [RWS Tarot 1910 - Wands 08.png](https://commons.wikimedia.org/wiki/File:RWS_Tarot_1910_-_Wands_08.png) | Public domain |
 
 ## Fonts
 

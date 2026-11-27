@@ -232,3 +232,17 @@
 .shot-summary { margin-top: 14px !important; padding-top: 14px; }
 .shot-next { margin-top: 10px !important; }
 .shot-foot { padding-top: 12px; }
+
+/* ---------- Table colour: chosen by the reader, used by the table and the image ---------- */
+.table { background-color: var(--cloth, #453a59); box-shadow: inset 0 0 0 5px var(--cloth, #453a59), inset 0 0 0 6.5px rgba(255, 241, 184, 0.55), 0 5px 0 rgba(61, 58, 75, 0.2); transition: background-color 0.3s; }
+.swatches { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.swatches button { width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 2px solid var(--ink); box-shadow: inset 0 0 0 3px var(--cream); }
+.swatches button.on { box-shadow: inset 0 0 0 3px var(--cream), 0 0 0 3px var(--red); }
+
+/* the image: no border, and three evenly spaced blocks between the heading and the hashtag */
+.shot { background-color: var(--cloth, #453a59); box-shadow: none; justify-content: space-between; padding: 36px 16px 30px; }
+.shot-top { margin-bottom: 0 !important; }
+.shot-spread { margin-top: 0; }
+.shot-words { display: flex; flex-direction: column; align-items: center; }
+.shot-words .shot-name { margin-top: 0; }
+.shot-foot { margin-top: 0 !important; padding-top: 0; }

@@ -1,5 +1,5 @@
 import type { Personality } from './personality'
-import { ART, artFor, YEAR_ART, type CardArt } from './typeCards'
+import { ART, artFor, yearArtFor, type CardArt } from './typeCards'
 import type { ShelfBook, Stats } from './types'
 
 /** The words for the three-card reading. Every card goes by its own tarot name. */
@@ -8,12 +8,17 @@ const num = (n: number) => n.toLocaleString('en-GB')
 const plural = (n: number, word: string) => `${num(n)} ${word}${n === 1 ? '' : 's'}`
 const clip = (text: string, max = 40) => (text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text)
 
-/** The first card, for the year just gone, is always the Nine of Cups. */
-export const YEAR_CARD_NAME = YEAR_ART.name
+/** What the first card says about the size of the year, before the numbers. */
+const YEAR_OPENINGS: Record<string, string> = {
+  'ace-of-cups': 'The Ace of Cups is a cup only just beginning to fill. A small year, but every reading life starts with one like it.',
+  'nine-of-cups': 'The Nine of Cups is the wish card: a year that went the way you hoped, and the satisfied look of someone who knows it.',
+  'nine-of-pentacles': 'The Nine of Pentacles stands in a garden she planted herself, with plenty to show for it. This was a full year, and you made it so.',
+  'eight-of-wands': 'The Eight of Wands is eight staves flying through the air at once. Your year moved fast, and hardly touched the ground.',
+}
 
 export function yearReading(stats: Stats): string {
   const parts = [
-    'The Nine of Cups is the wish card: a year that went the way you hoped, and the satisfied look of someone who knows it.',
+    YEAR_OPENINGS[yearArtFor(stats.bookCount).slug],
     `You turned ${num(stats.pages)} pages across ${plural(stats.bookCount, 'book')} and met ${plural(stats.authorCount, 'author')} along the way.`,
   ]
   if (stats.topGenre && stats.busiestMonth) parts.push(`${stats.topGenre.name} kept calling you back, and ${stats.busiestMonth.name} was when the spell was strongest.`)

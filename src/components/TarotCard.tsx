@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 import type { Personality } from '../lib/personality'
 import type { Fortune } from '../lib/reading'
-import { artFor, YEAR_ART, type CardArt } from '../lib/typeCards'
+import { artFor, yearArtFor, type CardArt } from '../lib/typeCards'
 import { styleOf } from '../lib/typeStyle'
 
 interface FrameProps {
@@ -26,9 +26,10 @@ function Frame({ art, kicker, title, tint }: FrameProps) {
   )
 }
 
-/** The year just gone: always the Nine of Cups. */
-export function YearCard() {
-  return <Frame art={YEAR_ART} kicker="The past" title={YEAR_ART.name} tint="#FFF1B8" />
+/** The year just gone; which card depends on how many books were read. */
+export function YearCard({ bookCount }: { bookCount: number }) {
+  const art = yearArtFor(bookCount)
+  return <Frame art={art} kicker="The past" title={art.name} tint="#FFF1B8" />
 }
 
 /** The reader's own card, shown under its real name. */
