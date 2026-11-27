@@ -17,22 +17,24 @@ type Source = 'goodreads' | 'storygraph'
 /** Plain steps for someone who has never exported their reading list before. */
 /** A link out to Goodreads or StoryGraph; opens in a new tab so the page here is kept. */
 const out = (href: string, text: string) => (
-  <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${text} (opens in a new tab)`}>
-    {/* a long address may only break after a slash, never in the middle of a word */}
-    {text.split('/').map((part, i) => (i ? <span key={i}>/<wbr />{part}</span> : part))}
-  </a>
+  <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${text} (opens in a new tab)`}>{text}</a>
+)
+
+/** The same, as a full-width button that is easy to hit with a thumb. */
+const outButton = (href: string, text: string) => (
+  <a className="go" href={href} target="_blank" rel="noopener noreferrer" aria-label={`${text} (opens in a new tab)`}>{text}</a>
 )
 
 const STEPS: Record<Source, { intro: string; steps: ReactNode[]; tip: string }> = {
   goodreads: {
     intro: 'Goodreads keeps a list of everything you have read. It will hand you a copy as a small file, and that file is all we need.',
     steps: [
-      'Open goodreads.com in a web browser and sign in. This has to be the website; the Goodreads app has no export button.',
-      <>Choose My Books at the top. In the left-hand column, under Tools, choose Import and export. (If you are signed in, {out('https://www.goodreads.com/review/import', 'goodreads.com/review/import')} takes you straight there.)</>,
+      <>Open {out('https://www.goodreads.com', 'goodreads.com')} in a web browser and sign in. This has to be the website; the Goodreads app has no export button.</>,
+      <>Choose My Books at the top. In the left-hand column, under Tools, choose Import and export. If you are already signed in, this takes you straight there: {outButton('https://www.goodreads.com/review/import', 'Open the Goodreads export page')}</>,
       'Press Export Library and give it a minute. A dated link appears on the same page; press it to download the file.',
       'Come back here, tap the yellow box above and pick that file. It is called goodreads_library_export.csv and is usually in your Downloads folder.',
     ],
-    tip: 'On a phone? It works in your phone’s browser too. If you cannot see My Books, ask the browser for the desktop site.',
+    tip: 'On a phone? It works in your phone’s browser too. If a link opens the Goodreads app instead, press and hold the link and choose to open it in a new tab. If you cannot see My Books, ask the browser for the desktop site.',
   },
   storygraph: {
     intro: 'StoryGraph will give you a copy of your reading list as a small file, and that file is all we need.',
