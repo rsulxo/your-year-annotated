@@ -7,6 +7,13 @@ import './story.css'
 
 const GENRE_COLOURS = ['#F9C6D3', '#D9C8F5', '#C8EBD9', '#FFF1B8', '#F4A7BB', '#BBA4EC', '#9FDCC0', '#FFE27A', '#F7B89B']
 const UNKNOWN_COLOUR = '#FFFDF8'
+const CARD_COLOURS = [
+  { label: 'Lavender', colour: '#D9C8F5' },
+  { label: 'Pink', colour: '#F9C6D3' },
+  { label: 'Mint', colour: '#C8EBD9' },
+  { label: 'Butter', colour: '#FFF1B8' },
+  { label: 'Cream', colour: '#FFF8F0' },
+]
 const MONTHS = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D']
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const num = (n: number) => n.toLocaleString('en-GB')
@@ -93,6 +100,7 @@ export function Story({ books, stats, personality, period, periods, onPeriod, on
   const [saving, setSaving] = useState(false)
   const [failed, setFailed] = useState(false)
   const [shareable] = useState(canShareImages)
+  const [cardColour, setCardColour] = useState(CARD_COLOURS[0].colour)
   const [today] = useState(() => new Date())
   const posterRef = useRef<HTMLDivElement>(null)
 
@@ -382,7 +390,7 @@ export function Story({ books, stats, personality, period, periods, onPeriod, on
       <div className="st-center">
         <h2>{yours}, on one card</h2>
         <div className="st-poster-wrap" data-hold>
-          <div className="st-poster" ref={posterRef}>
+          <div className="st-poster" ref={posterRef} style={{ backgroundColor: cardColour }}>
             <p className="st-mono">My {label} in books</p>
             <div className="st-poster-name">{main.name}</div>
             {habit && <div className="st-badge">&amp; {habit.name}</div>}
@@ -405,6 +413,19 @@ export function Story({ books, stats, personality, period, periods, onPeriod, on
             </dl>
             <div className="st-poster-tag">{HASHTAG}</div>
           </div>
+        </div>
+        <div className="st-swatches" role="group" aria-label="Card colour">
+          {CARD_COLOURS.map((c) => (
+            <button
+              key={c.label}
+              className={c.colour === cardColour ? 'on' : ''}
+              style={{ backgroundColor: c.colour }}
+              aria-label={c.label}
+              aria-pressed={c.colour === cardColour}
+              title={c.label}
+              onClick={() => setCardColour(c.colour)}
+            />
+          ))}
         </div>
         <div className="st-actions">
           {shareable && (
