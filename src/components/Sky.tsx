@@ -14,13 +14,13 @@ function scatter() {
     x = (x * 1103515245 + 12345) & 0x7fffffff
     return x / 0x7fffffff
   }
-  const stars = Array.from({ length: 64 }, () => ({
+  const stars = Array.from({ length: 34 }, () => ({
     cx: +(next() * W).toFixed(1),
     cy: +(next() * H).toFixed(1),
     r: +(0.6 + next() * next() * 1.9).toFixed(2),
     o: +(0.3 + next() * 0.6).toFixed(2),
   }))
-  const sparkles = Array.from({ length: 13 }, () => ({
+  const sparkles = Array.from({ length: 6 }, () => ({
     // kept to the left and right edges, clear of the cards and the writing
     x: +(next() < 0.5 ? 8 + next() * 30 : W - 38 + next() * 30).toFixed(1),
     y: +(14 + next() * (H - 28)).toFixed(1),
